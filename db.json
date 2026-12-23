@@ -1,0 +1,90 @@
+{
+  "users": [
+    {
+      "id": "admin-1",
+      "name": "Aarav Sharma",
+      "email": "admin@lms.com",
+      "password": "password123",
+      "role": "admin",
+      "avatar": "",
+      "active": true,
+      "createdAt": "2026-01-01T09:00:00.000Z"
+    },
+    {
+      "id": "instructor-1",
+      "name": "Priya Nair",
+      "email": "instructor@lms.com",
+      "password": "password123",
+      "role": "instructor",
+      "avatar": "",
+      "active": true,
+      "createdAt": "2026-01-02T09:00:00.000Z"
+    },
+    {
+      "id": "student-1",
+      "name": "Rohan Verma",
+      "email": "student@lms.com",
+      "password": "password123",
+      "role": "student",
+      "avatar": "",
+      "active": true,
+      "createdAt": "2026-01-03T09:00:00.000Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "Web Development",
+      "parentId": null
+    },
+    {
+      "id": "cat-2",
+      "name": "UI/UX Design",
+      "parentId": null
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-1",
+      "title": "React & TypeScript Fundamentals",
+      "description": "Build type-safe, modern web applications with React, Hooks, and TypeScript from scratch.",
+      "thumbnail": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&auto=format&fit=crop",
+      "categoryId": "cat-1",
+      "subcategoryId": null,
+      "price": 0,
+      "isFree": true,
+      "level": "beginner",
+      "status": "published",
+      "instructorId": "instructor-1",
+      "createdAt": "2026-01-05T10:00:00.000Z"
+    },
+    {
+      "id": "course-2",
+      "title": "Designing Clean Interfaces with Tailwind & Shadcn",
+      "description": "Learn practical layout systems, accessible components, and color theming for production apps.",
+      "thumbnail": "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=800&auto=format&fit=crop",
+      "categoryId": "cat-2",
+      "subcategoryId": null,
+      "price": 499,
+      "isFree": false,
+      "level": "intermediate",
+      "status": "published",
+      "instructorId": "instructor-1",
+      "createdAt": "2026-01-06T10:00:00.000Z"
+    }
+  ],
+  "modules": [],
+  "lessons": [],
+  "enrollments": [],
+  "payments": [],
+  "lessonProgress": [],
+  "bookmarks": [],
+  "quizzes": [],
+  "questions": [],
+  "quizAttempts": [],
+  "assignments": [],
+  "submissions": [],
+  "certificates": [],
+  "notifications": [],
+  "activities": []
+}

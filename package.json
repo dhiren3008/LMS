@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "server": "json-server db.json --port 3001",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "json-server db.json --host 0.0.0.0 --port ${PORT:-3001} --static ./dist"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -17,6 +19,7 @@
     "axios": "^1.23.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "json-server": "^1.0.0-beta.15",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -39,7 +42,6 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
-    "json-server": "^1.0.0-beta.15",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",

@@ -14,6 +14,8 @@ export interface User {
   createdAt: string;
 }
 
+export type SafeUser = Omit<User, 'password'>;
+
 export interface Category {
   id: string;
   name: string;

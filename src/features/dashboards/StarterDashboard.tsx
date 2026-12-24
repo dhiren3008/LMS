@@ -43,7 +43,7 @@ export function StarterDashboard({
           <Link to="/profile" className={buttonVariants()}>
             Manage Profile
           </Link>
-          <Link to="/" className={buttonVariants({ variant: 'outline' })}>
+          <Link to="/courses" className={buttonVariants({ variant: 'outline' })}>
             Browse Courses
           </Link>
         </CardContent>

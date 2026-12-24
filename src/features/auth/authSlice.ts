@@ -23,11 +23,17 @@ function loadStoredUser(): SafeUser | null {
   }
 }
 
-function saveStoredUser(user: SafeUser): void {
+function setLoggedInState(state: AuthState, user: SafeUser): void {
+  state.currentUser = user;
+  state.isAuthenticated = true;
+  state.isInitializing = false;
   localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
 }
 
-function clearStoredUser(): void {
+function setLoggedOutState(state: AuthState): void {
+  state.currentUser = null;
+  state.isAuthenticated = false;
+  state.isInitializing = false;
   localStorage.removeItem(AUTH_STORAGE_KEY);
 }
 
@@ -57,37 +63,22 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     setCredentials(state, action: PayloadAction<SafeUser>) {
-      state.currentUser = action.payload;
-      state.isAuthenticated = true;
-      state.isInitializing = false;
-      saveStoredUser(action.payload);
+      setLoggedInState(state, action.payload);
     },
     logout(state) {
-      state.currentUser = null;
-      state.isAuthenticated = false;
-      state.isInitializing = false;
-      clearStoredUser();
-    },
-    finishInitializing(state) {
-      state.isInitializing = false;
+      setLoggedOutState(state);
     },
   },
   extraReducers: (builder) => {
     builder
       .addCase(verifySession.fulfilled, (state, action) => {
-        state.currentUser = action.payload;
-        state.isAuthenticated = true;
-        state.isInitializing = false;
-        saveStoredUser(action.payload);
+        setLoggedInState(state, action.payload);
       })
       .addCase(verifySession.rejected, (state) => {
-        state.currentUser = null;
-        state.isAuthenticated = false;
-        state.isInitializing = false;
-        clearStoredUser();
+        setLoggedOutState(state);
       });
   },
 });
 
-export const { setCredentials, logout, finishInitializing } = authSlice.actions;
+export const { setCredentials, logout } = authSlice.actions;
 export default authSlice.reducer;

@@ -1,10 +1,24 @@
 import { apiClient } from '@/api/client';
 import type { SafeUser, User } from '@/types';
 
-/** Strip the password field before storing or returning a user to the UI/Redux. */
+/** Remove the password field before storing or returning a user to Redux/UI. */
 function toSafeUser(user: User): SafeUser {
-  const { password: _, ...safeUser } = user;
-  return safeUser;
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    avatar: user.avatar,
+    active: user.active,
+    createdAt: user.createdAt,
+  };
+}
+
+/** Throw a clear error if an account has been deactivated by an admin. */
+function assertActiveUser(user: User): void {
+  if (!user.active) {
+    throw new Error('Your account has been deactivated. Please contact an administrator.');
+  }
 }
 
 /** Look up a user by normalized email from db.json (returns null if not found). */
@@ -22,9 +36,7 @@ export async function loginUser(email: string, password: string): Promise<SafeUs
   if (!user || user.password !== password) {
     throw new Error('Invalid email or password.');
   }
-  if (!user.active) {
-    throw new Error('Your account has been deactivated. Please contact an administrator.');
-  }
+  assertActiveUser(user);
   return toSafeUser(user);
 }
 
@@ -58,9 +70,7 @@ export async function verifyEmailExists(email: string): Promise<{ id: string; na
   if (!user) {
     throw new Error('No account found with that email address.');
   }
-  if (!user.active) {
-    throw new Error('Your account has been deactivated. Please contact an administrator.');
-  }
+  assertActiveUser(user);
   return { id: user.id, name: user.name };
 }
 
@@ -72,9 +82,7 @@ export async function resetUserPassword(userId: string, newPassword: string): Pr
 /** Re-fetch a user on app startup to confirm the saved session is still valid and active. */
 export async function fetchUserById(userId: string): Promise<SafeUser> {
   const response = await apiClient.get<User>(`/users/${userId}`);
-  if (!response.data.active) {
-    throw new Error('Your account is no longer active.');
-  }
+  assertActiveUser(response.data);
   return toSafeUser(response.data);
 }
 

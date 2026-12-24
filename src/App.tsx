@@ -1,8 +1,17 @@
 import { useEffect, useRef } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
-import { finishInitializing, verifySession } from '@/features/auth/authSlice';
-import { HomePage } from '@/features/courses/HomePage';
+import { AppLayout } from '@/components/shared/AppLayout';
+import { ProtectedRoute } from '@/components/shared/ProtectedRoute';
+import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
+import { LoginPage } from '@/features/auth/LoginPage';
+import { ProfilePage } from '@/features/auth/ProfilePage';
+import { RegisterPage } from '@/features/auth/RegisterPage';
+import { verifySession } from '@/features/auth/authSlice';
+import { CourseCatalogSection } from '@/features/courses/CourseCatalogSection';
+import { AdminDashboardPage } from '@/features/dashboards/AdminDashboardPage';
+import { InstructorDashboardPage } from '@/features/dashboards/InstructorDashboardPage';
+import { StudentDashboardPage } from '@/features/dashboards/StudentDashboardPage';
 
 function App() {
   const dispatch = useAppDispatch();
@@ -15,14 +24,48 @@ function App() {
 
     if (isInitializing) {
       dispatch(verifySession());
-    } else {
-      dispatch(finishInitializing());
     }
   }, [dispatch, isInitializing]);
 
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
+      {/* Root & Public routes */}
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+
+      {/* Admin routes */}
+      <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+        <Route element={<AppLayout />}>
+          <Route path="/admin" element={<AdminDashboardPage />} />
+        </Route>
+      </Route>
+
+      {/* Instructor routes */}
+      <Route element={<ProtectedRoute allowedRoles={['instructor']} />}>
+        <Route element={<AppLayout />}>
+          <Route path="/instructor" element={<InstructorDashboardPage />} />
+        </Route>
+      </Route>
+
+      {/* Student routes */}
+      <Route element={<ProtectedRoute allowedRoles={['student']} />}>
+        <Route element={<AppLayout />}>
+          <Route path="/student" element={<StudentDashboardPage />} />
+        </Route>
+      </Route>
+
+      {/* Shared authenticated routes (all roles) */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route path="/courses" element={<CourseCatalogSection />} />
+          <Route path="/profile" element={<ProfilePage />} />
+        </Route>
+      </Route>
+
+      {/* Fallback */}
+      <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
 }

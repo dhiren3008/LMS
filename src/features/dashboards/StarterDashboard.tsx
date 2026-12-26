@@ -43,8 +43,11 @@ export function StarterDashboard({
           <Link to="/profile" className={buttonVariants()}>
             Manage Profile
           </Link>
-          <Link to="/courses" className={buttonVariants({ variant: 'outline' })}>
-            Browse Courses
+          <Link
+            to={currentUser?.role === 'admin' ? '/admin/courses' : '/courses'}
+            className={buttonVariants({ variant: 'outline' })}
+          >
+            {currentUser?.role === 'admin' ? 'Manage Courses' : 'Browse Courses'}
           </Link>
         </CardContent>
       </Card>

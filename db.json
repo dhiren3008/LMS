@@ -51,8 +51,8 @@
       "thumbnail": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&auto=format&fit=crop",
       "categoryId": "cat-1",
       "subcategoryId": null,
-      "price": 0,
-      "isFree": true,
+      "price": 699,
+      "isFree": false,
       "level": "beginner",
       "status": "published",
       "instructorId": "instructor-1",
@@ -86,5 +86,6 @@
   "submissions": [],
   "certificates": [],
   "notifications": [],
-  "activities": []
+  "activities": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }

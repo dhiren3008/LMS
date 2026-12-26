@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Compass,
@@ -17,11 +18,21 @@ import { getRoleHomePath } from '@/features/auth/authUtils';
 
 const PAGE_TITLES: Record<string, string> = {
   '/admin': 'Admin Dashboard',
+  '/admin/courses': 'Course Management',
+  '/admin/courses/new': 'Create Course',
   '/instructor': 'Instructor Dashboard',
   '/student': 'Student Dashboard',
   '/courses': 'Browse Courses',
   '/profile': 'My Profile',
 };
+
+function getPageTitle(pathname: string): string {
+  if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
+  if (pathname.startsWith('/admin/courses/') && pathname.endsWith('/edit')) {
+    return 'Edit Course';
+  }
+  return 'Skillify';
+}
 
 /** Responsive application shell with desktop sidebar, mobile drawer, and top bar. */
 export function AppLayout() {
@@ -35,13 +46,20 @@ export function AppLayout() {
   if (!currentUser) return null;
 
   const dashboardPath = getRoleHomePath(currentUser.role);
-  const pageTitle = PAGE_TITLES[pathname] ?? 'Skillify';
+  const pageTitle = getPageTitle(pathname);
 
-  const navItems: NavItem[] = [
-    { label: 'Dashboard', to: dashboardPath, icon: LayoutDashboard, end: true },
-    { label: 'Browse Courses', to: '/courses', icon: Compass },
-    { label: 'Profile', to: '/profile', icon: User },
-  ];
+  const navItems: NavItem[] =
+    currentUser.role === 'admin'
+      ? [
+          { label: 'Overview', to: dashboardPath, icon: LayoutDashboard, end: true },
+          { label: 'Courses', to: '/admin/courses', icon: BookOpen },
+          { label: 'Profile', to: '/profile', icon: User },
+        ]
+      : [
+          { label: 'Dashboard', to: dashboardPath, icon: LayoutDashboard, end: true },
+          { label: 'Browse Courses', to: '/courses', icon: Compass },
+          { label: 'Profile', to: '/profile', icon: User },
+        ];
 
   const handleLogout = () => {
     dispatch(logout());

@@ -44,15 +44,6 @@ export function optionalHttpUrl(label = 'URL') {
     );
 }
 
-/** Required http(s) URL or local /path field (e.g. lesson video URL). */
-export function requiredUrlOrPath(label = 'URL') {
-  return z
-    .string()
-    .trim()
-    .min(1, `${label} is required`)
-    .refine(isHttpOrLocalPath, `${label} must be a valid http(s) URL or /path`);
-}
-
 /** Optional image source: blank, http(s) URL, local /path, or FileInput data URL. */
 export const optionalImageSource = z
   .string()

@@ -9,6 +9,8 @@ import { ProfilePage } from '@/features/auth/ProfilePage';
 import { RegisterPage } from '@/features/auth/RegisterPage';
 import { verifySession } from '@/features/auth/authSlice';
 import { CourseCatalogSection } from '@/features/courses/CourseCatalogSection';
+import { CourseFormPage } from '@/features/courses/CourseFormPage';
+import { ManageCoursesPage } from '@/features/courses/ManageCoursesPage';
 import { AdminDashboardPage } from '@/features/dashboards/AdminDashboardPage';
 import { InstructorDashboardPage } from '@/features/dashboards/InstructorDashboardPage';
 import { StudentDashboardPage } from '@/features/dashboards/StudentDashboardPage';
@@ -39,6 +41,9 @@ function App() {
       <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
         <Route element={<AppLayout />}>
           <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/admin/courses" element={<ManageCoursesPage />} />
+          <Route path="/admin/courses/new" element={<CourseFormPage />} />
+          <Route path="/admin/courses/:courseId/edit" element={<CourseFormPage />} />
         </Route>
       </Route>
 
@@ -56,10 +61,16 @@ function App() {
         </Route>
       </Route>
 
+      {/* Student & Instructor course catalogue */}
+      <Route element={<ProtectedRoute allowedRoles={['student', 'instructor']} />}>
+        <Route element={<AppLayout />}>
+          <Route path="/courses" element={<CourseCatalogSection />} />
+        </Route>
+      </Route>
+
       {/* Shared authenticated routes (all roles) */}
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
-          <Route path="/courses" element={<CourseCatalogSection />} />
           <Route path="/profile" element={<ProfilePage />} />
         </Route>
       </Route>

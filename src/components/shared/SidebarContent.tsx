@@ -1,6 +1,7 @@
 import { GraduationCap, LayoutDashboard, LogOut, X } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { cn } from 'cn';
+import { UserAvatar } from '@/components/shared/UserAvatar';
 import { Button } from '@/components/ui/button';
 import type { SafeUser } from '@/types';
 
@@ -26,15 +27,6 @@ const ROLE_SUBTITLE: Record<SafeUser['role'], string> = {
   instructor: 'Instructor Console',
   student: 'Student Portal',
 };
-
-function getInitials(name: string): string {
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? '')
-    .join('');
-}
 
 /** Shared sidebar header, navigation links, and pinned user footer. */
 export function SidebarContent({
@@ -122,21 +114,11 @@ export function SidebarContent({
             collapsed ? 'flex-col gap-2 px-0' : 'gap-3 px-2',
           )}
         >
-          {user.avatar ? (
-            <img
-              src={user.avatar}
-              alt={user.name}
-              title={collapsed ? `${user.name} (${user.role})` : undefined}
-              className="h-9 w-9 shrink-0 rounded-full object-cover"
-            />
-          ) : (
-            <div
-              title={collapsed ? `${user.name} (${user.role})` : undefined}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sidebar-primary text-xs font-semibold text-sidebar-primary-foreground"
-            >
-              {getInitials(user.name)}
-            </div>
-          )}
+          <UserAvatar
+            name={user.name}
+            src={user.avatar}
+            title={collapsed ? `${user.name} (${user.role})` : undefined}
+          />
           {!collapsed && (
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium">{user.name}</p>

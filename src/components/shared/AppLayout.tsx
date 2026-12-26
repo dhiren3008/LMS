@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   Menu,
   User,
+  Users,
 } from 'lucide-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { cn } from 'cn';
@@ -20,6 +21,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/admin': 'Admin Dashboard',
   '/admin/courses': 'Course Management',
   '/admin/courses/new': 'Create Course',
+  '/admin/users': 'Users & Role Access',
   '/instructor': 'Instructor Dashboard',
   '/student': 'Student Dashboard',
   '/courses': 'Browse Courses',
@@ -30,6 +32,12 @@ function getPageTitle(pathname: string): string {
   if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
   if (pathname.startsWith('/admin/courses/') && pathname.endsWith('/edit')) {
     return 'Edit Course';
+  }
+  if (pathname.startsWith('/admin/users/') && pathname.endsWith('/edit')) {
+    return 'Edit User Account';
+  }
+  if (pathname.startsWith('/admin/users/')) {
+    return 'User Details';
   }
   return 'Skillify';
 }
@@ -53,6 +61,7 @@ export function AppLayout() {
       ? [
           { label: 'Overview', to: dashboardPath, icon: LayoutDashboard, end: true },
           { label: 'Courses', to: '/admin/courses', icon: BookOpen },
+          { label: 'Users & Roles', to: '/admin/users', icon: Users },
           { label: 'Profile', to: '/profile', icon: User },
         ]
       : [

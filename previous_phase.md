@@ -1,0 +1,83 @@
+# Previous Phases Summary (`previous_phase.md`)
+
+> [!NOTE]
+> **How to use this file in a new chat:**
+> Paste or reference `@[previous_phase.md]` alongside `@[lms_phase_plan.md]` when starting a new chat.
+> **Standard Instructions for Every New Chat:**
+> 1. Follow all 12 Ground Rules in `lms_phase_plan.md` (beginner-friendly, step-by-step, explain *why* before writing, no duplicate/complex code, reuse existing helpers/types/components, 3 states + double-click guard, Zod `z.infer`, etc.).
+> 2. Read this file first so you know exactly what was already built, which files/exports exist, and how everything connects—without re-exploring from scratch.
+> 3. Work one small step at a time, and at the end of the phase, append that phase's summary to this file.
+
+---
+
+## Phase 1: Foundation, `db.json`, & First Render Deploy (Completed)
+
+### What We Built & How It Works
+1. **Packages & Styling (`package.json`, `src/index.css`)**
+   - Installed React 19, TypeScript, Vite, `react-router-dom`, `axios`, `@reduxjs/toolkit`, `react-redux`, `react-hook-form`, `zod`, `@hookform/resolvers`, `recharts`, `lucide-react`, `json-server`, Tailwind CSS v4 (`@tailwindcss/vite`), and Shadcn UI (`button`, `card` in `src/components/ui/`).
+   - Configured the **Electric Violet** theme once in `src/index.css` using CSS custom properties and `@theme inline` tokens (`--primary: #7C3AED`, `--sidebar: #1E1B4B`, `--background: #FAF5FF`, `--card: #FFFFFF`, `--border: #E9D5FF`, plus `--success`, `--warning`, `--destructive`).
+
+2. **Folder Structure (`src/`)**
+   - `api/` — shared Axios client
+   - `app/` — Redux store and typed hooks
+   - `components/ui/` — Shadcn UI primitives (`button.tsx`, `card.tsx`)
+   - `components/shared/` — reusable app components (empty, ready for Phase 2+)
+   - `features/` — feature folders (`auth`, `courses`, `learning`, `quizzes`, `assignments`, `dashboards`, `certificates`, `reports`)
+   - `hooks/` — shared custom hooks
+   - `types/` — single source of truth for `db.json` TypeScript types
+
+3. **Shared Data Layer (`db.json`, `src/types/index.ts`, `src/api/client.ts`)**
+   - `db.json` defines all 17 collections (`users`, `categories`, `courses`, `modules`, `lessons`, `enrollments`, `payments`, `lessonProgress`, `bookmarks`, `quizzes`, `questions`, `quizAttempts`, `assignments`, `submissions`, `certificates`, `notifications`, `activities`) and is seeded with 1 Admin (`admin@lms.com`), 1 Instructor (`instructor@lms.com`), 1 Student (`student@lms.com`), 2 categories (`cat-1`, `cat-2`), and 2 published courses (`course-1`, `course-2`).
+   - `src/types/index.ts` exports all TypeScript interfaces and union types (`UserRole`, `CourseStatus`, `CourseLevel`, `QuestionType`, `User`, `Category`, `Course`, `Module`, `Lesson`, `Enrollment`, `Payment`, `LessonProgress`, `Bookmark`, `Quiz`, `QuestionOption`, `Question`, `QuizAttempt`, `Assignment`, `Submission`, `Certificate`, `Notification`, `Activity`).
+   - `src/api/client.ts` exports `apiClient`, an Axios instance using `import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:3001')`.
+
+4. **Redux, Routing & Hooks (`src/app/`, `src/main.tsx`, `src/App.tsx`, `src/hooks/useDebounce.ts`)**
+   - `src/app/store.ts` configures the Redux Toolkit store (`reducer: {}` ready for slices) and exports `RootState` and `AppDispatch`.
+   - `src/app/hooks.ts` exports typed `useAppDispatch` and `useAppSelector`.
+   - `src/main.tsx` wraps `<App />` in `<Provider store={store}>` and `<BrowserRouter>`.
+   - `src/App.tsx` defines `<Routes>` with `/` pointing to `HomePage`.
+   - `src/hooks/useDebounce.ts` exports `useDebounce<T>(value, delay = 300)`.
+
+5. **Initial Feature & Deploy Setup (`src/features/courses/`, `package.json`)**
+   - `src/features/courses/coursesApi.ts` exports `getPublishedCourses()` using `apiClient`.
+   - `src/features/courses/HomePage.tsx` fetches published courses on mount with loading skeleton, error + retry button, and course cards.
+   - `package.json` includes `dev` (`vite`), `server` (`json-server db.json --port 3001`), `build` (`tsc -b && vite build`), and `start` (`json-server db.json --host 0.0.0.0 --port ${PORT:-3001} --static ./dist`) for Render deployment.
+
+---
+
+## Phase 2: Authentication, Roles, Profile & App Layout (Completed)
+
+### What We Built & How It Works
+1. **Branding & UI Primitives (`index.html`, `src/components/ui/`)**
+   - Branded the app as **Skillify** in `index.html` (`<title>Skillify</title>`), auth screens, and `AppLayout`.
+   - Added Shadcn UI primitives `input.tsx` and `label.tsx` in `src/components/ui/` (and configured `eslint.config.js` to allow Shadcn variant exports in `src/components/ui/**`).
+
+2. **Auth Types, API Helpers & Zod Schemas (`src/types/index.ts`, `src/features/auth/`)**
+   - `src/types/index.ts`: Added `SafeUser = Omit<User, 'password'>` so passwords are never stored in Redux or `localStorage`.
+   - `src/features/auth/authApi.ts`: Exports `loginUser`, `registerStudent`, `verifyEmailExists`, `resetUserPassword`, `fetchUserById`, `updateUserProfile`, and `changeUserPassword` using `apiClient`, `toSafeUser`, and `assertActiveUser` (blocks deactivated accounts).
+   - `src/features/auth/authSchemas.ts`: Single source of truth for Zod schemas and `z.infer` types (`loginSchema`, `registerSchema`, `forgotEmailSchema`, `resetPasswordSchema`, `profileInfoSchema`, `changePasswordSchema`).
+   - `src/features/auth/authUtils.ts`: Exports `getRoleHomePath(role)` (`admin` → `/admin`, `instructor` → `/instructor`, `student` → `/student`).
+
+3. **Auth Redux Slice & Startup Verification (`src/features/auth/authSlice.ts`, `src/app/store.ts`, `src/App.tsx`)**
+   - `authSlice.ts` stores `currentUser`, `isAuthenticated`, and `isInitializing`, synced with `localStorage` (`lms_auth_user`).
+   - Exports `setCredentials`, `logout`, and `verifySession` thunk (`GET /users/:id` on app startup in `App.tsx` to confirm the saved user still exists and is `active`).
+   - Registered `auth: authReducer` in `src/app/store.ts`.
+
+4. **Shared Reusable Components (`src/components/shared/`)**
+   - `ProtectedRoute.tsx`: Waits for `isInitializing`, redirects unauthenticated users to `/login`, and redirects wrong roles to `getRoleHomePath(currentUser.role)`.
+   - `AppLayout.tsx`: Responsive shell with desktop sidebar, mobile slide-out drawer, top bar (user name, `StatusBadge`, Logout), and `<Outlet />`. Sidebar links: `Dashboard`, `Profile` (`/profile`), `Browse Courses` (`/courses`). Brand logo links to the user's role dashboard.
+   - `StatusBadge.tsx`: Reusable role/status pill (`admin`, `instructor`, `student`, `active`, `inactive`, `draft`, `published`, `passed`, `failed`, `late`, `graded`).
+   - `PasswordInput.tsx`: Password input with show/hide eye toggle.
+   - `FormAlert.tsx`: Reusable error/success alert banner.
+
+5. **Auth Pages, Profile & Starter Dashboards (`src/features/auth/`, `src/features/dashboards/`, `src/features/courses/`)**
+   - `AuthShell.tsx`: Shared header, centered card with `Sign In` / `Create Account` tabs, and footer used by `LoginPage.tsx`, `RegisterPage.tsx`, and `ForgotPasswordPage.tsx`.
+   - `LoginPage.tsx`: Email/password login + role-based quick-fill buttons (`Admin`, `Instructor`, `Student`).
+   - `RegisterPage.tsx`: Student-only registration with unique email check.
+   - `ForgotPasswordPage.tsx`: 2-step email verification + password reset.
+   - `ProfilePage.tsx`: Two separate forms on `/profile` — **Profile Details** (`name`, `avatar` URL with initials fallback) and **Change Password** (requires `currentPassword`).
+   - `StarterDashboard.tsx`, `AdminDashboardPage.tsx`, `InstructorDashboardPage.tsx`, `StudentDashboardPage.tsx`: Starter role dashboards.
+   - `CourseCatalogSection.tsx`: Renders published courses on `/courses` inside `AppLayout` (`HomePage.tsx` was removed; `/` and `*` redirect to `/login`).
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` passed with **0 errors and 0 warnings**.

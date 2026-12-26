@@ -14,6 +14,13 @@
    - Save progress, enrollments, quiz attempts, and submissions to `db.json` (never only in Redux).
    - Never reset a form if an API call fails—show an error message so the user keeps their typed input.
    - Check role & ownership in routes and UI actions.
+6. **Clean file separation from day one:** Keep `App.tsx` strictly for routing. Always place pages and feature API helpers directly in `src/features/<feature>/` and reusable components in `src/components/shared/` (never put temporary page UI inside `App.tsx`).
+7. **No raw API calls inside components:** Always wrap `apiClient` calls in typed helper functions inside `src/features/<feature>/` (e.g., `authApi.ts`, `coursesApi.ts`)—never hardcode endpoint strings inside JSX components.
+8. **One source of truth for validation & types:** Derive form types from Zod schemas using `z.infer<typeof schema>` so validation rules and TypeScript types never drift apart.
+9. **Handle 3 states + double-click guard:** Every async view must handle loading, error (with retry or preserved form input), and success states. Disable mutating buttons (`Enroll`, `Submit`, `Delete`) while submitting.
+10. **Never store derived data:** Compute values like course progress %, completion rates, and enrollment counts from `lessonProgress` / `enrollments` instead of storing duplicate totals in `db.json` or Redux.
+11. **Keep state where it belongs:** Use Redux only for global app state (auth session, notifications). Keep page lists, search inputs, modals, and forms in local component state or custom hooks.
+12. **Keep components focused & small:** If a component grows past ~150 lines or repeats logic/JSX, split it into a smaller sub-component or shared helper.
 
 ---
 

@@ -81,3 +81,39 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` passed with **0 errors and 0 warnings**.
+
+---
+
+## Phase 3: Course Management & Shared UI (Completed Scope)
+
+> [!NOTE]
+> **Scope adjustments requested by user:** Categories CRUD (Step 4) and Course Content/Lessons Builder (Steps 7–8) were skipped/removed for now, and `Browse Courses` (`/courses`) was removed from Admin (kept for Student and Instructor).
+
+### What We Built & How It Works
+1. **Collapsible Layout & Role-Based Navigation (`src/components/shared/AppLayout.tsx`, `SidebarContent.tsx`, `UserAvatar.tsx`)**
+   - `SidebarContent.tsx`: Reusable sidebar with **Skillify** brand + role console subtitle (`Admin Console`, `Instructor Console`, `Student Portal`), nav links, and pinned user footer (`UserAvatar` with initials fallback + Logout button). Supports `collapsed` icon-rail mode (`w-64` ↔ `w-16`).
+   - `AppLayout.tsx`: Responsive shell with a `<` / `>` collapse toggle attached to the right edge of the desktop sidebar, mobile slide-out drawer, and dynamic page title + role `StatusBadge` in the top header.
+   - Admin sidebar shows `Overview` (`/admin`), `Courses` (`/admin/courses`), and `Profile` (`/profile`); Student & Instructor keep `Dashboard`, `Browse Courses` (`/courses`), and `Profile`. `StarterDashboard.tsx` links Admins to `/admin/courses`.
+
+2. **Shared Reusable Building Blocks (`src/components/shared/`, `src/hooks/`, `src/lib/`)**
+   - `ConfirmDialog.tsx`: Modal confirmation dialog (`default` / `destructive`) with Escape/backdrop close, `isLoading` submit guard, and inline error display.
+   - `FileInput.tsx`: Browser-validated file picker checking allowed extensions and max size (`maxSizeMB`) before reading as a `dataUrl` (`SelectedFileInfo`).
+   - `FilterBar.tsx`: Search input (with clear button), configurable `<select>` filter dropdowns (`FilterConfig`), and optional summary text.
+   - `Pagination.tsx`: Page indicator (`Page X of Y (Z total ...)`) and `Previous` / `Next` controls.
+   - `DataTable.tsx`: Reusable table card (`DataTableColumn<T>`) with loading skeleton rows, empty state, error + retry state, and integrated `Pagination`.
+   - `CourseCard.tsx`: Reusable course card supporting catalogue mode (thumbnail + fallback icon, category/level pill, `Free` / formatted price, optional `showStatus` badge) and enrolled-with-progress mode (`progressPercent` bar).
+   - `FormField.tsx`: Shared form field wrapper rendering `<Label>` with a red `*` indicator when `required`, optional `labelRight` slot, and inline `role="alert"` error message.
+   - `FormAlert.tsx`: Extended with `'info'` alongside `'error'` and `'success'`.
+   - `ErrorStateCard.tsx`: Reusable error banner card with `Retry` and optional `Back` button.
+   - `src/hooks/useAsyncData.ts`: Shared data-fetching hook returning `{ data, loading, error, reload }` with unmount safety.
+   - `src/lib/validations.ts`: Centralized Zod helpers (`requiredText`, `emailField`, `passwordField`, `optionalHttpUrl`, `optionalImageSource`, `nonNegativeNumber`, `PASSWORD_MISMATCH_MESSAGE`), reused across `authSchemas.ts` and `courseSchemas.ts`. Updated all auth & profile forms to use `FormField` (`required` `*`, `mode: 'onTouched'`, `aria-invalid`).
+
+3. **Course Catalogue & Admin Course Management (`src/features/courses/`, `src/App.tsx`)**
+   - `CourseCatalogSection.tsx`: Uses `useAsyncData`, `ErrorStateCard`, and `CourseCard` to render published courses on `/courses` (restricted to `student` and `instructor` in `App.tsx`).
+   - `coursesApi.ts`: Exports `getPublishedCourses`, `getCourseManagementData` (enriches courses with category, instructor, and computed module/lesson/published/draft counts), `deleteCourse`, `getCourseFormOptions` (reusing `toSafeUser` from `authApi.ts`), `getCourseById`, `createCourse`, and `updateCourse`.
+   - `courseSchemas.ts`: Single source of truth `courseFormSchema` + `CourseFormValues` (`z.infer`) covering title, description, thumbnail, category, subcategory, Free/Paid pricing, level, status, and instructor.
+   - `ManageCoursesPage.tsx` & `courseTableColumns.tsx` (`/admin/courses`): Search (`useDebounce`), category/level/pricing `FilterBar`, `DataTable` with `Pagination`, `+ Create course`, Edit, and Delete (`ConfirmDialog`).
+   - `CourseFormPage.tsx`, `CourseDetailsCard.tsx`, & `CourseSidebarPanel.tsx` (`/admin/courses/new` and `/admin/courses/:courseId/edit`): 2-column Create/Edit Course layout with `Save as draft` / `Save & publish` header actions, cascading category/subcategory selects, Free/Paid radio pills, `Course Thumbnail` (`FileInput` upload + URL input + preview), `Publishing Status` toggle, and `Danger Zone` delete (`ConfirmDialog`).
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.

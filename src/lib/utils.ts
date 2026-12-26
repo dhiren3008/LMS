@@ -1,5 +1,3 @@
-export { cn } from "cn";
-
 /** Return up to two uppercase initials from a user's full name. */
 export function getInitials(name: string): string {
   return name

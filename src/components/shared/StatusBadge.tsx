@@ -8,6 +8,7 @@ export type BadgeStatus =
   | 'inactive'
   | 'draft'
   | 'published'
+  | 'completed'
   | 'passed'
   | 'failed'
   | 'late'
@@ -21,6 +22,7 @@ const STATUS_STYLES: Record<BadgeStatus, string> = {
   inactive: 'bg-destructive/15 text-destructive border-destructive/30',
   draft: 'bg-warning/15 text-foreground border-warning/40',
   published: 'bg-success/15 text-success border-success/30',
+  completed: 'bg-success/15 text-success border-success/30',
   passed: 'bg-success/15 text-success border-success/30',
   failed: 'bg-destructive/15 text-destructive border-destructive/30',
   late: 'bg-warning/15 text-foreground border-warning/40',

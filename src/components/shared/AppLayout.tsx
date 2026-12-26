@@ -1,6 +1,14 @@
 import { useState } from 'react';
-import { Compass, LayoutDashboard, Menu, User } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  LayoutDashboard,
+  Menu,
+  User,
+} from 'lucide-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { cn } from 'cn';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { SidebarContent, type NavItem } from '@/components/shared/SidebarContent';
 import { StatusBadge } from '@/components/shared/StatusBadge';
@@ -22,6 +30,7 @@ export function AppLayout() {
   const { pathname } = useLocation();
   const currentUser = useAppSelector((state) => state.auth.currentUser);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   if (!currentUser) return null;
 
@@ -42,13 +51,32 @@ export function AppLayout() {
   return (
     <div className="flex min-h-screen bg-background text-foreground">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-sidebar-border md:block">
+      <aside
+        className={cn(
+          'relative hidden shrink-0 border-r border-sidebar-border transition-all duration-200 md:block',
+          sidebarCollapsed ? 'w-16' : 'w-64',
+        )}
+      >
         <SidebarContent
           user={currentUser}
           dashboardPath={dashboardPath}
           navItems={navItems}
+          collapsed={sidebarCollapsed}
           onLogout={handleLogout}
         />
+        <button
+          type="button"
+          onClick={() => setSidebarCollapsed((prev) => !prev)}
+          className="absolute -right-3 top-5 z-20 flex h-6 w-6 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-colors hover:bg-muted"
+          aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        >
+          {sidebarCollapsed ? (
+            <ChevronRight className="h-3.5 w-3.5" />
+          ) : (
+            <ChevronLeft className="h-3.5 w-3.5" />
+          )}
+        </button>
       </aside>
 
       {/* Mobile Slide-Out Drawer */}

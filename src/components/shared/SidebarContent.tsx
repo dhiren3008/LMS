@@ -15,6 +15,7 @@ interface SidebarContentProps {
   user: SafeUser;
   dashboardPath: string;
   navItems: NavItem[];
+  collapsed?: boolean;
   onLogout: () => void;
   onNavigate?: () => void;
   onCloseMobile?: () => void;
@@ -40,6 +41,7 @@ export function SidebarContent({
   user,
   dashboardPath,
   navItems,
+  collapsed = false,
   onLogout,
   onNavigate,
   onCloseMobile,
@@ -47,21 +49,29 @@ export function SidebarContent({
   return (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       {/* Brand Header */}
-      <div className="flex h-16 items-center justify-between border-b border-sidebar-border px-4">
+      <div
+        className={cn(
+          'flex h-16 items-center border-b border-sidebar-border',
+          collapsed ? 'justify-center px-2' : 'justify-between px-4',
+        )}
+      >
         <Link
           to={dashboardPath}
           onClick={onNavigate}
+          title={collapsed ? 'Skillify' : undefined}
           className="flex items-center gap-3"
         >
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
             <GraduationCap className="h-5 w-5" />
           </div>
-          <div className="leading-tight">
-            <span className="block text-base font-bold tracking-tight">Skillify</span>
-            <span className="block text-xs text-sidebar-foreground/70">
-              {ROLE_SUBTITLE[user.role]}
-            </span>
-          </div>
+          {!collapsed && (
+            <div className="leading-tight">
+              <span className="block text-base font-bold tracking-tight">Skillify</span>
+              <span className="block text-xs text-sidebar-foreground/70">
+                {ROLE_SUBTITLE[user.role]}
+              </span>
+            </div>
+          )}
         </Link>
 
         {onCloseMobile && (
@@ -77,7 +87,7 @@ export function SidebarContent({
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+      <nav className={cn('flex-1 space-y-1 overflow-y-auto py-4', collapsed ? 'px-2' : 'px-3')}>
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -86,9 +96,11 @@ export function SidebarContent({
               to={item.to}
               end={item.end}
               onClick={onNavigate}
+              title={collapsed ? item.label : undefined}
               className={({ isActive }) =>
                 cn(
-                  'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                  'flex items-center rounded-lg py-2 text-sm font-medium transition-colors',
+                  collapsed ? 'justify-center px-2' : 'gap-3 px-3',
                   isActive
                     ? 'bg-sidebar-primary text-sidebar-primary-foreground'
                     : 'text-sidebar-foreground/85 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
@@ -96,7 +108,7 @@ export function SidebarContent({
               }
             >
               <Icon className="h-4 w-4 shrink-0" />
-              <span>{item.label}</span>
+              {!collapsed && <span>{item.label}</span>}
             </NavLink>
           );
         })}
@@ -104,24 +116,35 @@ export function SidebarContent({
 
       {/* Pinned User Footer */}
       <div className="border-t border-sidebar-border p-3">
-        <div className="flex items-center gap-3 rounded-lg px-2 py-2">
+        <div
+          className={cn(
+            'flex items-center rounded-lg py-2',
+            collapsed ? 'flex-col gap-2 px-0' : 'gap-3 px-2',
+          )}
+        >
           {user.avatar ? (
             <img
               src={user.avatar}
               alt={user.name}
+              title={collapsed ? `${user.name} (${user.role})` : undefined}
               className="h-9 w-9 shrink-0 rounded-full object-cover"
             />
           ) : (
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sidebar-primary text-xs font-semibold text-sidebar-primary-foreground">
+            <div
+              title={collapsed ? `${user.name} (${user.role})` : undefined}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sidebar-primary text-xs font-semibold text-sidebar-primary-foreground"
+            >
               {getInitials(user.name)}
             </div>
           )}
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium">{user.name}</p>
-            <p className="truncate text-xs capitalize text-sidebar-foreground/70">
-              {user.role}
-            </p>
-          </div>
+          {!collapsed && (
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium">{user.name}</p>
+              <p className="truncate text-xs capitalize text-sidebar-foreground/70">
+                {user.role}
+              </p>
+            </div>
+          )}
           <Button
             type="button"
             variant="ghost"

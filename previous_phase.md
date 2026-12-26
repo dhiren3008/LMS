@@ -117,3 +117,30 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+---
+
+## Admin Console — Users & Roles (Completed Scope)
+
+> [!NOTE]
+> **Scope adjustments requested by user:** Focusing on Admin Console first. Skipped `Invite user`, `Active Session` column, and `Controls` column (`Manage role`, `Revoke session`, `Resend link`). Unified account status to `Active` / `Inactive` (`User.active`).
+
+### What We Built & How It Works
+1. **Shared Reusable Components (`src/components/shared/StatCard.tsx`, `StatusBadge.tsx`, `AppLayout.tsx`)**
+   - `StatCard.tsx`: Reusable KPI card supporting `title`, `value`, `icon`, `subtitle`, `isLoading` skeleton, `active` ring, and optional `onClick` filter behavior using Electric Violet tokens.
+   - `StatusBadge.tsx`: Added `'completed'` status pill (`bg-success/15 text-success border-success/30`).
+   - `AppLayout.tsx`: Added `Users & Roles` (`/admin/users`, `Users` icon) to Admin navigation and dynamic header titles for `/admin/users`, `/admin/users/:userId` (`User Details`), and `/admin/users/:userId/edit` (`Edit User Account`).
+
+2. **Users Data Layer & Schemas (`src/features/users/usersApi.ts`, `userSchemas.ts`, `db.json`)**
+   - `userSchemas.ts`: Exports `editUserSchema` and `EditUserFormValues` (`z.infer`) reusing `requiredText` and `emailField` from `src/lib/validations.ts`.
+   - `usersApi.ts`: Exports `getUsersManagementData`, `getUserAccountById`, `getUserDetails` (computes Instructor course student counts and Student enrollment progress `%` from `courses`, `enrollments`, `lessons`, and `lessonProgress`), `updateUserAccount` (enforces self-lockout protection and unique email check), and `deleteUserAccount` (blocks self-deletion and blocks deleting instructors assigned to courses).
+   - `db.json`: Seeded with 9 users across `admin`, `instructor`, and `student` roles (`active` and `inactive`) plus 3 sample enrollments for pagination, filtering, and User Details verification.
+
+3. **Users & Roles Pages & Routing (`src/features/users/`, `src/App.tsx`)**
+   - `ManageUsersPage.tsx` & `userTableColumns.tsx` (`/admin/users`): 3 real-data `StatCard`s (`Admins`, `Instructors`, `Students` with click-to-filter), debounced name/email search + Role & Status `FilterBar`, `DataTable` with `Pagination` (`PAGE_SIZE = 5`), `View` / `Edit` / `Delete` actions, and `ConfirmDialog` delete guard.
+   - `UserDetailsPage.tsx` & `UserDetailsCourses.tsx` (`/admin/users/:userId`): Displays user profile card alongside **Assigned Courses (Instructor)** and **Enrolled Courses (Student)** cards.
+   - `EditUserPage.tsx` (`/admin/users/:userId/edit`): 2-card layout (`User Identity & Role` + `Remove User` Danger Zone) with self-edit lock notice, `setCredentials` Redux sync when editing own Admin profile, preserved form input on API error (`FormAlert`), and `ConfirmDialog` delete.
+   - `src/App.tsx`: Added `/admin/users`, `/admin/users/:userId`, and `/admin/users/:userId/edit` inside `<ProtectedRoute allowedRoles={['admin']} />`.
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.

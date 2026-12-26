@@ -11,6 +11,16 @@
       "createdAt": "2026-01-01T09:00:00.000Z"
     },
     {
+      "id": "admin-2",
+      "name": "Nadia Patel",
+      "email": "nadia.patel@lms.com",
+      "password": "password123",
+      "role": "admin",
+      "avatar": "",
+      "active": false,
+      "createdAt": "2026-01-01T11:30:00.000Z"
+    },
+    {
       "id": "instructor-1",
       "name": "Priya Nair",
       "email": "instructor@lms.com",
@@ -21,6 +31,26 @@
       "createdAt": "2026-01-02T09:00:00.000Z"
     },
     {
+      "id": "instructor-2",
+      "name": "Dr. Elena Vance",
+      "email": "elena.vance@lms.com",
+      "password": "password123",
+      "role": "instructor",
+      "avatar": "",
+      "active": true,
+      "createdAt": "2026-01-02T14:15:00.000Z"
+    },
+    {
+      "id": "instructor-3",
+      "name": "Vikram Mehta",
+      "email": "vikram.mehta@lms.com",
+      "password": "password123",
+      "role": "instructor",
+      "avatar": "",
+      "active": false,
+      "createdAt": "2026-01-03T08:45:00.000Z"
+    },
+    {
       "id": "student-1",
       "name": "Rohan Verma",
       "email": "student@lms.com",
@@ -29,6 +59,36 @@
       "avatar": "",
       "active": true,
       "createdAt": "2026-01-03T09:00:00.000Z"
+    },
+    {
+      "id": "student-2",
+      "name": "Marcus Chen",
+      "email": "m.chen@lms.com",
+      "password": "password123",
+      "role": "student",
+      "avatar": "",
+      "active": true,
+      "createdAt": "2026-01-04T10:20:00.000Z"
+    },
+    {
+      "id": "student-3",
+      "name": "Sofia Alvarez",
+      "email": "s.alvarez@lms.com",
+      "password": "password123",
+      "role": "student",
+      "avatar": "",
+      "active": false,
+      "createdAt": "2026-01-05T16:10:00.000Z"
+    },
+    {
+      "id": "student-4",
+      "name": "Ananya Iyer",
+      "email": "ananya.iyer@lms.com",
+      "password": "password123",
+      "role": "student",
+      "avatar": "",
+      "active": true,
+      "createdAt": "2026-01-06T12:00:00.000Z"
     }
   ],
   "categories": [
@@ -75,7 +135,29 @@
   ],
   "modules": [],
   "lessons": [],
-  "enrollments": [],
+  "enrollments": [
+    {
+      "id": "enroll-1",
+      "userId": "student-1",
+      "courseId": "course-1",
+      "enrolledAt": "2026-01-10T10:00:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-2",
+      "userId": "student-1",
+      "courseId": "course-2",
+      "enrolledAt": "2026-01-12T15:30:00.000Z",
+      "completedAt": "2026-01-25T18:00:00.000Z"
+    },
+    {
+      "id": "enroll-3",
+      "userId": "student-2",
+      "courseId": "course-1",
+      "enrolledAt": "2026-01-14T11:45:00.000Z",
+      "completedAt": null
+    }
+  ],
   "payments": [],
   "lessonProgress": [],
   "bookmarks": [],

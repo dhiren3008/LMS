@@ -2,7 +2,7 @@ import { apiClient } from '@/api/client';
 import type { SafeUser, User } from '@/types';
 
 /** Remove the password field before storing or returning a user to Redux/UI. */
-function toSafeUser(user: User): SafeUser {
+export function toSafeUser(user: User): SafeUser {
   return {
     id: user.id,
     name: user.name,

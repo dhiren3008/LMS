@@ -5,10 +5,10 @@ import { useForm } from 'react-hook-form';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { FormAlert } from '@/components/shared/FormAlert';
+import { FormField } from '@/components/shared/FormField';
 import { PasswordInput } from '@/components/shared/PasswordInput';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { AuthShell } from '@/features/auth/AuthShell';
 import { loginUser } from '@/features/auth/authApi';
 import { loginSchema, type LoginFormValues } from '@/features/auth/authSchemas';
@@ -35,6 +35,7 @@ export function LoginPage() {
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
+    mode: 'onTouched',
     defaultValues: { email: '', password: '' },
   });
 
@@ -69,40 +70,36 @@ export function LoginPage() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         <FormAlert message={apiError} />
 
-        <div className="space-y-1.5">
-          <Label htmlFor="email">Email</Label>
+        <FormField label="Email" htmlFor="email" required error={errors.email?.message}>
           <Input
             id="email"
             type="email"
             placeholder="you@example.com"
             autoComplete="email"
+            aria-invalid={Boolean(errors.email)}
             {...register('email')}
           />
-          {errors.email && (
-            <p className="text-xs text-destructive">{errors.email.message}</p>
-          )}
-        </div>
+        </FormField>
 
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <Label htmlFor="password">Password</Label>
-            <Link
-              to="/forgot-password"
-              className="text-xs font-medium text-primary hover:underline"
-            >
+        <FormField
+          label="Password"
+          htmlFor="password"
+          required
+          error={errors.password?.message}
+          labelRight={
+            <Link to="/forgot-password" className="text-xs font-medium text-primary hover:underline">
               Forgot password?
             </Link>
-          </div>
+          }
+        >
           <PasswordInput
             id="password"
             placeholder="••••••••"
             autoComplete="current-password"
+            aria-invalid={Boolean(errors.password)}
             {...register('password')}
           />
-          {errors.password && (
-            <p className="text-xs text-destructive">{errors.password.message}</p>
-          )}
-        </div>
+        </FormField>
 
         <Button type="submit" className="w-full gap-2" size="lg" disabled={isSubmitting}>
           <span>{isSubmitting ? 'Signing in...' : 'Sign In'}</span>
@@ -110,9 +107,7 @@ export function LoginPage() {
         </Button>
 
         <div className="border-t border-border pt-4">
-          <p className="mb-2 text-xs font-medium text-muted-foreground">
-            Role-based quick fill
-          </p>
+          <p className="mb-2 text-xs font-medium text-muted-foreground">Role-based quick fill</p>
           <div className="grid grid-cols-3 gap-2">
             {QUICK_FILL_USERS.map((item) => {
               const isSelected = selectedDemo === item.email;

@@ -5,10 +5,10 @@ import { useForm } from 'react-hook-form';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { FormAlert } from '@/components/shared/FormAlert';
+import { FormField } from '@/components/shared/FormField';
 import { PasswordInput } from '@/components/shared/PasswordInput';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { AuthShell } from '@/features/auth/AuthShell';
 import { registerStudent } from '@/features/auth/authApi';
 import { registerSchema, type RegisterFormValues } from '@/features/auth/authSchemas';
@@ -27,6 +27,7 @@ export function RegisterPage() {
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
+    mode: 'onTouched',
     defaultValues: { name: '', email: '', password: '', confirmPassword: '' },
   });
 
@@ -54,59 +55,52 @@ export function RegisterPage() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         <FormAlert message={apiError} />
 
-        <div className="space-y-1.5">
-          <Label htmlFor="name">Full Name</Label>
+        <FormField label="Full Name" htmlFor="name" required error={errors.name?.message}>
           <Input
             id="name"
             type="text"
             placeholder="Rohan Verma"
             autoComplete="name"
+            aria-invalid={Boolean(errors.name)}
             {...register('name')}
           />
-          {errors.name && (
-            <p className="text-xs text-destructive">{errors.name.message}</p>
-          )}
-        </div>
+        </FormField>
 
-        <div className="space-y-1.5">
-          <Label htmlFor="email">Email</Label>
+        <FormField label="Email" htmlFor="email" required error={errors.email?.message}>
           <Input
             id="email"
             type="email"
             placeholder="student@example.com"
             autoComplete="email"
+            aria-invalid={Boolean(errors.email)}
             {...register('email')}
           />
-          {errors.email && (
-            <p className="text-xs text-destructive">{errors.email.message}</p>
-          )}
-        </div>
+        </FormField>
 
-        <div className="space-y-1.5">
-          <Label htmlFor="password">Password</Label>
+        <FormField label="Password" htmlFor="password" required error={errors.password?.message}>
           <PasswordInput
             id="password"
             placeholder="At least 6 characters"
             autoComplete="new-password"
+            aria-invalid={Boolean(errors.password)}
             {...register('password')}
           />
-          {errors.password && (
-            <p className="text-xs text-destructive">{errors.password.message}</p>
-          )}
-        </div>
+        </FormField>
 
-        <div className="space-y-1.5">
-          <Label htmlFor="confirmPassword">Confirm Password</Label>
+        <FormField
+          label="Confirm Password"
+          htmlFor="confirmPassword"
+          required
+          error={errors.confirmPassword?.message}
+        >
           <PasswordInput
             id="confirmPassword"
             placeholder="Re-enter your password"
             autoComplete="new-password"
+            aria-invalid={Boolean(errors.confirmPassword)}
             {...register('confirmPassword')}
           />
-          {errors.confirmPassword && (
-            <p className="text-xs text-destructive">{errors.confirmPassword.message}</p>
-          )}
-        </div>
+        </FormField>
 
         <Button type="submit" className="w-full gap-2" size="lg" disabled={isSubmitting}>
           <span>{isSubmitting ? 'Creating account...' : 'Create Student Account'}</span>

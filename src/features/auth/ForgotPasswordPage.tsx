@@ -4,10 +4,10 @@ import { CheckCircle2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { FormAlert } from '@/components/shared/FormAlert';
+import { FormField } from '@/components/shared/FormField';
 import { PasswordInput } from '@/components/shared/PasswordInput';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { AuthShell } from '@/features/auth/AuthShell';
 import { resetUserPassword, verifyEmailExists } from '@/features/auth/authApi';
 import {
@@ -24,11 +24,13 @@ export function ForgotPasswordPage() {
 
   const emailForm = useForm<ForgotEmailFormValues>({
     resolver: zodResolver(forgotEmailSchema),
+    mode: 'onTouched',
     defaultValues: { email: '' },
   });
 
   const resetForm = useForm<ResetPasswordFormValues>({
     resolver: zodResolver(resetPasswordSchema),
+    mode: 'onTouched',
     defaultValues: { newPassword: '', confirmPassword: '' },
   });
 
@@ -77,20 +79,20 @@ export function ForgotPasswordPage() {
         <form onSubmit={emailForm.handleSubmit(handleVerifyEmail)} className="space-y-4" noValidate>
           <FormAlert message={apiError} />
 
-          <div className="space-y-1.5">
-            <Label htmlFor="email">Registered Email</Label>
+          <FormField
+            label="Registered Email"
+            htmlFor="email"
+            required
+            error={emailForm.formState.errors.email?.message}
+          >
             <Input
               id="email"
               type="email"
               placeholder="you@example.com"
+              aria-invalid={Boolean(emailForm.formState.errors.email)}
               {...emailForm.register('email')}
             />
-            {emailForm.formState.errors.email && (
-              <p className="text-xs text-destructive">
-                {emailForm.formState.errors.email.message}
-              </p>
-            )}
-          </div>
+          </FormField>
 
           <Button
             type="submit"
@@ -111,33 +113,33 @@ export function ForgotPasswordPage() {
         <form onSubmit={resetForm.handleSubmit(handleResetPassword)} className="space-y-4" noValidate>
           <FormAlert message={apiError} />
 
-          <div className="space-y-1.5">
-            <Label htmlFor="newPassword">New Password</Label>
+          <FormField
+            label="New Password"
+            htmlFor="newPassword"
+            required
+            error={resetForm.formState.errors.newPassword?.message}
+          >
             <PasswordInput
               id="newPassword"
               placeholder="At least 6 characters"
+              aria-invalid={Boolean(resetForm.formState.errors.newPassword)}
               {...resetForm.register('newPassword')}
             />
-            {resetForm.formState.errors.newPassword && (
-              <p className="text-xs text-destructive">
-                {resetForm.formState.errors.newPassword.message}
-              </p>
-            )}
-          </div>
+          </FormField>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="confirmPassword">Confirm New Password</Label>
+          <FormField
+            label="Confirm New Password"
+            htmlFor="confirmPassword"
+            required
+            error={resetForm.formState.errors.confirmPassword?.message}
+          >
             <PasswordInput
               id="confirmPassword"
               placeholder="Re-enter your new password"
+              aria-invalid={Boolean(resetForm.formState.errors.confirmPassword)}
               {...resetForm.register('confirmPassword')}
             />
-            {resetForm.formState.errors.confirmPassword && (
-              <p className="text-xs text-destructive">
-                {resetForm.formState.errors.confirmPassword.message}
-              </p>
-            )}
-          </div>
+          </FormField>
 
           <Button
             type="submit"

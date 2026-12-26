@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
 import { useAppDispatch } from '@/app/hooks';
 import { FormAlert } from '@/components/shared/FormAlert';
+import { FormField } from '@/components/shared/FormField';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { UserAvatar } from '@/components/shared/UserAvatar';
 import { Button } from '@/components/ui/button';
@@ -15,7 +16,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { updateUserProfile } from '@/features/auth/authApi';
 import { profileInfoSchema, type ProfileInfoFormValues } from '@/features/auth/authSchemas';
 import { setCredentials } from '@/features/auth/authSlice';
@@ -30,11 +30,13 @@ export function ProfileDetailsCard({ user }: { user: SafeUser }) {
 
   const form = useForm<ProfileInfoFormValues>({
     resolver: zodResolver(profileInfoSchema),
+    mode: 'onTouched',
     values: { name: user.name, avatar: user.avatar },
   });
 
   const avatarPreviewUrl = useWatch({ control: form.control, name: 'avatar' });
   const namePreview = useWatch({ control: form.control, name: 'name' });
+  const { errors } = form.formState;
 
   const handleSubmit = async (values: ProfileInfoFormValues) => {
     setStatus(null);
@@ -74,26 +76,28 @@ export function ProfileDetailsCard({ user }: { user: SafeUser }) {
         <CardContent className="space-y-4">
           <FormAlert message={status?.message ?? null} variant={status?.type ?? 'error'} />
 
-          <div className="space-y-1.5">
-            <Label htmlFor="profile-name">Full Name</Label>
-            <Input id="profile-name" type="text" {...form.register('name')} />
-            {form.formState.errors.name && (
-              <p className="text-xs text-destructive">{form.formState.errors.name.message}</p>
-            )}
-          </div>
+          <FormField label="Full Name" htmlFor="profile-name" required error={errors.name?.message}>
+            <Input
+              id="profile-name"
+              type="text"
+              aria-invalid={Boolean(errors.name)}
+              {...form.register('name')}
+            />
+          </FormField>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="profile-avatar">Avatar URL (optional)</Label>
+          <FormField
+            label="Avatar URL (optional)"
+            htmlFor="profile-avatar"
+            error={errors.avatar?.message}
+          >
             <Input
               id="profile-avatar"
               type="url"
               placeholder="https://example.com/avatar.jpg"
+              aria-invalid={Boolean(errors.avatar)}
               {...form.register('avatar')}
             />
-            {form.formState.errors.avatar && (
-              <p className="text-xs text-destructive">{form.formState.errors.avatar.message}</p>
-            )}
-          </div>
+          </FormField>
         </CardContent>
 
         <CardFooter className="pt-4">

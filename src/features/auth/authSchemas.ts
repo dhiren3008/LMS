@@ -1,7 +1,11 @@
 import { z } from 'zod';
-
-const emailField = z.string().trim().email('Please enter a valid email address');
-const passwordField = z.string().min(6, 'Password must be at least 6 characters');
+import {
+  emailField,
+  optionalHttpUrl,
+  PASSWORD_MISMATCH_MESSAGE,
+  passwordField,
+  requiredText,
+} from '@/lib/validations';
 
 export const loginSchema = z.object({
   email: emailField,
@@ -12,13 +16,13 @@ export type LoginFormValues = z.infer<typeof loginSchema>;
 
 export const registerSchema = z
   .object({
-    name: z.string().trim().min(2, 'Name must be at least 2 characters'),
+    name: requiredText('Full name', 2, 80),
     email: emailField,
     password: passwordField,
     confirmPassword: z.string().min(1, 'Please confirm your password'),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
+    message: PASSWORD_MISMATCH_MESSAGE,
     path: ['confirmPassword'],
   });
 
@@ -36,21 +40,15 @@ export const resetPasswordSchema = z
     confirmPassword: z.string().min(1, 'Please confirm your new password'),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
-    message: 'Passwords do not match',
+    message: PASSWORD_MISMATCH_MESSAGE,
     path: ['confirmPassword'],
   });
 
 export type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;
 
 export const profileInfoSchema = z.object({
-  name: z.string().trim().min(2, 'Name must be at least 2 characters'),
-  avatar: z
-    .string()
-    .trim()
-    .refine(
-      (val) => val === '' || /^https?:\/\/.+/.test(val),
-      'Avatar must be a valid http(s) URL or left blank',
-    ),
+  name: requiredText('Full name', 2, 80),
+  avatar: optionalHttpUrl('Avatar'),
 });
 
 export type ProfileInfoFormValues = z.infer<typeof profileInfoSchema>;
@@ -62,7 +60,7 @@ export const changePasswordSchema = z
     confirmPassword: z.string().min(1, 'Please confirm your new password'),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
-    message: 'Passwords do not match',
+    message: PASSWORD_MISMATCH_MESSAGE,
     path: ['confirmPassword'],
   });
 

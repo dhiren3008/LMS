@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { FormAlert } from '@/components/shared/FormAlert';
+import { FormField } from '@/components/shared/FormField';
 import { PasswordInput } from '@/components/shared/PasswordInput';
 import { Button } from '@/components/ui/button';
 import {
@@ -12,7 +13,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
 import { changeUserPassword } from '@/features/auth/authApi';
 import {
   changePasswordSchema,
@@ -27,8 +27,11 @@ export function ChangePasswordCard({ userId }: { userId: string }) {
 
   const form = useForm<ChangePasswordFormValues>({
     resolver: zodResolver(changePasswordSchema),
+    mode: 'onTouched',
     defaultValues: { currentPassword: '', newPassword: '', confirmPassword: '' },
   });
+
+  const { errors } = form.formState;
 
   const handleSubmit = async (values: ChangePasswordFormValues) => {
     setStatus(null);
@@ -48,56 +51,54 @@ export function ChangePasswordCard({ userId }: { userId: string }) {
     <Card>
       <CardHeader>
         <CardTitle>Change Password</CardTitle>
-        <CardDescription>
-          Verify your current password before setting a new one.
-        </CardDescription>
+        <CardDescription>Verify your current password before setting a new one.</CardDescription>
       </CardHeader>
 
       <form onSubmit={form.handleSubmit(handleSubmit)} noValidate>
         <CardContent className="space-y-4">
           <FormAlert message={status?.message ?? null} variant={status?.type ?? 'error'} />
 
-          <div className="space-y-1.5">
-            <Label htmlFor="current-password">Current Password</Label>
+          <FormField
+            label="Current Password"
+            htmlFor="current-password"
+            required
+            error={errors.currentPassword?.message}
+          >
             <PasswordInput
               id="current-password"
               autoComplete="current-password"
+              aria-invalid={Boolean(errors.currentPassword)}
               {...form.register('currentPassword')}
             />
-            {form.formState.errors.currentPassword && (
-              <p className="text-xs text-destructive">
-                {form.formState.errors.currentPassword.message}
-              </p>
-            )}
-          </div>
+          </FormField>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="new-password">New Password</Label>
+          <FormField
+            label="New Password"
+            htmlFor="new-password"
+            required
+            error={errors.newPassword?.message}
+          >
             <PasswordInput
               id="new-password"
               autoComplete="new-password"
+              aria-invalid={Boolean(errors.newPassword)}
               {...form.register('newPassword')}
             />
-            {form.formState.errors.newPassword && (
-              <p className="text-xs text-destructive">
-                {form.formState.errors.newPassword.message}
-              </p>
-            )}
-          </div>
+          </FormField>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="confirm-new-password">Confirm New Password</Label>
+          <FormField
+            label="Confirm New Password"
+            htmlFor="confirm-new-password"
+            required
+            error={errors.confirmPassword?.message}
+          >
             <PasswordInput
               id="confirm-new-password"
               autoComplete="new-password"
+              aria-invalid={Boolean(errors.confirmPassword)}
               {...form.register('confirmPassword')}
             />
-            {form.formState.errors.confirmPassword && (
-              <p className="text-xs text-destructive">
-                {form.formState.errors.confirmPassword.message}
-              </p>
-            )}
-          </div>
+          </FormField>
         </CardContent>
 
         <CardFooter className="pt-4">

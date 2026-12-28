@@ -12,7 +12,7 @@ import { useAsyncData } from '@/hooks/useAsyncData';
 import { useDebounce } from '@/hooks/useDebounce';
 import type { SafeUser, UserRole } from '@/types';
 
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 7;
 
 /** Admin Users & Role Access view with real-data stat cards, filters, pagination, and CRUD actions. */
 export function ManageUsersPage() {

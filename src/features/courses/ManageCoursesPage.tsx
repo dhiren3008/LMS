@@ -14,7 +14,7 @@ import { getCourseManagementColumns } from '@/features/courses/courseTableColumn
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { useDebounce } from '@/hooks/useDebounce';
 
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 7;
 
 /** Admin Course Management view with search, filters, pagination, and delete confirmation. */
 export function ManageCoursesPage() {

@@ -170,3 +170,32 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+
+---
+
+## Reusable Profile Upgrade — Admin First (Completed Scope)
+
+> [!NOTE]
+> **Scope adjustments requested by user:** Built for Admin profile first while keeping one shared `/profile` route reused across all roles (`admin`, `instructor`, `student`). Kept `Profile Details` + `Change Password`, skipped `Active Sessions` to avoid fake/unpersisted session data, and locked profile/UI time zone to Indian Standard Time (`Asia/Kolkata`).
+
+### What We Built & How It Works
+1. **IST Single Source of Truth & Date Utility (`src/lib/utils.ts`, `src/features/auth/profileOptions.ts`)**
+   - Exported `IST_TIMEZONE` (`'Asia/Kolkata'`) and `formatDateTimeIST(isoDate)` from `src/lib/utils.ts` for consistent IST rendering across `db.json` UTC timestamps.
+   - Exported `DEFAULT_TIMEZONE` (`IST_TIMEZONE`), `DEFAULT_TIMEZONE_LABEL` (`'Asia/Kolkata (IST · UTC+05:30)'`), `NOTIFICATION_DIGEST_OPTIONS`, and IST-pinned `formatMemberSince` from `src/features/auth/profileOptions.ts`.
+
+2. **Types, Schemas, & Data Layer (`src/types/index.ts`, `authSchemas.ts`, `authApi.ts`, `authSlice.ts`, `usersApi.ts`, `db.json`)**
+   - Added `NotificationDigest` (`'instant' | 'daily' | 'weekly' | 'off'`) and optional `timezone` / `notificationDigest` fields to `User` (and `SafeUser`), normalizing `timezone` to `DEFAULT_TIMEZONE` (`'Asia/Kolkata'`) and `notificationDigest` to `'instant'` in `toSafeUser`, `registerStudent`, and `db.json`.
+   - Exported `assertEmailAvailable(email, excludeUserId)` from `authApi.ts` and reused it across `registerStudent`, `updateUserProfile`, and `usersApi.ts` (`updateUserAccount`).
+   - Updated `profileInfoSchema` (`name`, `email`, `avatar` via `optionalImageSource`, `timezone: z.literal(DEFAULT_TIMEZONE)`, `notificationDigest`) and `updateUserProfile` to persist all fields to `db.json` and sync Redux + `localStorage` via `setCredentials` (wrapped `localStorage.setItem` in `try/catch` inside `authSlice.ts` to guard against storage quota errors).
+
+3. **Shared File Helper & Avatar Sizing (`src/lib/file.ts`, `src/components/shared/FileInput.tsx`, `UserAvatar.tsx`)**
+   - Extracted `SelectedFileInfo` and `validateAndReadFile` into `src/lib/file.ts` and reused it in both `FileInput.tsx` and `ProfileIdentityHeader.tsx` (JPG/PNG/WebP, max `0.5 MB` for profile photos).
+   - Added `lg` (`h-14 w-14 text-base`) size support to `UserAvatar.tsx`.
+
+4. **Profile UI & Unsaved-Changes Guard (`src/features/auth/ProfilePage.tsx`, `ProfileDetailsCard.tsx`, `ProfileIdentityHeader.tsx`)**
+   - `ProfilePage.tsx`: `max-w-4xl` vertical stack with `<- Back` (via `getRoleHomePath(currentUser.role)`), an `"Unsaved changes"` pill, and `Save profile` button disabled until `isDirty` is true.
+   - `ProfileIdentityHeader.tsx` & `ProfileDetailsCard.tsx`: Live `UserAvatar` preview, role `StatusBadge`, IST `Member since <Month Year>`, **`Upload photo`** / **`Remove`** actions, read-only IST `Time zone` input, and editable `Full name`, `Email address`, and `Notification digest` with input preservation and `FormAlert` error handling.
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.

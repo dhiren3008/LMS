@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ErrorStateCard } from '@/components/shared/ErrorStateCard';
 import { buttonVariants } from '@/components/ui/button';
 import { AdminKpiGrid } from '@/features/dashboards/AdminKpiGrid';
+import { EnrollmentAnalyticsCard } from '@/features/dashboards/EnrollmentAnalyticsCard';
 import { getAdminDashboardData } from '@/features/dashboards/adminDashboardApi';
 import { useAsyncData } from '@/hooks/useAsyncData';
 
@@ -43,7 +44,19 @@ export function AdminDashboardPage() {
           onRetry={reload}
         />
       ) : (
-        <AdminKpiGrid kpis={data?.kpis ?? null} isLoading={loading} />
+        <div className="space-y-6">
+          <AdminKpiGrid kpis={data?.kpis ?? null} isLoading={loading} />
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <EnrollmentAnalyticsCard
+                year={displayYear}
+                data={data?.monthlyAnalytics ?? []}
+                isLoading={loading}
+              />
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -16,6 +16,7 @@ import {
 import type { ModuleFormValues } from '@/features/courses/contentSchemas';
 import { ModuleCard } from '@/features/courses/ModuleCard';
 import { ModuleFormModal } from '@/features/courses/ModuleFormModal';
+import { ModuleLessonsSection } from '@/features/courses/ModuleLessonsSection';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import type { Module } from '@/types';
 
@@ -183,11 +184,12 @@ export function CourseContentPage() {
                   setModuleToDelete(mod);
                 }}
               >
-                <p className="text-xs text-muted-foreground">
-                  {moduleLessons.length === 0
-                    ? 'No lessons in this module yet.'
-                    : `${moduleLessons.length} lesson(s) attached.`}
-                </p>
+                <ModuleLessonsSection
+                  courseId={courseId}
+                  moduleId={mod.id}
+                  lessons={moduleLessons}
+                  onChanged={reload}
+                />
               </ModuleCard>
             );
           })}

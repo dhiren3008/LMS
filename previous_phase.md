@@ -154,7 +154,8 @@
 > **Scope adjustments requested by user:** Focusing on Admin Console Enrollments only, aligned with Instructors and Students without adding unused Student/Instructor pages or extra code.
 
 ### What We Built & How It Works
-1. **Shared Building Blocks (`src/components/shared/ModalDialog.tsx`, `ConfirmDialog.tsx`)**
+1. **Shared Building Blocks (`src/lib/id.ts`, `src/components/shared/ModalDialog.tsx`, `ConfirmDialog.tsx`)**
+   - Added `src/lib/id.ts` exporting `DbCollection`, `COLLECTION_ID_PREFIXES`, `computeNextPrefixedId`, and `generateNextId` to generate sequential `max + 1` IDs (`student-5`, `course-3`, `enroll-7`, `pay-7`, `act-1`, `notif-1`, etc.) across all 17 `db.json` collections; wired into `authApi.ts`, `coursesApi.ts`, and `enrollmentsApi.ts`.
    - Extracted `ModalDialog` (`src/components/shared/ModalDialog.tsx`) for accessible modal backdrop, Escape-key close, and header layout, reused by `ConfirmDialog` and `EnrollStudentModal`.
 
 2. **Enrollments Data Layer & Schemas (`src/features/enrollments/enrollmentsApi.ts`, `enrollmentSchemas.ts`, `db.json`)**

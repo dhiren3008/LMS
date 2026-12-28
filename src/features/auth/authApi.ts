@@ -1,4 +1,5 @@
 import { apiClient } from '@/api/client';
+import { generateNextId } from '@/lib/id';
 import type { SafeUser, User } from '@/types';
 
 /** Remove the password field before storing or returning a user to Redux/UI. */
@@ -52,7 +53,9 @@ export async function registerStudent(
     throw new Error('An account with this email already exists.');
   }
 
+  const id = await generateNextId('users', 'student');
   const response = await apiClient.post<User>('/users', {
+    id,
     name: name.trim(),
     email: normalizedEmail,
     password,

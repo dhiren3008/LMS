@@ -1,6 +1,7 @@
 import { apiClient } from '@/api/client';
 import { toSafeUser } from '@/features/auth/authApi';
 import type { EnrollStudentFormValues } from '@/features/enrollments/enrollmentSchemas';
+import { generateNextId } from '@/lib/id';
 import type { Course, Enrollment, Payment, SafeUser, User } from '@/types';
 
 export type EnrollmentState = 'active' | 'completed';
@@ -126,8 +127,16 @@ export async function enrollStudentByAdmin(
     throw new Error(`${student.name} is already enrolled in "${course.title}".`);
   }
 
+  const [enrollmentId, activityId, notificationId, paymentId] = await Promise.all([
+    generateNextId('enrollments'),
+    generateNextId('activities'),
+    generateNextId('notifications'),
+    !course.isFree ? generateNextId('payments') : Promise.resolve(null),
+  ]);
+
   const now = new Date().toISOString();
   const enrollmentRes = await apiClient.post<Enrollment>('/enrollments', {
+    id: enrollmentId,
     userId: student.id,
     courseId: course.id,
     enrolledAt: now,
@@ -137,12 +146,14 @@ export async function enrollStudentByAdmin(
 
   const sideEffects: Promise<unknown>[] = [
     apiClient.post('/activities', {
+      id: activityId,
       userId: adminId,
       action: 'enrolled_student',
       targetTitle: `${student.name} · ${course.title}`,
       createdAt: now,
     }),
     apiClient.post('/notifications', {
+      id: notificationId,
       userId: student.id,
       type: 'enrollment',
       message: `You have been enrolled in "${course.title}".`,
@@ -151,10 +162,11 @@ export async function enrollStudentByAdmin(
     }),
   ];
 
-  if (!course.isFree) {
+  if (paymentId) {
     const amount = values.paymentMode === 'paid' ? course.price : 0;
     sideEffects.push(
       apiClient.post('/payments', {
+        id: paymentId,
         userId: student.id,
         courseId: course.id,
         enrollmentId: createdEnrollment.id,

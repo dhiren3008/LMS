@@ -1,6 +1,7 @@
 import { apiClient } from '@/api/client';
 import { toSafeUser } from '@/features/auth/authApi';
 import type { CourseFormValues } from '@/features/courses/courseSchemas';
+import { generateNextId } from '@/lib/id';
 import type { Category, Course, Lesson, Module, SafeUser, User } from '@/types';
 
 export interface CourseFormOptions {
@@ -97,7 +98,9 @@ export async function getCourseById(courseId: string): Promise<Course> {
 
 /** Create a new course record in db.json. */
 export async function createCourse(values: CourseFormValues): Promise<Course> {
+  const id = await generateNextId('courses');
   const response = await apiClient.post<Course>('/courses', {
+    id,
     ...values,
     subcategoryId: values.subcategoryId || null,
     price: values.isFree ? 0 : values.price,

@@ -3,13 +3,9 @@ import { FileText, Upload, X } from 'lucide-react';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
+import { validateAndReadFile, type SelectedFileInfo } from '@/lib/file';
 
-export interface SelectedFileInfo {
-  file: File;
-  name: string;
-  size: number;
-  dataUrl: string;
-}
+export type { SelectedFileInfo };
 
 interface FileInputProps {
   label: string;
@@ -51,43 +47,19 @@ export function FileInput({
   const displayError = localError ?? error;
   const displayName = selectedMeta?.name ?? currentFileName;
 
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    const lowerName = file.name.toLowerCase();
-    const hasValidExt = allowedExtensions.some((ext) =>
-      lowerName.endsWith(ext.toLowerCase()),
-    );
-
-    if (!hasValidExt) {
-      setLocalError(`Allowed formats: ${allowedExtensions.join(', ')}`);
-      event.target.value = '';
-      return;
-    }
-
-    const maxBytes = maxSizeMB * 1024 * 1024;
-    if (file.size > maxBytes) {
-      setLocalError(`File size must be ${maxSizeMB} MB or less.`);
-      event.target.value = '';
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => {
+    try {
+      const fileInfo = await validateAndReadFile(file, allowedExtensions, maxSizeMB);
       setLocalError(null);
-      setSelectedMeta({ name: file.name, size: file.size });
-      onFileSelect({
-        file,
-        name: file.name,
-        size: file.size,
-        dataUrl: typeof reader.result === 'string' ? reader.result : '',
-      });
-    };
-    reader.onerror = () => {
-      setLocalError('Could not read the selected file.');
-    };
-    reader.readAsDataURL(file);
+      setSelectedMeta({ name: fileInfo.name, size: fileInfo.size });
+      onFileSelect(fileInfo);
+    } catch (err) {
+      setLocalError(err instanceof Error ? err.message : 'Could not read the selected file.');
+      event.target.value = '';
+    }
   };
 
   const handleClear = () => {

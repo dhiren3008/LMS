@@ -6,13 +6,14 @@ interface UserAvatarProps {
   name: string;
   src?: string;
   title?: string;
-  size?: 'sm' | 'md';
+  size?: 'sm' | 'md' | 'lg';
   className?: string;
 }
 
 const SIZE_CLASSES = {
   sm: 'h-9 w-9 text-xs',
   md: 'h-12 w-12 text-sm',
+  lg: 'h-14 w-14 text-base',
 };
 
 /** Displays a user's avatar image and falls back cleanly to initials on missing/broken URL. */

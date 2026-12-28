@@ -1,7 +1,8 @@
 import { z } from 'zod';
+import { DEFAULT_TIMEZONE } from '@/features/auth/profileOptions';
 import {
   emailField,
-  optionalHttpUrl,
+  optionalImageSource,
   PASSWORD_MISMATCH_MESSAGE,
   passwordField,
   requiredText,
@@ -48,7 +49,10 @@ export type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;
 
 export const profileInfoSchema = z.object({
   name: requiredText('Full name', 2, 80),
-  avatar: optionalHttpUrl('Avatar'),
+  email: emailField,
+  avatar: optionalImageSource,
+  timezone: z.literal(DEFAULT_TIMEZONE),
+  notificationDigest: z.enum(['instant', 'daily', 'weekly', 'off']),
 });
 
 export type ProfileInfoFormValues = z.infer<typeof profileInfoSchema>;

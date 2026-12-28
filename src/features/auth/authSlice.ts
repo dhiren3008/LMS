@@ -27,7 +27,11 @@ function setLoggedInState(state: AuthState, user: SafeUser): void {
   state.currentUser = user;
   state.isAuthenticated = true;
   state.isInitializing = false;
-  localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+  try {
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+  } catch {
+    // Ignore storage quota errors so Redux auth state still succeeds.
+  }
 }
 
 function setLoggedOutState(state: AuthState): void {

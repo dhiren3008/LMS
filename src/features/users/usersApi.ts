@@ -1,5 +1,5 @@
 import { apiClient } from '@/api/client';
-import { toSafeUser } from '@/features/auth/authApi';
+import { assertEmailAvailable, toSafeUser } from '@/features/auth/authApi';
 import type { EditUserFormValues } from '@/features/users/userSchemas';
 import type { Course, Enrollment, Lesson, LessonProgress, SafeUser, User } from '@/types';
 
@@ -159,14 +159,7 @@ export async function updateUserAccount(
     }
   }
 
-  const normalizedEmail = values.email.trim().toLowerCase();
-  const existingRes = await apiClient.get<User[]>('/users', {
-    params: { email: normalizedEmail },
-  });
-  const duplicate = existingRes.data.find((u) => u.id !== userId);
-  if (duplicate) {
-    throw new Error('Another account already uses this email address.');
-  }
+  const normalizedEmail = await assertEmailAvailable(values.email, userId);
 
   const response = await apiClient.patch<User>(`/users/${userId}`, {
     name: values.name.trim(),

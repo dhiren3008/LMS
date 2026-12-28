@@ -1,8 +1,9 @@
 import { apiClient } from '@/api/client';
+import { DEFAULT_TIMEZONE } from '@/features/auth/profileOptions';
 import { generateNextId } from '@/lib/id';
-import type { SafeUser, User } from '@/types';
+import type { NotificationDigest, SafeUser, User } from '@/types';
 
-/** Remove the password field before storing or returning a user to Redux/UI. */
+/** Remove the password field and normalize preference defaults before returning to Redux/UI. */
 export function toSafeUser(user: User): SafeUser {
   return {
     id: user.id,
@@ -10,6 +11,8 @@ export function toSafeUser(user: User): SafeUser {
     email: user.email,
     role: user.role,
     avatar: user.avatar,
+    timezone: user.timezone === DEFAULT_TIMEZONE ? user.timezone : DEFAULT_TIMEZONE,
+    notificationDigest: user.notificationDigest ?? 'instant',
     active: user.active,
     createdAt: user.createdAt,
   };
@@ -41,17 +44,33 @@ export async function loginUser(email: string, password: string): Promise<SafeUs
   return toSafeUser(user);
 }
 
+/** Ensure no other account in db.json uses this email, returning the normalized address. */
+export async function assertEmailAvailable(
+  email: string,
+  excludeUserId?: string,
+): Promise<string> {
+  const normalizedEmail = email.trim().toLowerCase();
+  const response = await apiClient.get<User[]>('/users', {
+    params: { email: normalizedEmail },
+  });
+  const duplicate = response.data.find((u) => u.id !== excludeUserId);
+  if (duplicate) {
+    throw new Error(
+      excludeUserId
+        ? 'Another account already uses this email address.'
+        : 'An account with this email already exists.',
+    );
+  }
+  return normalizedEmail;
+}
+
 /** Register a new student account after checking that the email is unique. */
 export async function registerStudent(
   name: string,
   email: string,
   password: string,
 ): Promise<SafeUser> {
-  const normalizedEmail = email.trim().toLowerCase();
-  const existing = await findUserByEmail(normalizedEmail);
-  if (existing) {
-    throw new Error('An account with this email already exists.');
-  }
+  const normalizedEmail = await assertEmailAvailable(email);
 
   const id = await generateNextId('users', 'student');
   const response = await apiClient.post<User>('/users', {
@@ -61,6 +80,8 @@ export async function registerStudent(
     password,
     role: 'student',
     avatar: '',
+    timezone: DEFAULT_TIMEZONE,
+    notificationDigest: 'instant',
     active: true,
     createdAt: new Date().toISOString(),
   });
@@ -89,14 +110,25 @@ export async function fetchUserById(userId: string): Promise<SafeUser> {
   return toSafeUser(response.data);
 }
 
-/** Update the logged-in user's name and avatar URL in db.json. */
+/** Update the logged-in user's profile details and preferences in db.json. */
 export async function updateUserProfile(
   userId: string,
-  data: { name: string; avatar: string },
+  data: {
+    name: string;
+    email: string;
+    avatar: string;
+    timezone: string;
+    notificationDigest: NotificationDigest;
+  },
 ): Promise<SafeUser> {
+  const normalizedEmail = await assertEmailAvailable(data.email, userId);
+
   const response = await apiClient.patch<User>(`/users/${userId}`, {
     name: data.name.trim(),
+    email: normalizedEmail,
     avatar: data.avatar.trim(),
+    timezone: data.timezone,
+    notificationDigest: data.notificationDigest,
   });
   return toSafeUser(response.data);
 }

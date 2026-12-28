@@ -5,6 +5,7 @@ import { ErrorStateCard } from '@/components/shared/ErrorStateCard';
 import { buttonVariants } from '@/components/ui/button';
 import { AdminKpiGrid } from '@/features/dashboards/AdminKpiGrid';
 import { CompletionByTrackCard } from '@/features/dashboards/CompletionByTrackCard';
+import { DashboardCoursesSection } from '@/features/dashboards/DashboardCoursesSection';
 import { EnrollmentAnalyticsCard } from '@/features/dashboards/EnrollmentAnalyticsCard';
 import { RecentActivitiesCard } from '@/features/dashboards/RecentActivitiesCard';
 import { getAdminDashboardData } from '@/features/dashboards/adminDashboardApi';
@@ -54,6 +55,10 @@ export function AdminDashboardPage() {
               <EnrollmentAnalyticsCard
                 year={displayYear}
                 data={data?.monthlyAnalytics ?? []}
+                isLoading={loading}
+              />
+              <DashboardCoursesSection
+                courses={data?.courses ?? []}
                 isLoading={loading}
               />
             </div>

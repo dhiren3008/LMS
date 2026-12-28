@@ -89,6 +89,16 @@
       "avatar": "",
       "active": true,
       "createdAt": "2026-01-06T12:00:00.000Z"
+    },
+    {
+      "name": "Dhrien Patil",
+      "email": "dhi@gmail.com",
+      "password": "123456",
+      "role": "student",
+      "avatar": "",
+      "active": true,
+      "createdAt": "2026-12-28T04:40:12.850Z",
+      "id": "Z2qrIZXdd7k"
     }
   ],
   "categories": [
@@ -111,7 +121,7 @@
       "thumbnail": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&auto=format&fit=crop",
       "categoryId": "cat-1",
       "subcategoryId": null,
-      "price": 699,
+      "price": 499,
       "isFree": false,
       "level": "beginner",
       "status": "published",
@@ -156,9 +166,79 @@
       "courseId": "course-1",
       "enrolledAt": "2026-01-14T11:45:00.000Z",
       "completedAt": null
+    },
+    {
+      "id": "enroll-4",
+      "userId": "student-4",
+      "courseId": "course-1",
+      "enrolledAt": "2026-01-16T09:15:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-5",
+      "userId": "student-4",
+      "courseId": "course-2",
+      "enrolledAt": "2026-01-18T14:20:00.000Z",
+      "completedAt": "2026-01-30T17:00:00.000Z"
+    },
+    {
+      "id": "enroll-6",
+      "userId": "student-2",
+      "courseId": "course-2",
+      "enrolledAt": "2026-01-20T11:00:00.000Z",
+      "completedAt": null
     }
   ],
-  "payments": [],
+  "payments": [
+    {
+      "id": "pay-1",
+      "userId": "student-1",
+      "courseId": "course-1",
+      "enrollmentId": "enroll-1",
+      "amount": 499,
+      "createdAt": "2026-01-10T10:00:00.000Z"
+    },
+    {
+      "id": "pay-2",
+      "userId": "student-1",
+      "courseId": "course-2",
+      "enrollmentId": "enroll-2",
+      "amount": 499,
+      "createdAt": "2026-01-12T15:30:00.000Z"
+    },
+    {
+      "id": "pay-3",
+      "userId": "student-2",
+      "courseId": "course-1",
+      "enrollmentId": "enroll-3",
+      "amount": 499,
+      "createdAt": "2026-01-14T11:45:00.000Z"
+    },
+    {
+      "id": "pay-4",
+      "userId": "student-4",
+      "courseId": "course-1",
+      "enrollmentId": "enroll-4",
+      "amount": 499,
+      "createdAt": "2026-01-16T09:15:00.000Z"
+    },
+    {
+      "id": "pay-5",
+      "userId": "student-4",
+      "courseId": "course-2",
+      "enrollmentId": "enroll-5",
+      "amount": 0,
+      "createdAt": "2026-01-18T14:20:00.000Z"
+    },
+    {
+      "id": "pay-6",
+      "userId": "student-2",
+      "courseId": "course-2",
+      "enrollmentId": "enroll-6",
+      "amount": 499,
+      "createdAt": "2026-01-20T11:00:00.000Z"
+    }
+  ],
   "lessonProgress": [],
   "bookmarks": [],
   "quizzes": [],

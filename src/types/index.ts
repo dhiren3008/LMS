@@ -1,4 +1,5 @@
 export type UserRole = 'admin' | 'instructor' | 'student';
+export type NotificationDigest = 'instant' | 'daily' | 'weekly' | 'off';
 export type CourseStatus = 'draft' | 'published';
 export type CourseLevel = 'beginner' | 'intermediate' | 'advanced';
 export type QuestionType = 'single' | 'multiple';
@@ -10,6 +11,8 @@ export interface User {
   password: string;
   role: UserRole;
   avatar: string;
+  timezone?: string;
+  notificationDigest?: NotificationDigest;
   active: boolean;
   createdAt: string;
 }

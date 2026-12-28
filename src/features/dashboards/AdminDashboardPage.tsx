@@ -1,11 +1,50 @@
-import { StarterDashboard } from '@/features/dashboards/StarterDashboard';
+import { useCallback } from 'react';
+import { Plus } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ErrorStateCard } from '@/components/shared/ErrorStateCard';
+import { buttonVariants } from '@/components/ui/button';
+import { AdminKpiGrid } from '@/features/dashboards/AdminKpiGrid';
+import { getAdminDashboardData } from '@/features/dashboards/adminDashboardApi';
+import { useAsyncData } from '@/hooks/useAsyncData';
 
+/** Admin Console Overview dashboard with live KPIs, analytics, activities, and courses. */
 export function AdminDashboardPage() {
+  const fetchDashboard = useCallback(() => getAdminDashboardData(), []);
+  const { data, loading, error, reload } = useAsyncData(
+    fetchDashboard,
+    'Unable to load Admin Dashboard metrics. Please check that the server is running and try again.',
+  );
+
+  const displayYear = data?.year ?? new Date().getFullYear();
+
   return (
-    <StarterDashboard
-      title="Admin Dashboard"
-      description="Manage platform users, courses, categories, and reports."
-      upcomingNote="Course management, user tables, and analytics charts will be added in Phases 3 and 6."
-    />
+    <div className="space-y-6">
+      {/* Action Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="inline-flex items-center rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
+            Academic Year {displayYear}
+          </span>
+          <p className="text-sm text-muted-foreground">
+            Live overview of students, courses, enrollments, and revenue
+          </p>
+        </div>
+
+        <Link to="/admin/courses/new" className={buttonVariants()}>
+          <Plus className="h-4 w-4" />
+          Create course
+        </Link>
+      </div>
+
+      {error && !loading ? (
+        <ErrorStateCard
+          title="Unable to Load Dashboard"
+          message={error}
+          onRetry={reload}
+        />
+      ) : (
+        <AdminKpiGrid kpis={data?.kpis ?? null} isLoading={loading} />
+      )}
+    </div>
   );
 }

@@ -10,77 +10,17 @@ import {
 } from 'recharts';
 import { cn } from 'cn';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import type { MonthlyAnalyticsPoint } from '@/features/dashboards/adminDashboardApi';
-
-type ChartMetricMode = 'enrollments' | 'revenue';
+import {
+  type ChartMetricMode,
+  getMonthlyPeakSummary,
+  type MonthlyAnalyticsPoint,
+} from '@/features/dashboards/adminDashboardApi';
+import { EnrollmentChartTooltip } from '@/features/dashboards/enrollmentChartParts';
 
 interface EnrollmentAnalyticsCardProps {
   year: number;
   data: MonthlyAnalyticsPoint[];
   isLoading: boolean;
-}
-
-interface CustomTooltipProps {
-  active?: boolean;
-  label?: string;
-  mode: ChartMetricMode;
-  payload?: Array<{
-    name?: string;
-    value?: number;
-    color?: string;
-  }>;
-}
-
-function ChartTooltip({ active, label, mode, payload }: CustomTooltipProps) {
-  if (!active || !payload?.length) return null;
-
-  return (
-    <div className="rounded-lg border border-border bg-card px-3 py-2 text-xs shadow-sm">
-      <p className="mb-1 font-semibold text-foreground">{label}</p>
-      <div className="space-y-1">
-        {payload.map((entry) => {
-          const rawValue = entry.value ?? 0;
-          const formatted =
-            mode === 'revenue'
-              ? `$${rawValue.toLocaleString('en-US')}`
-              : rawValue.toLocaleString('en-US');
-
-          return (
-            <div key={entry.name} className="flex items-center justify-between gap-4">
-              <span className="flex items-center gap-1.5 text-muted-foreground">
-                <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: entry.color }}
-                />
-                {entry.name}
-              </span>
-              <span className="font-medium text-foreground">{formatted}</span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function getPeakSummary(data: MonthlyAnalyticsPoint[], mode: ChartMetricMode): string {
-  if (data.length === 0) return 'No data available';
-
-  const peak = data.reduce((best, current) => {
-    const bestVal = mode === 'revenue' ? best.revenue : best.totalEnrollments;
-    const curVal = mode === 'revenue' ? current.revenue : current.totalEnrollments;
-    return curVal > bestVal ? current : best;
-  });
-
-  if (mode === 'revenue') {
-    return peak.revenue > 0
-      ? `${peak.month} peak: $${peak.revenue.toLocaleString('en-US')}`
-      : 'No revenue recorded';
-  }
-
-  return peak.totalEnrollments > 0
-    ? `${peak.month} peak: ${peak.totalEnrollments} enrollments`
-    : 'No enrollments recorded';
 }
 
 /** Monthly 12-bar analytics chart supporting Enrollments vs Revenue toggle. */
@@ -90,7 +30,7 @@ export function EnrollmentAnalyticsCard({
   isLoading,
 }: EnrollmentAnalyticsCardProps) {
   const [mode, setMode] = useState<ChartMetricMode>('enrollments');
-  const peakText = getPeakSummary(data, mode);
+  const peakText = getMonthlyPeakSummary(data, mode);
 
   return (
     <Card>
@@ -169,7 +109,7 @@ export function EnrollmentAnalyticsCard({
                 />
                 <Tooltip
                   cursor={{ fill: 'var(--muted)', opacity: 0.5 }}
-                  content={<ChartTooltip mode={mode} />}
+                  content={<EnrollmentChartTooltip mode={mode} />}
                 />
                 {mode === 'enrollments' ? (
                   <>

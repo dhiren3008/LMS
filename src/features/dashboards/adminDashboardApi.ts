@@ -85,6 +85,32 @@ export interface DashboardCourseRow {
   createdAt: string;
 }
 
+export type ChartMetricMode = 'enrollments' | 'revenue';
+
+/** Compute the peak month summary label from monthly enrollment or revenue series. */
+export function getMonthlyPeakSummary(
+  data: MonthlyAnalyticsPoint[],
+  mode: ChartMetricMode,
+): string {
+  if (data.length === 0) return 'No data available';
+
+  const peak = data.reduce((best, current) => {
+    const bestVal = mode === 'revenue' ? best.revenue : best.totalEnrollments;
+    const curVal = mode === 'revenue' ? current.revenue : current.totalEnrollments;
+    return curVal > bestVal ? current : best;
+  });
+
+  if (mode === 'revenue') {
+    return peak.revenue > 0
+      ? `${peak.month} peak: $${peak.revenue.toLocaleString('en-US')}`
+      : 'No revenue recorded';
+  }
+
+  return peak.totalEnrollments > 0
+    ? `${peak.month} peak: ${peak.totalEnrollments} enrollments`
+    : 'No enrollments recorded';
+}
+
 export interface AdminDashboardData {
   year: number;
   kpis: AdminDashboardKpis;

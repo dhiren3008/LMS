@@ -225,3 +225,30 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+
+---
+
+## Admin Console — Overview Dashboard (Completed Scope)
+
+> [!NOTE]
+> **Scope decisions:** Built the Admin Overview Dashboard (`/admin`) using real derived metrics from `db.json` and Electric Violet CSS tokens. Deferred `Export CSV` (until Reports & CSV) and omitted unbuilt `Certificates` / `Reports & CSV` sidebar links from `AppLayout`. Because Phase 4 (`lessonProgress`) is not built yet, completion % and **Completion by track** derive from `enrollments.completedAt`.
+
+### What We Built & How It Works
+1. **Shared Time Formatter & Seed Data (`src/lib/utils.ts`, `notificationConfig.ts`, `db.json`)**
+   - Exported `formatRelativeOrDateIST(isoDate)` in `src/lib/utils.ts` and reused it in `notificationConfig.ts` (`formatNotificationTime`) and `RecentActivitiesCard.tsx`.
+   - Enriched `db.json` with multi-month 2026 records across `users` (16), `categories` (6, including 4 parent tracks), `courses` (8, published + draft), `enrollments` (34 unique pairs across Jan–Dec), `payments` (27), and `activities` (8).
+
+2. **Dashboard Data & Aggregation Layer (`src/features/dashboards/adminDashboardApi.ts`)**
+   - Exported `getAdminDashboardData()` fetching `users`, `categories`, `courses`, `enrollments`, `payments`, and `activities` via `apiClient` in parallel, stripping passwords with `toSafeUser`, and computing IST-bucketed KPIs, 12-month analytics, track completion %, recent activities, and course enrollment counts.
+
+3. **Dashboard UI Components (`src/features/dashboards/`)**
+   - `AdminDashboardPage.tsx`: Uses `useAsyncData(getAdminDashboardData)`, `ErrorStateCard` retry, `Academic Year` badge, and `+ Create course` shortcut (`/admin/courses/new`).
+   - `AdminKpiGrid.tsx`: Renders 5 clickable `StatCard`s (**Total students**, **Total instructors**, **Total courses**, **Active enrollments**, **Total revenue**) navigating to `/admin/users`, `/admin/courses`, and `/admin/enrollments`.
+   - `EnrollmentAnalyticsCard.tsx` & `enrollmentChartParts.tsx`: Recharts 12-month `BarChart` with `Enrollments` (`totalEnrollments` vs `completions`) and `Revenue` toggle tabs, theme-token tooltip, and computed peak month callout.
+   - `RecentActivitiesCard.tsx`: Displays recent `activities` with actor/action formatting, relative/IST timestamps, and a header `View all` link to `/admin/enrollments`.
+   - `CompletionByTrackCard.tsx`: Displays parent-category completion progress bars using semantic Electric Violet chart tokens.
+   - `DashboardCoursesSection.tsx` & `dashboardCourseColumns.tsx`: Embedded `Course management` preview reusing `FilterBar`, `DataTable`, `StatusBadge`, and `useDebounce` (`Filter by title...`, `All status` / `Published` / `Draft`, 3-per-page pagination, and clickable titles to `/admin/courses/:courseId/edit`).
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.

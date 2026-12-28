@@ -49,13 +49,13 @@ export function ChangePasswordCard({ userId }: { userId: string }) {
 
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="border-b border-border/60 pb-5">
         <CardTitle>Change Password</CardTitle>
         <CardDescription>Verify your current password before setting a new one.</CardDescription>
       </CardHeader>
 
       <form onSubmit={form.handleSubmit(handleSubmit)} noValidate>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-5 pt-5 pb-6">
           <FormAlert message={status?.message ?? null} variant={status?.type ?? 'error'} />
 
           <FormField
@@ -101,7 +101,7 @@ export function ChangePasswordCard({ userId }: { userId: string }) {
           </FormField>
         </CardContent>
 
-        <CardFooter className="pt-4">
+        <CardFooter className="justify-end">
           <Button type="submit" disabled={form.formState.isSubmitting}>
             {form.formState.isSubmitting ? 'Updating...' : 'Update Password'}
           </Button>

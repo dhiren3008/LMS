@@ -15,6 +15,7 @@ import { AdminDashboardPage } from '@/features/dashboards/AdminDashboardPage';
 import { InstructorDashboardPage } from '@/features/dashboards/InstructorDashboardPage';
 import { StudentDashboardPage } from '@/features/dashboards/StudentDashboardPage';
 import { EditUserPage } from '@/features/users/EditUserPage';
+import { ManageEnrollmentsPage } from '@/features/enrollments/ManageEnrollmentsPage';
 import { ManageUsersPage } from '@/features/users/ManageUsersPage';
 import { UserDetailsPage } from '@/features/users/UserDetailsPage';
 
@@ -50,6 +51,7 @@ function App() {
           <Route path="/admin/users" element={<ManageUsersPage />} />
           <Route path="/admin/users/:userId" element={<UserDetailsPage />} />
           <Route path="/admin/users/:userId/edit" element={<EditUserPage />} />
+          <Route path="/admin/enrollments" element={<ManageEnrollmentsPage />} />
         </Route>
       </Route>
 

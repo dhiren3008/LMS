@@ -144,3 +144,28 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+
+---
+
+## Admin Console — Enrollments (Completed Scope)
+
+> [!NOTE]
+> **Scope adjustments requested by user:** Focusing on Admin Console Enrollments only, aligned with Instructors and Students without adding unused Student/Instructor pages or extra code.
+
+### What We Built & How It Works
+1. **Shared Building Blocks (`src/components/shared/ModalDialog.tsx`, `ConfirmDialog.tsx`)**
+   - Extracted `ModalDialog` (`src/components/shared/ModalDialog.tsx`) for accessible modal backdrop, Escape-key close, and header layout, reused by `ConfirmDialog` and `EnrollStudentModal`.
+
+2. **Enrollments Data Layer & Schemas (`src/features/enrollments/enrollmentsApi.ts`, `enrollmentSchemas.ts`, `db.json`)**
+   - `enrollmentSchemas.ts`: Exports `enrollStudentSchema` and `EnrollStudentFormValues` (`z.infer`) reusing `requiredText` from `src/lib/validations.ts`.
+   - `enrollmentsApi.ts`: Exports `getEnrollmentsManagementData` (enriches `enrollments` with `student`, `course`, `instructor`, `paymentLabel`, and `state`), `filterEnrollmentRows`, `enrollStudentByAdmin` (verifies active `student`, `published` course, and duplicate `(userId, courseId)` guard, then writes `enrollments`, optional `payments`, `activities`, and student `notifications` to `db.json`), and `removeEnrollment` (deletes the enrollment and its linked `payments`).
+   - `db.json`: Seeded 6 realistic enrollments and matching payment records across active students and published courses.
+
+3. **Enrollments Ledger & Modal (`src/features/enrollments/`, `AppLayout.tsx`, `App.tsx`)**
+   - `ManageEnrollmentsPage.tsx`, `enrollmentTableColumns.tsx`, & `enrollmentFilters.ts` (`/admin/enrollments`): Displays `Enrollment ID`, clickable `Student` (`/admin/users/:userId`), clickable `Course` (`/admin/courses/:courseId/edit`) with clickable `Instructor` (`/admin/users/:instructorId`) subtitle, `Payment`, `State` (`StatusBadge`), and `Remove` action (`ConfirmDialog`), plus debounced search and `State` / `Course` / `Instructor` `FilterBar` with `Pagination` (`PAGE_SIZE = 5`).
+   - `EnrollStudentModal.tsx`: Modal dialog built on `ModalDialog` using React Hook Form + Zod (`mode: 'onTouched'`, `FormField`, `FormAlert`) that restricts choices to active students and published courses, disables already-enrolled courses for the selected student, previews the assigned instructor & price, and lets Admins choose between recording payment or applying a comp/free override on paid courses.
+   - `AppLayout.tsx` & `App.tsx`: Added `Enrollments` (`/admin/enrollments`, `ClipboardList` icon) to Admin navigation and `<ProtectedRoute allowedRoles={['admin']} />`.
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.

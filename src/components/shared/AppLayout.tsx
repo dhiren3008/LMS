@@ -3,6 +3,7 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
+  ClipboardList,
   Compass,
   LayoutDashboard,
   Menu,
@@ -22,6 +23,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/admin/courses': 'Course Management',
   '/admin/courses/new': 'Create Course',
   '/admin/users': 'Users & Role Access',
+  '/admin/enrollments': 'Enrollments',
   '/instructor': 'Instructor Dashboard',
   '/student': 'Student Dashboard',
   '/courses': 'Browse Courses',
@@ -62,6 +64,7 @@ export function AppLayout() {
           { label: 'Overview', to: dashboardPath, icon: LayoutDashboard, end: true },
           { label: 'Courses', to: '/admin/courses', icon: BookOpen },
           { label: 'Users & Roles', to: '/admin/users', icon: Users },
+          { label: 'Enrollments', to: '/admin/enrollments', icon: ClipboardList },
           { label: 'Profile', to: '/profile', icon: User },
         ]
       : [

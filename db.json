@@ -339,7 +339,14 @@
       "createdAt": "2026-12-10T08:30:00.000Z"
     }
   ],
-  "modules": [],
+  "modules": [
+    {
+      "courseId": "course-1",
+      "position": 1,
+      "title": "asf",
+      "id": "_Q7NbhsQCZA"
+    }
+  ],
   "lessons": [],
   "enrollments": [
     {

@@ -199,3 +199,29 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+
+---
+
+## Reusable Notifications Center — All Dashboards (Completed Scope)
+
+> [!NOTE]
+> **Scope decisions:** Built one shared `/notifications` route and top-right header Bell reused across Admin, Instructor, and Student dashboards. Supports optional `title` (with type fallback), one-way **Mark read** + **Mark all as read**, role-specific filter tabs, and relative/IST timestamps. Admin broadcast/announcement composer remains deferred.
+
+### What We Built & How It Works
+1. **Types, Seed Data, & API (`src/types/index.ts`, `enrollmentsApi.ts`, `db.json`, `src/features/notifications/notificationsApi.ts`)**
+   - Added `NotificationType` and optional `title?: string` to `Notification`; added `title: 'Course enrollment confirmed'` in `enrollmentsApi.ts`.
+   - Seeded `db.json` with 9 realistic notifications (`notif-1`..`notif-9`) across `admin-1`, `instructor-1`, and `student-1`.
+   - Exported `getUserNotifications`, `markNotificationRead`, and `markAllNotificationsRead` in `notificationsApi.ts`.
+
+2. **Redux State & Role Config (`notificationsSlice.ts`, `src/app/store.ts`, `notificationConfig.ts`)**
+   - `notificationsSlice.ts`: Manages `items`, `status`, `error`, `actionError`, `markingIds`, and `isMarkingAll` with RTK `condition` double-click guards and automatic reset on `logout`; registered as `notifications` in `src/app/store.ts`.
+   - `notificationConfig.ts`: Exports `getNotificationMeta`, `getNotificationTabs(role)` (tailored category tabs per role alongside `All` and `Unread`), and `formatNotificationTime` (relative `< 24h`, IST date `>= 24h`, and `fullIST` tooltip via `formatDateTimeIST`).
+
+3. **Header Bell & Notifications Center UI (`NotificationBell.tsx`, `AppLayout.tsx`, `NotificationRow.tsx`, `NotificationsPage.tsx`, `App.tsx`)**
+   - `NotificationBell.tsx`: Top-right header icon with live derived unread badge (`9+` cap) navigating to `/notifications`.
+   - `AppLayout.tsx`: Dispatches `fetchNotifications(userId)` on login/user change and renders `<NotificationBell />` beside the role `StatusBadge`.
+   - `NotificationRow.tsx` & `NotificationsPage.tsx`: Displays unread summary pill, **Mark all as read**, role tabs, loading skeletons, `ErrorStateCard` with retry, `FormAlert` action error banner, and empty states; routed at `/notifications` inside `<ProtectedRoute>`.
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.

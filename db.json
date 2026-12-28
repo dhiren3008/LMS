@@ -119,6 +119,78 @@
       "active": true,
       "createdAt": "2026-12-28T04:40:12.850Z",
       "id": "Z2qrIZXdd7k"
+    },
+    {
+      "id": "instructor-4",
+      "name": "Julian Mercer",
+      "email": "julian.mercer@lms.com",
+      "password": "password123",
+      "role": "instructor",
+      "avatar": "",
+      "timezone": "Asia/Kolkata",
+      "notificationDigest": "instant",
+      "active": true,
+      "createdAt": "2026-10-08T09:30:00.000Z"
+    },
+    {
+      "id": "student-5",
+      "name": "Aarushi Nair",
+      "email": "aarushi.nair@lms.com",
+      "password": "password123",
+      "role": "student",
+      "avatar": "",
+      "timezone": "Asia/Kolkata",
+      "notificationDigest": "instant",
+      "active": true,
+      "createdAt": "2026-03-11T10:15:00.000Z"
+    },
+    {
+      "id": "student-6",
+      "name": "Kabir Malhotra",
+      "email": "kabir.malhotra@lms.com",
+      "password": "password123",
+      "role": "student",
+      "avatar": "",
+      "timezone": "Asia/Kolkata",
+      "notificationDigest": "daily",
+      "active": true,
+      "createdAt": "2026-06-14T11:40:00.000Z"
+    },
+    {
+      "id": "student-7",
+      "name": "Mei Lin",
+      "email": "mei.lin@lms.com",
+      "password": "password123",
+      "role": "student",
+      "avatar": "",
+      "timezone": "Asia/Kolkata",
+      "notificationDigest": "instant",
+      "active": true,
+      "createdAt": "2026-09-05T08:20:00.000Z"
+    },
+    {
+      "id": "student-8",
+      "name": "Liam O'Connor",
+      "email": "liam.oconnor@lms.com",
+      "password": "password123",
+      "role": "student",
+      "avatar": "",
+      "timezone": "Asia/Kolkata",
+      "notificationDigest": "weekly",
+      "active": true,
+      "createdAt": "2026-12-03T09:00:00.000Z"
+    },
+    {
+      "id": "student-9",
+      "name": "Zara Siddiqui",
+      "email": "zara.siddiqui@lms.com",
+      "password": "password123",
+      "role": "student",
+      "avatar": "",
+      "timezone": "Asia/Kolkata",
+      "notificationDigest": "instant",
+      "active": true,
+      "createdAt": "2026-12-18T13:10:00.000Z"
     }
   ],
   "categories": [
@@ -131,6 +203,26 @@
       "id": "cat-2",
       "name": "UI/UX Design",
       "parentId": null
+    },
+    {
+      "id": "cat-3",
+      "name": "Data Science & AI",
+      "parentId": null
+    },
+    {
+      "id": "cat-4",
+      "name": "Cloud & Architecture",
+      "parentId": null
+    },
+    {
+      "id": "cat-5",
+      "name": "Frontend Frameworks",
+      "parentId": "cat-1"
+    },
+    {
+      "id": "cat-6",
+      "name": "Design Systems",
+      "parentId": "cat-2"
     }
   ],
   "courses": [
@@ -161,6 +253,90 @@
       "status": "published",
       "instructorId": "instructor-1",
       "createdAt": "2026-01-06T10:00:00.000Z"
+    },
+    {
+      "id": "course-3",
+      "title": "Distributed Systems Architecture",
+      "description": "Design fault-tolerant microservices, consensus protocols, and scalable event-driven backends.",
+      "thumbnail": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop",
+      "categoryId": "cat-4",
+      "subcategoryId": null,
+      "price": 149,
+      "isFree": false,
+      "level": "advanced",
+      "status": "published",
+      "instructorId": "instructor-2",
+      "createdAt": "2026-02-04T10:00:00.000Z"
+    },
+    {
+      "id": "course-4",
+      "title": "Product Design Systems",
+      "description": "Build scalable component tokens, Figma-to-code handoffs, and multi-brand UI foundations.",
+      "thumbnail": "https://images.unsplash.com/photo-1545235617-9465d2a55698?w=800&auto=format&fit=crop",
+      "categoryId": "cat-2",
+      "subcategoryId": "cat-6",
+      "price": 0,
+      "isFree": true,
+      "level": "intermediate",
+      "status": "published",
+      "instructorId": "instructor-4",
+      "createdAt": "2026-03-09T11:30:00.000Z"
+    },
+    {
+      "id": "course-5",
+      "title": "Applied Machine Learning",
+      "description": "Train, evaluate, and deploy supervised and unsupervised models using Python and scikit-learn.",
+      "thumbnail": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&auto=format&fit=crop",
+      "categoryId": "cat-3",
+      "subcategoryId": null,
+      "price": 199,
+      "isFree": false,
+      "level": "intermediate",
+      "status": "published",
+      "instructorId": "instructor-1",
+      "createdAt": "2026-04-12T09:15:00.000Z"
+    },
+    {
+      "id": "course-6",
+      "title": "Python for Data Engineering",
+      "description": "Build reliable ETL pipelines, batch transformations, and analytical warehouses in Python.",
+      "thumbnail": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop",
+      "categoryId": "cat-3",
+      "subcategoryId": null,
+      "price": 299,
+      "isFree": false,
+      "level": "beginner",
+      "status": "published",
+      "instructorId": "instructor-2",
+      "createdAt": "2026-07-18T14:00:00.000Z"
+    },
+    {
+      "id": "course-7",
+      "title": "Kubernetes & Cloud Native Ops",
+      "description": "Automate container orchestration, observability, and zero-downtime rollouts in production.",
+      "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop",
+      "categoryId": "cat-4",
+      "subcategoryId": null,
+      "price": 249,
+      "isFree": false,
+      "level": "advanced",
+      "status": "draft",
+      "instructorId": "instructor-4",
+      "createdAt": "2026-11-22T10:45:00.000Z"
+    },
+    {
+      "id": "course-8",
+      "title": "Accessibility in Modern Web Apps",
+      "description": "Master ARIA patterns, keyboard navigation, and screen-reader testing for inclusive products.",
+      "thumbnail": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&auto=format&fit=crop",
+      "categoryId": "cat-1",
+      "subcategoryId": "cat-5",
+      "price": 0,
+      "isFree": true,
+      "level": "beginner",
+      "status": "draft",
+      "instructorId": "instructor-1",
+      "createdAt": "2026-12-10T08:30:00.000Z"
     }
   ],
   "modules": [],
@@ -206,6 +382,202 @@
       "userId": "student-2",
       "courseId": "course-2",
       "enrolledAt": "2026-01-20T11:00:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-7",
+      "userId": "student-5",
+      "courseId": "course-3",
+      "enrolledAt": "2026-02-08T10:00:00.000Z",
+      "completedAt": "2026-03-10T16:00:00.000Z"
+    },
+    {
+      "id": "enroll-8",
+      "userId": "student-1",
+      "courseId": "course-3",
+      "enrolledAt": "2026-02-19T12:30:00.000Z",
+      "completedAt": "2026-04-02T15:00:00.000Z"
+    },
+    {
+      "id": "enroll-9",
+      "userId": "student-5",
+      "courseId": "course-4",
+      "enrolledAt": "2026-03-14T09:15:00.000Z",
+      "completedAt": "2026-04-12T17:20:00.000Z"
+    },
+    {
+      "id": "enroll-10",
+      "userId": "student-2",
+      "courseId": "course-3",
+      "enrolledAt": "2026-03-22T14:00:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-11",
+      "userId": "student-4",
+      "courseId": "course-4",
+      "enrolledAt": "2026-04-06T11:00:00.000Z",
+      "completedAt": "2026-05-01T18:00:00.000Z"
+    },
+    {
+      "id": "enroll-12",
+      "userId": "student-5",
+      "courseId": "course-5",
+      "enrolledAt": "2026-04-18T10:45:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-13",
+      "userId": "student-1",
+      "courseId": "course-5",
+      "enrolledAt": "2026-05-05T09:30:00.000Z",
+      "completedAt": "2026-06-15T14:00:00.000Z"
+    },
+    {
+      "id": "enroll-14",
+      "userId": "student-2",
+      "courseId": "course-4",
+      "enrolledAt": "2026-05-20T16:10:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-15",
+      "userId": "student-6",
+      "courseId": "course-1",
+      "enrolledAt": "2026-06-16T08:45:00.000Z",
+      "completedAt": "2026-07-22T17:30:00.000Z"
+    },
+    {
+      "id": "enroll-16",
+      "userId": "student-6",
+      "courseId": "course-4",
+      "enrolledAt": "2026-06-25T13:20:00.000Z",
+      "completedAt": "2026-07-29T19:00:00.000Z"
+    },
+    {
+      "id": "enroll-17",
+      "userId": "student-6",
+      "courseId": "course-6",
+      "enrolledAt": "2026-07-21T10:00:00.000Z",
+      "completedAt": "2026-09-02T16:00:00.000Z"
+    },
+    {
+      "id": "enroll-18",
+      "userId": "student-4",
+      "courseId": "course-3",
+      "enrolledAt": "2026-07-28T11:30:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-19",
+      "userId": "student-5",
+      "courseId": "course-1",
+      "enrolledAt": "2026-08-04T09:00:00.000Z",
+      "completedAt": "2026-09-14T15:10:00.000Z"
+    },
+    {
+      "id": "enroll-20",
+      "userId": "student-6",
+      "courseId": "course-3",
+      "enrolledAt": "2026-08-19T14:40:00.000Z",
+      "completedAt": "2026-10-01T18:00:00.000Z"
+    },
+    {
+      "id": "enroll-21",
+      "userId": "student-7",
+      "courseId": "course-1",
+      "enrolledAt": "2026-09-08T10:15:00.000Z",
+      "completedAt": "2026-10-20T16:30:00.000Z"
+    },
+    {
+      "id": "enroll-22",
+      "userId": "student-7",
+      "courseId": "course-5",
+      "enrolledAt": "2026-09-17T12:00:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-23",
+      "userId": "student-4",
+      "courseId": "course-6",
+      "enrolledAt": "2026-09-25T15:30:00.000Z",
+      "completedAt": "2026-11-05T17:45:00.000Z"
+    },
+    {
+      "id": "enroll-24",
+      "userId": "student-7",
+      "courseId": "course-4",
+      "enrolledAt": "2026-10-04T09:45:00.000Z",
+      "completedAt": "2026-11-10T14:00:00.000Z"
+    },
+    {
+      "id": "enroll-25",
+      "userId": "student-5",
+      "courseId": "course-6",
+      "enrolledAt": "2026-10-15T11:20:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-26",
+      "userId": "student-2",
+      "courseId": "course-5",
+      "enrolledAt": "2026-10-24T13:50:00.000Z",
+      "completedAt": "2026-12-01T16:20:00.000Z"
+    },
+    {
+      "id": "enroll-27",
+      "userId": "student-6",
+      "courseId": "course-5",
+      "enrolledAt": "2026-11-03T10:00:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-28",
+      "userId": "student-7",
+      "courseId": "course-3",
+      "enrolledAt": "2026-11-14T12:30:00.000Z",
+      "completedAt": "2026-12-18T17:00:00.000Z"
+    },
+    {
+      "id": "enroll-29",
+      "userId": "student-1",
+      "courseId": "course-6",
+      "enrolledAt": "2026-11-23T14:15:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-30",
+      "userId": "student-8",
+      "courseId": "course-1",
+      "enrolledAt": "2026-12-05T09:30:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-31",
+      "userId": "student-8",
+      "courseId": "course-4",
+      "enrolledAt": "2026-12-09T11:15:00.000Z",
+      "completedAt": "2026-12-24T16:00:00.000Z"
+    },
+    {
+      "id": "enroll-32",
+      "userId": "student-9",
+      "courseId": "course-2",
+      "enrolledAt": "2026-12-19T10:00:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-33",
+      "userId": "student-9",
+      "courseId": "course-3",
+      "enrolledAt": "2026-12-22T14:30:00.000Z",
+      "completedAt": null
+    },
+    {
+      "id": "enroll-34",
+      "userId": "Z2qrIZXdd7k",
+      "courseId": "course-4",
+      "enrolledAt": "2026-12-28T06:00:00.000Z",
       "completedAt": null
     }
   ],
@@ -257,6 +629,174 @@
       "enrollmentId": "enroll-6",
       "amount": 499,
       "createdAt": "2026-01-20T11:00:00.000Z"
+    },
+    {
+      "id": "pay-7",
+      "userId": "student-5",
+      "courseId": "course-3",
+      "enrollmentId": "enroll-7",
+      "amount": 149,
+      "createdAt": "2026-02-08T10:00:00.000Z"
+    },
+    {
+      "id": "pay-8",
+      "userId": "student-1",
+      "courseId": "course-3",
+      "enrollmentId": "enroll-8",
+      "amount": 149,
+      "createdAt": "2026-02-19T12:30:00.000Z"
+    },
+    {
+      "id": "pay-9",
+      "userId": "student-2",
+      "courseId": "course-3",
+      "enrollmentId": "enroll-10",
+      "amount": 149,
+      "createdAt": "2026-03-22T14:00:00.000Z"
+    },
+    {
+      "id": "pay-10",
+      "userId": "student-5",
+      "courseId": "course-5",
+      "enrollmentId": "enroll-12",
+      "amount": 199,
+      "createdAt": "2026-04-18T10:45:00.000Z"
+    },
+    {
+      "id": "pay-11",
+      "userId": "student-1",
+      "courseId": "course-5",
+      "enrollmentId": "enroll-13",
+      "amount": 199,
+      "createdAt": "2026-05-05T09:30:00.000Z"
+    },
+    {
+      "id": "pay-12",
+      "userId": "student-6",
+      "courseId": "course-1",
+      "enrollmentId": "enroll-15",
+      "amount": 499,
+      "createdAt": "2026-06-16T08:45:00.000Z"
+    },
+    {
+      "id": "pay-13",
+      "userId": "student-6",
+      "courseId": "course-6",
+      "enrollmentId": "enroll-17",
+      "amount": 299,
+      "createdAt": "2026-07-21T10:00:00.000Z"
+    },
+    {
+      "id": "pay-14",
+      "userId": "student-4",
+      "courseId": "course-3",
+      "enrollmentId": "enroll-18",
+      "amount": 149,
+      "createdAt": "2026-07-28T11:30:00.000Z"
+    },
+    {
+      "id": "pay-15",
+      "userId": "student-5",
+      "courseId": "course-1",
+      "enrollmentId": "enroll-19",
+      "amount": 499,
+      "createdAt": "2026-08-04T09:00:00.000Z"
+    },
+    {
+      "id": "pay-16",
+      "userId": "student-6",
+      "courseId": "course-3",
+      "enrollmentId": "enroll-20",
+      "amount": 149,
+      "createdAt": "2026-08-19T14:40:00.000Z"
+    },
+    {
+      "id": "pay-17",
+      "userId": "student-7",
+      "courseId": "course-1",
+      "enrollmentId": "enroll-21",
+      "amount": 499,
+      "createdAt": "2026-09-08T10:15:00.000Z"
+    },
+    {
+      "id": "pay-18",
+      "userId": "student-7",
+      "courseId": "course-5",
+      "enrollmentId": "enroll-22",
+      "amount": 199,
+      "createdAt": "2026-09-17T12:00:00.000Z"
+    },
+    {
+      "id": "pay-19",
+      "userId": "student-4",
+      "courseId": "course-6",
+      "enrollmentId": "enroll-23",
+      "amount": 299,
+      "createdAt": "2026-09-25T15:30:00.000Z"
+    },
+    {
+      "id": "pay-20",
+      "userId": "student-5",
+      "courseId": "course-6",
+      "enrollmentId": "enroll-25",
+      "amount": 299,
+      "createdAt": "2026-10-15T11:20:00.000Z"
+    },
+    {
+      "id": "pay-21",
+      "userId": "student-2",
+      "courseId": "course-5",
+      "enrollmentId": "enroll-26",
+      "amount": 199,
+      "createdAt": "2026-10-24T13:50:00.000Z"
+    },
+    {
+      "id": "pay-22",
+      "userId": "student-6",
+      "courseId": "course-5",
+      "enrollmentId": "enroll-27",
+      "amount": 199,
+      "createdAt": "2026-11-03T10:00:00.000Z"
+    },
+    {
+      "id": "pay-23",
+      "userId": "student-7",
+      "courseId": "course-3",
+      "enrollmentId": "enroll-28",
+      "amount": 149,
+      "createdAt": "2026-11-14T12:30:00.000Z"
+    },
+    {
+      "id": "pay-24",
+      "userId": "student-1",
+      "courseId": "course-6",
+      "enrollmentId": "enroll-29",
+      "amount": 299,
+      "createdAt": "2026-11-23T14:15:00.000Z"
+    },
+    {
+      "id": "pay-25",
+      "userId": "student-8",
+      "courseId": "course-1",
+      "enrollmentId": "enroll-30",
+      "amount": 499,
+      "createdAt": "2026-12-05T09:30:00.000Z"
+    },
+    {
+      "id": "pay-26",
+      "userId": "student-9",
+      "courseId": "course-2",
+      "enrollmentId": "enroll-32",
+      "amount": 499,
+      "createdAt": "2026-12-19T10:00:00.000Z"
+    },
+    {
+      "id": "pay-27",
+      "userId": "student-9",
+      "courseId": "course-3",
+      "enrollmentId": "enroll-33",
+      "amount": 149,
+      "createdAt": "2026-12-22T14:30:00.000Z"
     }
   ],
   "lessonProgress": [],
@@ -350,6 +890,63 @@
       "createdAt": "2026-12-18T09:00:00.000Z"
     }
   ],
-  "activities": [],
+  "activities": [
+    {
+      "id": "act-1",
+      "userId": "admin-1",
+      "action": "enrolled_student",
+      "targetTitle": "Dhrien Patil · Product Design Systems",
+      "createdAt": "2026-12-28T06:00:00.000Z"
+    },
+    {
+      "id": "act-2",
+      "userId": "student-8",
+      "action": "completed_course",
+      "targetTitle": "Product Design Systems",
+      "createdAt": "2026-12-24T16:00:00.000Z"
+    },
+    {
+      "id": "act-3",
+      "userId": "admin-1",
+      "action": "enrolled_student",
+      "targetTitle": "Zara Siddiqui · Distributed Systems Architecture",
+      "createdAt": "2026-12-22T14:30:00.000Z"
+    },
+    {
+      "id": "act-4",
+      "userId": "admin-1",
+      "action": "enrolled_student",
+      "targetTitle": "Zara Siddiqui · Designing Clean Interfaces with Tailwind & Shadcn",
+      "createdAt": "2026-12-19T10:00:00.000Z"
+    },
+    {
+      "id": "act-5",
+      "userId": "student-7",
+      "action": "completed_course",
+      "targetTitle": "Distributed Systems Architecture",
+      "createdAt": "2026-12-18T17:00:00.000Z"
+    },
+    {
+      "id": "act-6",
+      "userId": "admin-1",
+      "action": "created_course",
+      "targetTitle": "Accessibility in Modern Web Apps",
+      "createdAt": "2026-12-10T08:30:00.000Z"
+    },
+    {
+      "id": "act-7",
+      "userId": "admin-1",
+      "action": "enrolled_student",
+      "targetTitle": "Liam O'Connor · Product Design Systems",
+      "createdAt": "2026-12-09T11:15:00.000Z"
+    },
+    {
+      "id": "act-8",
+      "userId": "admin-1",
+      "action": "enrolled_student",
+      "targetTitle": "Liam O'Connor · React & TypeScript Fundamentals",
+      "createdAt": "2026-12-05T09:30:00.000Z"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

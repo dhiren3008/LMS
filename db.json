@@ -347,7 +347,21 @@
       "id": "_Q7NbhsQCZA"
     }
   ],
-  "lessons": [],
+  "lessons": [
+    {
+      "courseId": "course-1",
+      "moduleId": "_Q7NbhsQCZA",
+      "position": 1,
+      "title": "iiiyiyiy",
+      "description": "guugugugug",
+      "videoUrl": "https://www.youtube.com/watch?v=KEQUpK_A9sM",
+      "attachmentUrl": "",
+      "attachmentName": "",
+      "isPreview": true,
+      "published": true,
+      "id": "kh-BKr8P8fI"
+    }
+  ],
   "enrollments": [
     {
       "id": "enroll-1",

@@ -4,7 +4,9 @@ import { Link } from 'react-router-dom';
 import { ErrorStateCard } from '@/components/shared/ErrorStateCard';
 import { buttonVariants } from '@/components/ui/button';
 import { AdminKpiGrid } from '@/features/dashboards/AdminKpiGrid';
+import { CompletionByTrackCard } from '@/features/dashboards/CompletionByTrackCard';
 import { EnrollmentAnalyticsCard } from '@/features/dashboards/EnrollmentAnalyticsCard';
+import { RecentActivitiesCard } from '@/features/dashboards/RecentActivitiesCard';
 import { getAdminDashboardData } from '@/features/dashboards/adminDashboardApi';
 import { useAsyncData } from '@/hooks/useAsyncData';
 
@@ -47,11 +49,22 @@ export function AdminDashboardPage() {
         <div className="space-y-6">
           <AdminKpiGrid kpis={data?.kpis ?? null} isLoading={loading} />
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-8">
               <EnrollmentAnalyticsCard
                 year={displayYear}
                 data={data?.monthlyAnalytics ?? []}
+                isLoading={loading}
+              />
+            </div>
+
+            <div className="space-y-6 lg:col-span-4">
+              <RecentActivitiesCard
+                activities={data?.recentActivities ?? []}
+                isLoading={loading}
+              />
+              <CompletionByTrackCard
+                tracks={data?.trackCompletion ?? []}
                 isLoading={loading}
               />
             </div>

@@ -156,6 +156,7 @@ export async function enrollStudentByAdmin(
       id: notificationId,
       userId: student.id,
       type: 'enrollment',
+      title: 'Course enrollment confirmed',
       message: `You have been enrolled in "${course.title}".`,
       readAt: null,
       createdAt: now,

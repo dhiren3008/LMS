@@ -166,10 +166,20 @@ export interface Certificate {
   issuedAt: string;
 }
 
+export type NotificationType =
+  | 'enrollment'
+  | 'deadline'
+  | 'quiz_result'
+  | 'certificate'
+  | 'submission'
+  | 'announcement'
+  | 'system';
+
 export interface Notification {
   id: string;
   userId: string;
-  type: string;
+  type: NotificationType | (string & {});
+  title?: string;
   message: string;
   readAt: string | null;
   createdAt: string;

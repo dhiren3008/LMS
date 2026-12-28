@@ -83,7 +83,7 @@ export function AppLayout() {
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          'relative hidden shrink-0 border-r border-sidebar-border transition-all duration-200 md:block',
+          'relative hidden shrink-0 border-r border-sidebar-border transition-all duration-200 md:sticky md:top-0 md:block md:h-screen',
           sidebarCollapsed ? 'w-16' : 'w-64',
         )}
       >

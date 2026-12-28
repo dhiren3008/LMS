@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { ArrowLeft, Plus } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useAppSelector } from '@/app/hooks';
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
 import { ErrorStateCard } from '@/components/shared/ErrorStateCard';
 import { FormAlert } from '@/components/shared/FormAlert';
@@ -20,10 +21,12 @@ import { ModuleLessonsSection } from '@/features/courses/ModuleLessonsSection';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import type { Module } from '@/types';
 
-/** Course Content Builder page (Modules management; Lessons added in Step 3). */
+/** Course Content Builder page (Modules & Lessons management for Admin and assigned Instructor). */
 export function CourseContentPage() {
   const { courseId = '' } = useParams<{ courseId: string }>();
   const navigate = useNavigate();
+  const currentUser = useAppSelector((state) => state.auth.currentUser);
+  const backPath = currentUser?.role === 'admin' ? '/admin/courses' : '/instructor/courses';
 
   const fetchContent = useCallback(() => getCourseContent(courseId), [courseId]);
   const { data, loading, error, reload } = useAsyncData(
@@ -110,7 +113,19 @@ export function CourseContentPage() {
         message={error ?? 'Course not found.'}
         onRetry={reload}
         backLabel="Courses"
-        onBack={() => navigate('/admin/courses')}
+        onBack={() => navigate(backPath)}
+      />
+    );
+  }
+
+  if (currentUser?.role === 'instructor' && data.course.instructorId !== currentUser.id) {
+    return (
+      <ErrorStateCard
+        title="Access Denied"
+        message="You can only manage modules and lessons for courses assigned to you."
+        onRetry={reload}
+        backLabel="My Courses"
+        onBack={() => navigate(backPath)}
       />
     );
   }
@@ -127,7 +142,7 @@ export function CourseContentPage() {
             type="button"
             variant="ghost"
             size="sm"
-            onClick={() => navigate('/admin/courses')}
+            onClick={() => navigate(backPath)}
             className="gap-1.5 px-2 text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" />

@@ -1,16 +1,18 @@
-import { BookOpen, Pencil, Trash2 } from 'lucide-react';
+import { BookOpen, ListVideo, Pencil, Trash2 } from 'lucide-react';
 import type { DataTableColumn } from '@/components/shared/DataTable';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { Button } from '@/components/ui/button';
 import type { CourseManagementRow } from '@/features/courses/coursesApi';
 
 interface CourseColumnActions {
-  onEdit: (course: CourseManagementRow) => void;
-  onDelete: (course: CourseManagementRow) => void;
+  onManageContent: (course: CourseManagementRow) => void;
+  onEdit?: (course: CourseManagementRow) => void;
+  onDelete?: (course: CourseManagementRow) => void;
 }
 
-/** Build table columns for the Admin Course Management table. */
+/** Build table columns for the Admin/Instructor Course Management table. */
 export function getCourseManagementColumns({
+  onManageContent,
   onEdit,
   onDelete,
 }: CourseColumnActions): DataTableColumn<CourseManagementRow>[] {
@@ -81,23 +83,37 @@ export function getCourseManagementColumns({
             type="button"
             variant="outline"
             size="icon-sm"
-            onClick={() => onEdit(row)}
-            aria-label={`Edit ${row.title}`}
-            title="Edit course"
+            onClick={() => onManageContent(row)}
+            aria-label={`Manage modules and lessons for ${row.title}`}
+            title="Manage modules & lessons"
           >
-            <Pencil className="h-3.5 w-3.5" />
+            <ListVideo className="h-3.5 w-3.5" />
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="icon-sm"
-            onClick={() => onDelete(row)}
-            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-            aria-label={`Delete ${row.title}`}
-            title="Delete course"
-          >
-            <Trash2 className="h-3.5 w-3.5" />
-          </Button>
+          {onEdit && (
+            <Button
+              type="button"
+              variant="outline"
+              size="icon-sm"
+              onClick={() => onEdit(row)}
+              aria-label={`Edit ${row.title}`}
+              title="Edit course"
+            >
+              <Pencil className="h-3.5 w-3.5" />
+            </Button>
+          )}
+          {onDelete && (
+            <Button
+              type="button"
+              variant="outline"
+              size="icon-sm"
+              onClick={() => onDelete(row)}
+              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+              aria-label={`Delete ${row.title}`}
+              title="Delete course"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </Button>
+          )}
         </div>
       ),
     },

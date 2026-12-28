@@ -27,6 +27,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/admin/users': 'Users & Role Access',
   '/admin/enrollments': 'Enrollments',
   '/instructor': 'Instructor Dashboard',
+  '/instructor/courses': 'My Courses',
   '/student': 'Student Dashboard',
   '/courses': 'Browse Courses',
   '/profile': 'My Profile',
@@ -38,7 +39,10 @@ function getPageTitle(pathname: string): string {
   if (pathname.startsWith('/admin/courses/') && pathname.endsWith('/edit')) {
     return 'Edit Course';
   }
-  if (pathname.startsWith('/admin/courses/') && pathname.endsWith('/content')) {
+  if (
+    (pathname.startsWith('/admin/courses/') || pathname.startsWith('/instructor/courses/')) &&
+    pathname.endsWith('/content')
+  ) {
     return 'Course Content';
   }
   if (pathname.startsWith('/admin/users/') && pathname.endsWith('/edit')) {
@@ -80,11 +84,18 @@ export function AppLayout() {
           { label: 'Enrollments', to: '/admin/enrollments', icon: ClipboardList },
           { label: 'Profile', to: '/profile', icon: User },
         ]
-      : [
-          { label: 'Dashboard', to: dashboardPath, icon: LayoutDashboard, end: true },
-          { label: 'Browse Courses', to: '/courses', icon: Compass },
-          { label: 'Profile', to: '/profile', icon: User },
-        ];
+      : currentUser.role === 'instructor'
+        ? [
+            { label: 'Dashboard', to: dashboardPath, icon: LayoutDashboard, end: true },
+            { label: 'My Courses', to: '/instructor/courses', icon: BookOpen },
+            { label: 'Browse Courses', to: '/courses', icon: Compass },
+            { label: 'Profile', to: '/profile', icon: User },
+          ]
+        : [
+            { label: 'Dashboard', to: dashboardPath, icon: LayoutDashboard, end: true },
+            { label: 'Browse Courses', to: '/courses', icon: Compass },
+            { label: 'Profile', to: '/profile', icon: User },
+          ];
 
   const handleLogout = () => {
     dispatch(logout());

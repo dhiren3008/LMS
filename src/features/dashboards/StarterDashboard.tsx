@@ -44,10 +44,20 @@ export function StarterDashboard({
             Manage Profile
           </Link>
           <Link
-            to={currentUser?.role === 'admin' ? '/admin/courses' : '/courses'}
+            to={
+              currentUser?.role === 'admin'
+                ? '/admin/courses'
+                : currentUser?.role === 'instructor'
+                  ? '/instructor/courses'
+                  : '/courses'
+            }
             className={buttonVariants({ variant: 'outline' })}
           >
-            {currentUser?.role === 'admin' ? 'Manage Courses' : 'Browse Courses'}
+            {currentUser?.role === 'admin'
+              ? 'Manage Courses'
+              : currentUser?.role === 'instructor'
+                ? 'My Courses'
+                : 'Browse Courses'}
           </Link>
         </CardContent>
       </Card>

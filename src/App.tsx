@@ -62,6 +62,8 @@ function App() {
       <Route element={<ProtectedRoute allowedRoles={['instructor']} />}>
         <Route element={<AppLayout />}>
           <Route path="/instructor" element={<InstructorDashboardPage />} />
+          <Route path="/instructor/courses" element={<ManageCoursesPage />} />
+          <Route path="/instructor/courses/:courseId/content" element={<CourseContentPage />} />
         </Route>
       </Route>
 

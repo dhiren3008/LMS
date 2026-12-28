@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ArrowLeft, Check } from 'lucide-react';
+import { ArrowLeft, Check, ListVideo } from 'lucide-react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
@@ -160,6 +160,18 @@ export function CourseFormPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {isEditMode && courseId && (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={form.formState.isSubmitting}
+              onClick={() => navigate(`/admin/courses/${courseId}/content`)}
+              className="gap-1.5"
+            >
+              <ListVideo className="h-4 w-4" />
+              Manage Content
+            </Button>
+          )}
           <Button
             type="button"
             variant="outline"

@@ -38,6 +38,9 @@ function getPageTitle(pathname: string): string {
   if (pathname.startsWith('/admin/courses/') && pathname.endsWith('/edit')) {
     return 'Edit Course';
   }
+  if (pathname.startsWith('/admin/courses/') && pathname.endsWith('/content')) {
+    return 'Course Content';
+  }
   if (pathname.startsWith('/admin/users/') && pathname.endsWith('/edit')) {
     return 'Edit User Account';
   }

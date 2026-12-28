@@ -9,6 +9,7 @@ import { ProfilePage } from '@/features/auth/ProfilePage';
 import { RegisterPage } from '@/features/auth/RegisterPage';
 import { verifySession } from '@/features/auth/authSlice';
 import { CourseCatalogSection } from '@/features/courses/CourseCatalogSection';
+import { CourseContentPage } from '@/features/courses/CourseContentPage';
 import { CourseFormPage } from '@/features/courses/CourseFormPage';
 import { ManageCoursesPage } from '@/features/courses/ManageCoursesPage';
 import { AdminDashboardPage } from '@/features/dashboards/AdminDashboardPage';
@@ -49,6 +50,7 @@ function App() {
           <Route path="/admin/courses" element={<ManageCoursesPage />} />
           <Route path="/admin/courses/new" element={<CourseFormPage />} />
           <Route path="/admin/courses/:courseId/edit" element={<CourseFormPage />} />
+          <Route path="/admin/courses/:courseId/content" element={<CourseContentPage />} />
           <Route path="/admin/users" element={<ManageUsersPage />} />
           <Route path="/admin/users/:userId" element={<UserDetailsPage />} />
           <Route path="/admin/users/:userId/edit" element={<EditUserPage />} />

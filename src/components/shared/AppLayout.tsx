@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   BookOpen,
   ChevronLeft,
@@ -13,10 +13,12 @@ import {
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { cn } from 'cn';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
+import { NotificationBell } from '@/components/shared/NotificationBell';
 import { SidebarContent, type NavItem } from '@/components/shared/SidebarContent';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { logout } from '@/features/auth/authSlice';
 import { getRoleHomePath } from '@/features/auth/authUtils';
+import { fetchNotifications } from '@/features/notifications/notificationsSlice';
 
 const PAGE_TITLES: Record<string, string> = {
   '/admin': 'Admin Dashboard',
@@ -28,6 +30,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/student': 'Student Dashboard',
   '/courses': 'Browse Courses',
   '/profile': 'My Profile',
+  '/notifications': 'Notifications Center',
 };
 
 function getPageTitle(pathname: string): string {
@@ -52,6 +55,13 @@ export function AppLayout() {
   const currentUser = useAppSelector((state) => state.auth.currentUser);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const userId = currentUser?.id;
+
+  useEffect(() => {
+    if (userId) {
+      dispatch(fetchNotifications(userId));
+    }
+  }, [dispatch, userId]);
 
   if (!currentUser) return null;
 
@@ -147,7 +157,10 @@ export function AppLayout() {
             </h1>
           </div>
 
-          <StatusBadge status={currentUser.role} />
+          <div className="flex items-center gap-3">
+            <NotificationBell />
+            <StatusBadge status={currentUser.role} />
+          </div>
         </header>
 
         <main className="flex-1 p-4 sm:p-6">

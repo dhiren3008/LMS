@@ -16,6 +16,7 @@ import { InstructorDashboardPage } from '@/features/dashboards/InstructorDashboa
 import { StudentDashboardPage } from '@/features/dashboards/StudentDashboardPage';
 import { EditUserPage } from '@/features/users/EditUserPage';
 import { ManageEnrollmentsPage } from '@/features/enrollments/ManageEnrollmentsPage';
+import { NotificationsPage } from '@/features/notifications/NotificationsPage';
 import { ManageUsersPage } from '@/features/users/ManageUsersPage';
 import { UserDetailsPage } from '@/features/users/UserDetailsPage';
 
@@ -80,6 +81,7 @@ function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/notifications" element={<NotificationsPage />} />
         </Route>
       </Route>
 

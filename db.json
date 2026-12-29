@@ -341,25 +341,172 @@
   ],
   "modules": [
     {
+      "id": "mod-1",
       "courseId": "course-1",
-      "position": 1,
-      "title": "asf",
-      "id": "_Q7NbhsQCZA"
+      "title": "Module 1: TypeScript Core & Generics",
+      "position": 1
+    },
+    {
+      "id": "mod-2",
+      "courseId": "course-1",
+      "title": "Module 2: React Hooks & State Patterns",
+      "position": 2
+    },
+    {
+      "id": "mod-3",
+      "courseId": "course-2",
+      "title": "Module 1: Design Tokens & Utility Architecture",
+      "position": 1
+    },
+    {
+      "id": "mod-4",
+      "courseId": "course-2",
+      "title": "Module 2: Accessible Components & Composition",
+      "position": 2
+    },
+    {
+      "id": "mod-5",
+      "courseId": "course-5",
+      "title": "Module 1: Supervised Learning Foundations",
+      "position": 1
+    },
+    {
+      "id": "mod-6",
+      "courseId": "course-3",
+      "title": "Module 1: Consensus & Replication",
+      "position": 1
     }
   ],
   "lessons": [
     {
+      "id": "lesson-1",
+      "moduleId": "mod-1",
       "courseId": "course-1",
-      "moduleId": "_Q7NbhsQCZA",
+      "title": "1.1 TypeScript Interfaces vs Types",
+      "description": "When to prefer interfaces, type aliases, and union narrowing in React apps.",
+      "videoUrl": "https://www.youtube.com/watch?v=KEQUpK_A9sM",
+      "attachmentUrl": "",
+      "attachmentName": "ts-interfaces-cheatsheet.pdf",
       "position": 1,
-      "title": "iiiyiyiy",
-      "description": "guugugugug",
+      "isPreview": true,
+      "published": true
+    },
+    {
+      "id": "lesson-2",
+      "moduleId": "mod-1",
+      "courseId": "course-1",
+      "title": "1.2 Generic Constraints & Utility Types",
+      "description": "Build reusable typed tables and API wrappers with Pick, Omit, and extends.",
       "videoUrl": "https://www.youtube.com/watch?v=KEQUpK_A9sM",
       "attachmentUrl": "",
       "attachmentName": "",
+      "position": 2,
+      "isPreview": false,
+      "published": true
+    },
+    {
+      "id": "lesson-3",
+      "moduleId": "mod-2",
+      "courseId": "course-1",
+      "title": "2.1 useEffect Dependencies & Cleanup",
+      "description": "Prevent stale closures and race conditions when fetching data in React.",
+      "videoUrl": "https://www.youtube.com/watch?v=KEQUpK_A9sM",
+      "attachmentUrl": "",
+      "attachmentName": "",
+      "position": 1,
       "isPreview": true,
-      "published": true,
-      "id": "kh-BKr8P8fI"
+      "published": true
+    },
+    {
+      "id": "lesson-4",
+      "moduleId": "mod-2",
+      "courseId": "course-1",
+      "title": "2.2 Custom Hooks for Async Data",
+      "description": "Extract loading, error, and retry patterns into a single composable hook.",
+      "videoUrl": "https://www.youtube.com/watch?v=KEQUpK_A9sM",
+      "attachmentUrl": "",
+      "attachmentName": "use-async-data-guide.pdf",
+      "position": 2,
+      "isPreview": false,
+      "published": true
+    },
+    {
+      "id": "lesson-5",
+      "moduleId": "mod-2",
+      "courseId": "course-1",
+      "title": "2.3 Reducer & Context Composition",
+      "description": "Structure predictable state transitions for multi-step UI workflows.",
+      "videoUrl": "https://www.youtube.com/watch?v=KEQUpK_A9sM",
+      "attachmentUrl": "",
+      "attachmentName": "",
+      "position": 3,
+      "isPreview": false,
+      "published": false
+    },
+    {
+      "id": "lesson-6",
+      "moduleId": "mod-3",
+      "courseId": "course-2",
+      "title": "1.1 Electric Violet Theme Tokens",
+      "description": "Define semantic CSS custom properties once and consume them via Tailwind.",
+      "videoUrl": "https://www.youtube.com/watch?v=KEQUpK_A9sM",
+      "attachmentUrl": "",
+      "attachmentName": "",
+      "position": 1,
+      "isPreview": true,
+      "published": true
+    },
+    {
+      "id": "lesson-7",
+      "moduleId": "mod-3",
+      "courseId": "course-2",
+      "title": "1.2 Responsive Grid & Card Layouts",
+      "description": "Compose clean dashboard grids and reusable card primitives with Shadcn UI.",
+      "videoUrl": "https://www.youtube.com/watch?v=KEQUpK_A9sM",
+      "attachmentUrl": "",
+      "attachmentName": "layout-patterns.pdf",
+      "position": 2,
+      "isPreview": false,
+      "published": true
+    },
+    {
+      "id": "lesson-8",
+      "moduleId": "mod-4",
+      "courseId": "course-2",
+      "title": "2.1 Keyboard Navigation & Focus Rings",
+      "description": "Make modals, tables, and dialogs accessible by keyboard and screen reader.",
+      "videoUrl": "https://www.youtube.com/watch?v=KEQUpK_A9sM",
+      "attachmentUrl": "",
+      "attachmentName": "",
+      "position": 1,
+      "isPreview": false,
+      "published": true
+    },
+    {
+      "id": "lesson-9",
+      "moduleId": "mod-5",
+      "courseId": "course-5",
+      "title": "1.1 Linear & Logistic Regression",
+      "description": "Understand loss functions, gradient descent, and classification boundaries.",
+      "videoUrl": "https://www.youtube.com/watch?v=KEQUpK_A9sM",
+      "attachmentUrl": "",
+      "attachmentName": "regression-notes.pdf",
+      "position": 1,
+      "isPreview": true,
+      "published": true
+    },
+    {
+      "id": "lesson-10",
+      "moduleId": "mod-6",
+      "courseId": "course-3",
+      "title": "1.1 Raft Log Replication Basics",
+      "description": "How leader election and quorum commits keep distributed logs consistent.",
+      "videoUrl": "https://www.youtube.com/watch?v=KEQUpK_A9sM",
+      "attachmentUrl": "",
+      "attachmentName": "",
+      "position": 1,
+      "isPreview": true,
+      "published": true
     }
   ],
   "enrollments": [
@@ -820,13 +967,536 @@
       "createdAt": "2026-12-22T14:30:00.000Z"
     }
   ],
-  "lessonProgress": [],
+  "lessonProgress": [
+    {
+      "id": "prog-1",
+      "userId": "student-1",
+      "lessonId": "lesson-1",
+      "courseId": "course-1",
+      "lastSecond": 420,
+      "completed": true,
+      "updatedAt": "2026-12-20T10:15:00.000Z"
+    },
+    {
+      "id": "prog-2",
+      "userId": "student-1",
+      "lessonId": "lesson-2",
+      "courseId": "course-1",
+      "lastSecond": 380,
+      "completed": true,
+      "updatedAt": "2026-12-21T11:00:00.000Z"
+    },
+    {
+      "id": "prog-3",
+      "userId": "student-1",
+      "lessonId": "lesson-3",
+      "courseId": "course-1",
+      "lastSecond": 195,
+      "completed": false,
+      "updatedAt": "2026-12-22T09:30:00.000Z"
+    },
+    {
+      "id": "prog-4",
+      "userId": "student-2",
+      "lessonId": "lesson-1",
+      "courseId": "course-1",
+      "lastSecond": 420,
+      "completed": true,
+      "updatedAt": "2026-12-18T14:20:00.000Z"
+    },
+    {
+      "id": "prog-5",
+      "userId": "student-2",
+      "lessonId": "lesson-2",
+      "courseId": "course-1",
+      "lastSecond": 380,
+      "completed": true,
+      "updatedAt": "2026-12-19T16:10:00.000Z"
+    },
+    {
+      "id": "prog-6",
+      "userId": "student-2",
+      "lessonId": "lesson-3",
+      "courseId": "course-1",
+      "lastSecond": 310,
+      "completed": true,
+      "updatedAt": "2026-12-24T12:00:00.000Z"
+    },
+    {
+      "id": "prog-7",
+      "userId": "student-6",
+      "lessonId": "lesson-1",
+      "courseId": "course-1",
+      "lastSecond": 420,
+      "completed": true,
+      "updatedAt": "2026-07-10T10:00:00.000Z"
+    },
+    {
+      "id": "prog-8",
+      "userId": "student-6",
+      "lessonId": "lesson-2",
+      "courseId": "course-1",
+      "lastSecond": 380,
+      "completed": true,
+      "updatedAt": "2026-07-14T11:30:00.000Z"
+    },
+    {
+      "id": "prog-9",
+      "userId": "student-6",
+      "lessonId": "lesson-3",
+      "courseId": "course-1",
+      "lastSecond": 310,
+      "completed": true,
+      "updatedAt": "2026-07-18T15:00:00.000Z"
+    },
+    {
+      "id": "prog-10",
+      "userId": "student-6",
+      "lessonId": "lesson-4",
+      "courseId": "course-1",
+      "lastSecond": 450,
+      "completed": true,
+      "updatedAt": "2026-07-22T17:20:00.000Z"
+    },
+    {
+      "id": "prog-11",
+      "userId": "student-5",
+      "lessonId": "lesson-1",
+      "courseId": "course-1",
+      "lastSecond": 420,
+      "completed": true,
+      "updatedAt": "2026-08-20T09:40:00.000Z"
+    },
+    {
+      "id": "prog-12",
+      "userId": "student-5",
+      "lessonId": "lesson-2",
+      "courseId": "course-1",
+      "lastSecond": 380,
+      "completed": true,
+      "updatedAt": "2026-08-28T13:15:00.000Z"
+    },
+    {
+      "id": "prog-13",
+      "userId": "student-5",
+      "lessonId": "lesson-3",
+      "courseId": "course-1",
+      "lastSecond": 310,
+      "completed": true,
+      "updatedAt": "2026-09-05T10:25:00.000Z"
+    },
+    {
+      "id": "prog-14",
+      "userId": "student-5",
+      "lessonId": "lesson-4",
+      "courseId": "course-1",
+      "lastSecond": 450,
+      "completed": true,
+      "updatedAt": "2026-09-14T15:00:00.000Z"
+    },
+    {
+      "id": "prog-15",
+      "userId": "student-7",
+      "lessonId": "lesson-1",
+      "courseId": "course-1",
+      "lastSecond": 420,
+      "completed": true,
+      "updatedAt": "2026-09-25T11:10:00.000Z"
+    },
+    {
+      "id": "prog-16",
+      "userId": "student-7",
+      "lessonId": "lesson-2",
+      "courseId": "course-1",
+      "lastSecond": 380,
+      "completed": true,
+      "updatedAt": "2026-10-02T14:40:00.000Z"
+    },
+    {
+      "id": "prog-17",
+      "userId": "student-7",
+      "lessonId": "lesson-3",
+      "courseId": "course-1",
+      "lastSecond": 310,
+      "completed": true,
+      "updatedAt": "2026-10-12T16:00:00.000Z"
+    },
+    {
+      "id": "prog-18",
+      "userId": "student-7",
+      "lessonId": "lesson-4",
+      "courseId": "course-1",
+      "lastSecond": 450,
+      "completed": true,
+      "updatedAt": "2026-10-20T16:25:00.000Z"
+    },
+    {
+      "id": "prog-19",
+      "userId": "student-1",
+      "lessonId": "lesson-6",
+      "courseId": "course-2",
+      "lastSecond": 300,
+      "completed": true,
+      "updatedAt": "2026-01-16T10:00:00.000Z"
+    },
+    {
+      "id": "prog-20",
+      "userId": "student-1",
+      "lessonId": "lesson-7",
+      "courseId": "course-2",
+      "lastSecond": 360,
+      "completed": true,
+      "updatedAt": "2026-01-20T14:00:00.000Z"
+    },
+    {
+      "id": "prog-21",
+      "userId": "student-1",
+      "lessonId": "lesson-8",
+      "courseId": "course-2",
+      "lastSecond": 290,
+      "completed": true,
+      "updatedAt": "2026-01-25T17:50:00.000Z"
+    },
+    {
+      "id": "prog-22",
+      "userId": "student-4",
+      "lessonId": "lesson-6",
+      "courseId": "course-2",
+      "lastSecond": 300,
+      "completed": true,
+      "updatedAt": "2026-01-21T12:00:00.000Z"
+    },
+    {
+      "id": "prog-23",
+      "userId": "student-4",
+      "lessonId": "lesson-7",
+      "courseId": "course-2",
+      "lastSecond": 360,
+      "completed": true,
+      "updatedAt": "2026-01-26T15:00:00.000Z"
+    },
+    {
+      "id": "prog-24",
+      "userId": "student-4",
+      "lessonId": "lesson-8",
+      "courseId": "course-2",
+      "lastSecond": 290,
+      "completed": true,
+      "updatedAt": "2026-01-30T16:50:00.000Z"
+    },
+    {
+      "id": "prog-25",
+      "userId": "student-2",
+      "lessonId": "lesson-6",
+      "courseId": "course-2",
+      "lastSecond": 300,
+      "completed": true,
+      "updatedAt": "2026-11-12T10:30:00.000Z"
+    },
+    {
+      "id": "prog-26",
+      "userId": "student-1",
+      "lessonId": "lesson-9",
+      "courseId": "course-5",
+      "lastSecond": 410,
+      "completed": true,
+      "updatedAt": "2026-06-15T13:55:00.000Z"
+    },
+    {
+      "id": "prog-27",
+      "userId": "student-2",
+      "lessonId": "lesson-9",
+      "courseId": "course-5",
+      "lastSecond": 410,
+      "completed": true,
+      "updatedAt": "2026-12-01T16:15:00.000Z"
+    }
+  ],
   "bookmarks": [],
-  "quizzes": [],
-  "questions": [],
-  "quizAttempts": [],
-  "assignments": [],
-  "submissions": [],
+  "quizzes": [
+    {
+      "id": "quiz-1",
+      "courseId": "course-1",
+      "title": "Module 2: Hooks & Type Safety",
+      "timeLimitMinutes": 20,
+      "passPercent": 75,
+      "maxAttempts": 3,
+      "createdAt": "2026-06-10T10:00:00.000Z"
+    },
+    {
+      "id": "quiz-2",
+      "courseId": "course-2",
+      "title": "Tailwind Tokens & Accessibility",
+      "timeLimitMinutes": 15,
+      "passPercent": 70,
+      "maxAttempts": 2,
+      "createdAt": "2026-07-05T11:30:00.000Z"
+    },
+    {
+      "id": "quiz-3",
+      "courseId": "course-5",
+      "title": "Supervised Learning Checkpoint",
+      "timeLimitMinutes": 25,
+      "passPercent": 70,
+      "maxAttempts": 2,
+      "createdAt": "2026-09-12T09:00:00.000Z"
+    },
+    {
+      "id": "quiz-4",
+      "courseId": "course-3",
+      "title": "Consensus & Leader Election",
+      "timeLimitMinutes": 20,
+      "passPercent": 75,
+      "maxAttempts": 3,
+      "createdAt": "2026-10-01T12:00:00.000Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-1",
+      "quizId": "quiz-1",
+      "text": "Which TypeScript utility type constructs a type by omitting specific keys from an object type?",
+      "type": "single",
+      "options": [
+        { "id": "opt-1", "text": "Omit<T, K>", "isCorrect": true },
+        { "id": "opt-2", "text": "Pick<T, K>", "isCorrect": false },
+        { "id": "opt-3", "text": "Partial<T>", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "q-2",
+      "quizId": "quiz-1",
+      "text": "Why should cleanup functions be returned from useEffect?",
+      "type": "single",
+      "options": [
+        { "id": "opt-1", "text": "To cancel subscriptions or timers before unmount/re-run", "isCorrect": true },
+        { "id": "opt-2", "text": "To force an immediate synchronous re-render", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "q-3",
+      "quizId": "quiz-2",
+      "text": "Which attributes help screen readers announce form validation errors?",
+      "type": "multiple",
+      "options": [
+        { "id": "opt-1", "text": "aria-invalid", "isCorrect": true },
+        { "id": "opt-2", "text": "role=\"alert\"", "isCorrect": true },
+        { "id": "opt-3", "text": "tabIndex={-1}", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "q-4",
+      "quizId": "quiz-2",
+      "text": "Why define Electric Violet tokens in CSS variables instead of hardcoding hex colors?",
+      "type": "single",
+      "options": [
+        { "id": "opt-1", "text": "Single source of truth for consistent theming across components", "isCorrect": true },
+        { "id": "opt-2", "text": "Browsers block inline hex colors in React 19", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "q-5",
+      "quizId": "quiz-3",
+      "text": "Which metric is commonly minimized during linear regression training?",
+      "type": "single",
+      "options": [
+        { "id": "opt-1", "text": "Mean Squared Error (MSE)", "isCorrect": true },
+        { "id": "opt-2", "text": "F1 Score", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "q-6",
+      "quizId": "quiz-4",
+      "text": "In Raft, what prevents split votes from stalling elections indefinitely?",
+      "type": "single",
+      "options": [
+        { "id": "opt-1", "text": "Randomized election timeouts", "isCorrect": true },
+        { "id": "opt-2", "text": "Static node ID priority", "isCorrect": false }
+      ]
+    }
+  ],
+  "quizAttempts": [
+    {
+      "id": "attempt-1",
+      "quizId": "quiz-1",
+      "userId": "student-1",
+      "attemptNo": 1,
+      "startedAt": "2026-12-20T10:30:00.000Z",
+      "expiresAt": "2026-12-20T10:50:00.000Z",
+      "submittedAt": "2026-12-20T10:42:00.000Z",
+      "answers": { "q-1": ["opt-1"], "q-2": ["opt-1"] },
+      "scorePercent": 100,
+      "passed": true
+    },
+    {
+      "id": "attempt-2",
+      "quizId": "quiz-1",
+      "userId": "student-2",
+      "attemptNo": 1,
+      "startedAt": "2026-12-22T14:00:00.000Z",
+      "expiresAt": "2026-12-22T14:20:00.000Z",
+      "submittedAt": "2026-12-22T14:15:00.000Z",
+      "answers": { "q-1": ["opt-2"], "q-2": ["opt-1"] },
+      "scorePercent": 50,
+      "passed": false
+    },
+    {
+      "id": "attempt-3",
+      "quizId": "quiz-1",
+      "userId": "student-2",
+      "attemptNo": 2,
+      "startedAt": "2026-12-24T11:00:00.000Z",
+      "expiresAt": "2026-12-24T11:20:00.000Z",
+      "submittedAt": "2026-12-24T11:11:00.000Z",
+      "answers": { "q-1": ["opt-1"], "q-2": ["opt-1"] },
+      "scorePercent": 100,
+      "passed": true
+    },
+    {
+      "id": "attempt-4",
+      "quizId": "quiz-1",
+      "userId": "student-6",
+      "attemptNo": 1,
+      "startedAt": "2026-07-22T16:00:00.000Z",
+      "expiresAt": "2026-07-22T16:20:00.000Z",
+      "submittedAt": "2026-07-22T16:12:00.000Z",
+      "answers": { "q-1": ["opt-1"], "q-2": ["opt-1"] },
+      "scorePercent": 100,
+      "passed": true
+    },
+    {
+      "id": "attempt-5",
+      "quizId": "quiz-2",
+      "userId": "student-1",
+      "attemptNo": 1,
+      "startedAt": "2026-01-25T17:10:00.000Z",
+      "expiresAt": "2026-01-25T17:25:00.000Z",
+      "submittedAt": "2026-01-25T17:21:00.000Z",
+      "answers": { "q-3": ["opt-1", "opt-2"], "q-4": ["opt-1"] },
+      "scorePercent": 100,
+      "passed": true
+    },
+    {
+      "id": "attempt-6",
+      "quizId": "quiz-2",
+      "userId": "student-4",
+      "attemptNo": 1,
+      "startedAt": "2026-01-30T16:10:00.000Z",
+      "expiresAt": "2026-01-30T16:25:00.000Z",
+      "submittedAt": "2026-01-30T16:20:00.000Z",
+      "answers": { "q-3": ["opt-1", "opt-2"], "q-4": ["opt-1"] },
+      "scorePercent": 100,
+      "passed": true
+    },
+    {
+      "id": "attempt-7",
+      "quizId": "quiz-3",
+      "userId": "student-5",
+      "attemptNo": 1,
+      "startedAt": "2026-12-26T09:00:00.000Z",
+      "expiresAt": "2026-12-26T09:25:00.000Z",
+      "submittedAt": "2026-12-26T09:18:00.000Z",
+      "answers": { "q-5": ["opt-1"] },
+      "scorePercent": 100,
+      "passed": true
+    }
+  ],
+  "assignments": [
+    {
+      "id": "assign-1",
+      "courseId": "course-1",
+      "title": "Typed DataTable Component Lab",
+      "description": "Build a reusable generic DataTable with search filtering and pagination.",
+      "deadline": "2026-12-28T18:00:00.000Z",
+      "maxMarks": 100,
+      "createdAt": "2026-12-10T10:00:00.000Z"
+    },
+    {
+      "id": "assign-2",
+      "courseId": "course-2",
+      "title": "Accessible Modal & Form Audit",
+      "description": "Audit focus trapping, Escape handling, and ARIA error messages.",
+      "deadline": "2026-12-30T18:00:00.000Z",
+      "maxMarks": 100,
+      "createdAt": "2026-12-12T10:00:00.000Z"
+    },
+    {
+      "id": "assign-3",
+      "courseId": "course-5",
+      "title": "Feature Engineering Notebook",
+      "description": "Prepare cleaned feature pipelines and evaluate baseline MSE.",
+      "deadline": "2026-12-27T18:00:00.000Z",
+      "maxMarks": 50,
+      "createdAt": "2026-12-14T10:00:00.000Z"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub-1",
+      "assignmentId": "assign-1",
+      "userId": "student-2",
+      "version": 1,
+      "fileName": "typed_datatable_lab.pdf",
+      "fileSize": 2516582,
+      "fileUrl": "",
+      "isLate": false,
+      "marks": null,
+      "feedback": "",
+      "submittedAt": "2026-12-28T15:20:00.000Z"
+    },
+    {
+      "id": "sub-2",
+      "assignmentId": "assign-2",
+      "userId": "student-1",
+      "version": 1,
+      "fileName": "modal_a11y_audit.docx",
+      "fileSize": 1153433,
+      "fileUrl": "",
+      "isLate": false,
+      "marks": null,
+      "feedback": "",
+      "submittedAt": "2026-12-29T08:30:00.000Z"
+    },
+    {
+      "id": "sub-3",
+      "assignmentId": "assign-3",
+      "userId": "student-5",
+      "version": 1,
+      "fileName": "feature_pipeline_report.pdf",
+      "fileSize": 1843200,
+      "fileUrl": "",
+      "isLate": true,
+      "marks": null,
+      "feedback": "",
+      "submittedAt": "2026-12-28T21:15:00.000Z"
+    },
+    {
+      "id": "sub-4",
+      "assignmentId": "assign-1",
+      "userId": "student-8",
+      "version": 1,
+      "fileName": "datatable_v1.zip",
+      "fileSize": 921600,
+      "fileUrl": "",
+      "isLate": true,
+      "marks": null,
+      "feedback": "",
+      "submittedAt": "2026-12-29T06:45:00.000Z"
+    },
+    {
+      "id": "sub-5",
+      "assignmentId": "assign-1",
+      "userId": "student-6",
+      "version": 1,
+      "fileName": "kabir_datatable_solution.pdf",
+      "fileSize": 1468006,
+      "fileUrl": "",
+      "isLate": false,
+      "marks": 92,
+      "feedback": "Clean generic types and accessible pagination controls.",
+      "submittedAt": "2026-12-26T16:00:00.000Z"
+    }
+  ],
   "certificates": [],
   "notifications": [
     {

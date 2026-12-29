@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Plus } from 'lucide-react';
+import { BarChart3, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ErrorStateCard } from '@/components/shared/ErrorStateCard';
 import { buttonVariants } from '@/components/ui/button';
@@ -34,10 +34,19 @@ export function AdminDashboardPage() {
           </p>
         </div>
 
-        <Link to="/admin/courses/new" className={buttonVariants()}>
-          <Plus className="h-4 w-4" />
-          Create course
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/admin/reports"
+            className={buttonVariants({ variant: 'outline' })}
+          >
+            <BarChart3 className="h-4 w-4" />
+            View reports
+          </Link>
+          <Link to="/admin/courses/new" className={buttonVariants()}>
+            <Plus className="h-4 w-4" />
+            Create course
+          </Link>
+        </div>
       </div>
 
       {error && !loading ? (

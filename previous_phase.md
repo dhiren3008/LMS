@@ -252,3 +252,30 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+
+
+---
+
+## Admin Console — Reports & Analytics (Static CSV Preview)
+
+> [!NOTE]
+> **Scope decisions:** Connected `/admin/reports` (`Reports & CSV` in Admin sidebar and `View reports` on Overview) to live `db.json` collections (`users`, `courses`, `enrollments`, `payments`, `quizzes`, `quizAttempts`) while keeping `Export CSV` and `Download full CSV` buttons disabled (`Static preview — CSV export coming soon`) until the CSV download helper is added. Skipped unbuilt `Certificates` sidebar link. Completion % derives from `enrollments.completedAt`, and Quiz Avg shows `—` until Phase 5 `quizAttempts` exist.
+
+### What We Built & How It Works
+1. **Reports Data & Aggregation Layer (`src/features/reports/reportsApi.ts`)**
+   - Exported `getAdminReportsData()`, `ReportSummaryMetrics`, `CourseReportRow`, `InstructorFilterOption`, and `AdminReportsData`.
+   - Fetches `/users`, `/courses`, `/enrollments`, `/payments`, `/quizzes`, and `/quizAttempts` via `apiClient` in parallel, strips passwords with `toSafeUser`, computes IST year, total revenue, avg completion %, optional overall/per-course quiz score %, and active instructor count.
+
+2. **Reports Summary & Breakdown Table (`src/features/reports/`)**
+   - `ReportSummaryCards.tsx`: Renders **Revenue & Course Sales**, **Completion & Quiz Scores**, and **Instructor Performance** cards with loading skeletons and disabled `Export CSV` tooltip buttons.
+   - `reportTableColumns.tsx`: Exports `REPORT_TABLE_COLUMNS` (`Course` linking to `/admin/courses/:courseId/edit`, `Instructor` linking to `/admin/users/:instructorId`, `Completion`, `Quiz Avg`, `Revenue`) and `filterReportRows`.
+   - `ReportsPage.tsx`: Uses `useAsyncData(getAdminReportsData)`, `ErrorStateCard` retry, `useDebounce` + `FilterBar` (search, course status, instructor), `DataTable` (`PAGE_SIZE = 5`), and disabled `Download full CSV` button.
+
+3. **Routing & Cross-Dashboard Navigation (`src/App.tsx`, `src/components/shared/AppLayout.tsx`, `src/features/dashboards/AdminDashboardPage.tsx`)**
+   - Added `<Route path="/admin/reports" element={<ReportsPage />} />` inside `<ProtectedRoute allowedRoles={['admin']} />`.
+   - Added `Reports & CSV` (`BarChart3`) to Admin `navItems` and `'/admin/reports': 'Reports & Analytics'` to `PAGE_TITLES` in `AppLayout.tsx`.
+   - Added `View reports` link to `/admin/reports` in `AdminDashboardPage.tsx`.
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.

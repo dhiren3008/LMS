@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  BarChart3,
   BookOpen,
   ChevronLeft,
   ChevronRight,
@@ -26,6 +27,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/admin/courses/new': 'Create Course',
   '/admin/users': 'Users & Role Access',
   '/admin/enrollments': 'Enrollments',
+  '/admin/reports': 'Reports & Analytics',
   '/instructor': 'Instructor Dashboard',
   '/instructor/courses': 'My Courses',
   '/student': 'Student Dashboard',
@@ -82,6 +84,7 @@ export function AppLayout() {
           { label: 'Courses', to: '/admin/courses', icon: BookOpen },
           { label: 'Users & Roles', to: '/admin/users', icon: Users },
           { label: 'Enrollments', to: '/admin/enrollments', icon: ClipboardList },
+          { label: 'Reports & CSV', to: '/admin/reports', icon: BarChart3 },
           { label: 'Profile', to: '/profile', icon: User },
         ]
       : currentUser.role === 'instructor'

@@ -20,6 +20,7 @@ import { ManageEnrollmentsPage } from '@/features/enrollments/ManageEnrollmentsP
 import { NotificationsPage } from '@/features/notifications/NotificationsPage';
 import { ManageUsersPage } from '@/features/users/ManageUsersPage';
 import { UserDetailsPage } from '@/features/users/UserDetailsPage';
+import { ReportsPage } from '@/features/reports/ReportsPage';
 
 function App() {
   const dispatch = useAppDispatch();
@@ -55,6 +56,7 @@ function App() {
           <Route path="/admin/users/:userId" element={<UserDetailsPage />} />
           <Route path="/admin/users/:userId/edit" element={<EditUserPage />} />
           <Route path="/admin/enrollments" element={<ManageEnrollmentsPage />} />
+          <Route path="/admin/reports" element={<ReportsPage />} />
         </Route>
       </Route>
 

@@ -5,11 +5,10 @@ import type { CourseReportRow } from '@/features/reports/reportsApi';
 export interface ReportFilterCriteria {
     search: string;
     statusFilter: string;
-    instructorFilter: string
+    instructorFilter: string;
 }
 
 /** Build columns for the Admin Reports "Course & instructor breakdown" DataTable. */
-
 export const REPORT_TABLE_COLUMNS: DataTableColumn<CourseReportRow>[] = [
     {
         key: 'course',
@@ -50,15 +49,14 @@ export const REPORT_TABLE_COLUMNS: DataTableColumn<CourseReportRow>[] = [
         header: 'Completion',
         headerClassName: 'text-right',
         className: 'text-right font-mono tabular-nums text-foreground',
-        render: (row) => row.enrolledCount > 0 ? `${row.completionPercent}%`: '-'
+        render: (row) => (row.enrolledCount > 0 ? `${row.completionPercent}%` : '—'),
     },
     {
         key: 'quizAvg',
         header: 'Quiz Avg',
-        headerClassName:'text-right',
+        headerClassName: 'text-right',
         className: 'text-right font-mono tabular-nums text-foreground',
-        render: (row) => row.quizAvgPercent !== null ? `${row.quizAvgPercent}%`: '-'
-
+        render: (row) => (row.quizAvgPercent !== null ? `${row.quizAvgPercent}%` : '—'),
     },
     {
         key: 'revenue',
@@ -71,7 +69,7 @@ export const REPORT_TABLE_COLUMNS: DataTableColumn<CourseReportRow>[] = [
             ) : (
             `$${row.revenue.toLocaleString('en-US')}`
         ),
-    }
+    },
 ];
 
 /** Filter report rows by debounced search query, course status, and instructor ID. */
@@ -79,18 +77,18 @@ export function filterReportRows(
     rows: CourseReportRow[],
     { search, statusFilter, instructorFilter }: ReportFilterCriteria,
 ): CourseReportRow[] {
-    const query = search.trim().toLocaleLowerCase();
+    const query = search.trim().toLowerCase();
 
-    return rows.filter((row) =>{
+    return rows.filter((row) => {
         if (statusFilter !== 'all' && row.courseStatus !== statusFilter) {
-            return false
+            return false;
         }
         if (instructorFilter !== 'all' && row.instructorId !== instructorFilter) {
-            return false
+            return false;
         }
         if (query) {
-            const matchesCourse = row.courseTitle.toLocaleLowerCase().includes(query);
-            const matchesInstructor = row.instructorName.toLocaleLowerCase().includes(query);
+            const matchesCourse = row.courseTitle.toLowerCase().includes(query);
+            const matchesInstructor = row.instructorName.toLowerCase().includes(query);
             if (!matchesCourse && !matchesInstructor) {
                 return false;
             }

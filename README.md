@@ -9,7 +9,7 @@ A role-based Learning Management System built with **React**, **TypeScript**, **
 Rather than implementing every role simultaneously phase-by-phase, development follows a **dashboard-by-dashboard** approach (Shared Core → Admin Panel → Instructor Panel → Student Portal):
 
 - **Shared Core (Auth, Layout, Profile, Notifications):** ✅ Completed
-- **Admin Panel:** 🟡 Nearly Complete — Overview, Courses, Modules & Lessons, Users & Roles, and Enrollments are done; **only Certificates and Reports remain**
+- **Admin Panel:** 🟡 Nearly Complete — Overview, Courses, Modules & Lessons, Users & Roles, Enrollments, and Reports & Analytics (static CSV preview) are done; **only Certificates and client-side CSV download remain**
 - **Instructor Panel:** 🟡 In Progress — Assigned Courses & Course Content Builder are done; Dashboard metrics, Quizzes, and Assignment Grading remain
 - **Student Portal:** ⏳ Pending — Course Catalogue, Profile, and Notifications are ready; Learning Portal, Video Progress, Quizzes, Assignments, and Certificates remain
 
@@ -20,7 +20,7 @@ Rather than implementing every role simultaneously phase-by-phase, development f
 | Area | Completed | Remaining |
 | :--- | :--- | :--- |
 | **Shared Core** | Auth (Login, Register, Forgot Password), Session Verification, `ProtectedRoute`, Responsive `AppLayout`, Reusable UI (`DataTable`, `FilterBar`, `Pagination`, `StatCard`, `ModalDialog`, `ConfirmDialog`, `CourseCard`, `FileInput`), Profile (`/profile`), Notifications Center (`/notifications` + Header Bell) | — |
-| **Admin Panel** | Overview Dashboard (`/admin`), Course Management (`/admin/courses`), Modules & Lessons Builder (`/admin/courses/:courseId/content`), Users & Roles (`/admin/users`), Enrollments Ledger (`/admin/enrollments`) | **Certificates** (issuance/templates + `/verify/:code`), **Reports & CSV Export** |
+| **Admin Panel** | Overview Dashboard (`/admin`), Course Management (`/admin/courses`), Modules & Lessons Builder (`/admin/courses/:courseId/content`), Users & Roles (`/admin/users`), Enrollments Ledger (`/admin/enrollments`), Reports & Analytics (`/admin/reports`) | **Certificates** (issuance/templates + `/verify/:code`), **CSV Download Helper** (wire `.csv` export onto `/admin/reports`) |
 | **Instructor Panel** | My Assigned Courses (`/instructor/courses`), Modules & Lessons Builder (`/instructor/courses/:courseId/content`), Browse Courses (`/courses`) | **Instructor Dashboard** (`/instructor` metrics & pending queue), **Quiz Builder**, **Assignments & Submission Grading** |
 | **Student Portal** | Browse Published Courses (`/courses`), Profile (`/profile`), Notifications (`/notifications`) | **Student Dashboard** (`/student`), **Course Details & Checkout**, **Video Learning Player** (`lastSecond` resume, progress %, bookmarks), **Quiz Player**, **Assignment Submissions**, **Certificates** |
 
@@ -50,6 +50,10 @@ Rather than implementing every role simultaneously phase-by-phase, development f
 - **Enrollments Ledger (`/admin/enrollments`):**
   - Searchable/filterable ledger linked to Students, Courses, and Instructors.
   - **Enroll Student** modal with duplicate enrollment guard, recorded payment or free/comp override, activity + notification logging, and enrollment removal.
+- **Reports & Analytics (`/admin/reports`):**
+  - Connected to live `db.json` collections (`users`, `courses`, `enrollments`, `payments`, `quizzes`, `quizAttempts`) and linked from the Admin sidebar (`Reports & CSV`) and Overview (`View reports`).
+  - 3 summary cards (**Revenue & Course Sales**, **Completion & Quiz Scores**, **Instructor Performance**) with static `Export CSV` placeholders.
+  - Searchable, filterable (status, instructor), paginated **Course & instructor breakdown** table with clickable links to Course Edit and User Details.
 
 ### 3. Instructor & Student Features Completed So Far
 - **Instructor Course Content:** Instructors can view their assigned courses (`/instructor/courses`) and manage Modules & Lessons (`/instructor/courses/:courseId/content`) with ownership checks.
@@ -60,9 +64,9 @@ Rather than implementing every role simultaneously phase-by-phase, development f
 
 ## Remaining Features
 
-### 1. Admin Panel (Final 2 Modules)
+### 1. Admin Panel (Remaining Items)
 - **Certificates:** Certificate generation/management and public `/verify/:code` verification route.
-- **Reports & CSV Export:** Enrollment, course performance, instructor performance, quiz performance, and revenue tables with reusable `.csv` export.
+- **CSV Download Helper:** Wire reusable client-side `.csv` file export onto the static `Export CSV` and `Download full CSV` buttons on `/admin/reports`.
 - *(Note: Category CRUD is deferred; categories are currently seeded in `db.json`.)*
 
 ### 2. Instructor Panel

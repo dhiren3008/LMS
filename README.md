@@ -1,75 +1,77 @@
-# React + TypeScript + Vite
+# Skillify — Learning Management System (LMS)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A role-based Learning Management System built with **React**, **TypeScript**, **Vite**, **Tailwind CSS + Shadcn UI**, **Redux Toolkit**, **React Hook Form + Zod**, **Recharts**, and **`json-server`** (`db.json`).
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Development Approach & Current Status
 
-## React Compiler
+Rather than implementing every role simultaneously phase-by-phase, development follows a **dashboard-by-dashboard** approach (Shared Core → Admin Panel → Instructor Panel → Student Portal):
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Shared Core (Auth, Layout, Profile, Notifications):** ✅ Completed
+- **Admin Panel:** 🟡 Nearly Complete — Overview, Courses, Modules & Lessons, Users & Roles, and Enrollments are done; **only Certificates and Reports remain**
+- **Instructor Panel:** 🟡 In Progress — Assigned Courses & Course Content Builder are done; Dashboard metrics, Quizzes, and Assignment Grading remain
+- **Student Portal:** ⏳ Pending — Course Catalogue, Profile, and Notifications are ready; Learning Portal, Video Progress, Quizzes, Assignments, and Certificates remain
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Progress Overview by Role
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Area | Completed | Remaining |
+| :--- | :--- | :--- |
+| **Shared Core** | Auth (Login, Register, Forgot Password), Session Verification, `ProtectedRoute`, Responsive `AppLayout`, Reusable UI (`DataTable`, `FilterBar`, `Pagination`, `StatCard`, `ModalDialog`, `ConfirmDialog`, `CourseCard`, `FileInput`), Profile (`/profile`), Notifications Center (`/notifications` + Header Bell) | — |
+| **Admin Panel** | Overview Dashboard (`/admin`), Course Management (`/admin/courses`), Modules & Lessons Builder (`/admin/courses/:courseId/content`), Users & Roles (`/admin/users`), Enrollments Ledger (`/admin/enrollments`) | **Certificates** (issuance/templates + `/verify/:code`), **Reports & CSV Export** |
+| **Instructor Panel** | My Assigned Courses (`/instructor/courses`), Modules & Lessons Builder (`/instructor/courses/:courseId/content`), Browse Courses (`/courses`) | **Instructor Dashboard** (`/instructor` metrics & pending queue), **Quiz Builder**, **Assignments & Submission Grading** |
+| **Student Portal** | Browse Published Courses (`/courses`), Profile (`/profile`), Notifications (`/notifications`) | **Student Dashboard** (`/student`), **Course Details & Checkout**, **Video Learning Player** (`lastSecond` resume, progress %, bookmarks), **Quiz Player**, **Assignment Submissions**, **Certificates** |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Completed Features
 
-```
+### 1. Shared Foundation, Auth & Profile
+- **Authentication (`/login`, `/register`, `/forgot-password`):** Role-based login with quick-fill demo buttons, student registration with unique email validation, 2-step in-app password reset, Redux Toolkit + `localStorage` persistence, and startup session verification.
+- **Role-Protected Layout:** Collapsible desktop sidebar, mobile drawer, top bar with role `StatusBadge`, and `ProtectedRoute` guards for `admin`, `instructor`, and `student`.
+- **Profile (`/profile`):** Shared across all roles with avatar upload/validation (`0.5 MB` JPG/PNG/WebP), IST (`Asia/Kolkata`) timezone display, notification digest preference, unsaved-changes guard, and password change.
+- **Notifications Center (`/notifications` + Header Bell):** Live unread badge (`9+` cap), role-specific filter tabs, IST/relative timestamps, and one-way **Mark read** / **Mark all as read** via Redux.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Admin Panel (Nearly Complete)
+- **Overview Dashboard (`/admin`):**
+  - 5 clickable KPI cards (Total students, Total instructors, Total courses, Active enrollments, Total revenue).
+  - 12-month Recharts **Enrollments vs. Revenue** analytics bar chart.
+  - **Completion by Track** progress bars and **Recent Activities** feed.
+  - Embedded searchable **Course Management** preview table.
+- **Course Management (`/admin/courses`, `/admin/courses/new`, `/admin/courses/:courseId/edit`):**
+  - Searchable, filterable, paginated table (category, level, pricing).
+  - 2-column Create/Edit form with thumbnail upload/URL preview, Free/Paid pricing, Draft/Published toggle, instructor assignment, and delete confirmation.
+- **Course Content Builder (`/admin/courses/:courseId/content`):**
+  - Create, edit, delete, and reorder (Up/Down) **Modules** and **Lessons** (video URL, attachment metadata, free preview & publish toggles) persisted to `db.json`.
+- **Users & Roles (`/admin/users`, `/admin/users/:userId`, `/admin/users/:userId/edit`):**
+  - Role KPI filter cards, debounced search, pagination, User Details view (assigned/enrolled courses + computed progress), and Account Edit with self-lockout and assigned-instructor delete guards.
+- **Enrollments Ledger (`/admin/enrollments`):**
+  - Searchable/filterable ledger linked to Students, Courses, and Instructors.
+  - **Enroll Student** modal with duplicate enrollment guard, recorded payment or free/comp override, activity + notification logging, and enrollment removal.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 3. Instructor & Student Features Completed So Far
+- **Instructor Course Content:** Instructors can view their assigned courses (`/instructor/courses`) and manage Modules & Lessons (`/instructor/courses/:courseId/content`) with ownership checks.
+- **Course Catalogue (`/courses`):** Students and Instructors can browse published courses.
+- **Starter Dashboards:** `/instructor` and `/student` currently render a placeholder `StarterDashboard` until their full widgets are built.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
 
-```
+## Remaining Features
+
+### 1. Admin Panel (Final 2 Modules)
+- **Certificates:** Certificate generation/management and public `/verify/:code` verification route.
+- **Reports & CSV Export:** Enrollment, course performance, instructor performance, quiz performance, and revenue tables with reusable `.csv` export.
+- *(Note: Category CRUD is deferred; categories are currently seeded in `db.json`.)*
+
+### 2. Instructor Panel
+- **Instructor Dashboard (`/instructor`):** Assigned courses count, enrolled students count, average completion rate, and pending assignment submissions to grade.
+- **Quiz Builder:** Create timed quizzes per course with single/multiple-choice questions, pass %, and max attempts.
+- **Assignments & Grading:** Create assignments with deadlines/max marks and grade student submissions with marks and feedback.
+
+### 3. Student Portal
+- **Student Dashboard (`/student`):** Enrolled courses with progress bars, upcoming deadlines, and quick resume links.
+- **Course Details & Self-Enrollment:** Syllabus view with previewable lessons and simulated checkout (`enrollments` + `payments`).
+- **Learning Player:** Collapsible module sidebar, HTML5 video player with `lastSecond` resume (`lessonProgress`), computed course progress %, lesson bookmarks, and attachment downloads.
+- **Quiz Player & Assignments:** Refresh-safe timed quiz attempts with auto-scoring, assignment file uploads with late flagging & version history, and **Certificate PDF download** upon completion.

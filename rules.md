@@ -4,6 +4,26 @@
 
 ---
 
+## Ground Rules (Copy This Into Every New Chat)
+
+1. **Beginner-friendly & step-by-step:** Build one small feature block at a time. Explain the concept and *why* we use it before writing it give the hints so i can write on my own. Simple, readable code over clever abstractions.
+2. **No unnecessary or duplicate code:** Always check if a component, hook, API helper, or Zod schema already exists before creating a new one.
+3. **Consistent data layer:** All API calls go through one shared Axios instance. All `db.json` collection names and TypeScript types live in one shared `types/` folder.
+4. **Deploy-ready:** Keep configuration in environment variables where needed, ensure `json-server` + Vite build work together for Render, and keep `db.json` seeded with realistic starter data.
+5. **Requirement guardrails:**
+   - Save progress, enrollments, quiz attempts, and submissions to `db.json` (never only in Redux).
+   - Never reset a form if an API call fails—show an error message so the user keeps their typed input.
+   - Check role & ownership in routes and UI actions.
+6. **Clean file separation from day one:** Keep `App.tsx` strictly for routing. Always place pages and feature API helpers directly in `src/features/<feature>/` and reusable components in `src/components/shared/` (never put temporary page UI inside `App.tsx`).
+7. **No raw API calls inside components:** Always wrap `apiClient` calls in typed helper functions inside `src/features/<feature>/` (e.g., `authApi.ts`, `coursesApi.ts`)—never hardcode endpoint strings inside JSX components.
+8. **One source of truth for validation & types:** Derive form types from Zod schemas using `z.infer<typeof schema>` so validation rules and TypeScript types never drift apart.
+9. **Handle 3 states + double-click guard:** Every async view must handle loading, error (with retry or preserved form input), and success states. Disable mutating buttons (`Enroll`, `Submit`, `Delete`) while submitting.
+10. **Never store derived data:** Compute values like course progress %, completion rates, and enrollment counts from `lessonProgress` / `enrollments` instead of storing duplicate totals in `db.json` or Redux.
+11. **Keep state where it belongs:** Use Redux only for global app state (auth session, notifications). Keep page lists, search inputs, modals, and forms in local component state or custom hooks.
+12. **Keep components focused & small:** If a component grows past ~150 lines or repeats logic/JSX, split it into a smaller sub-component or shared helper.
+
+---
+
 ## 1. AI Workflow & Communication Rules
 
 1. **Read context first:** Before writing or proposing code, read `previous_phase.md` and the relevant section of `lms_phase_plan.md`. Check existing files and exports instead of guessing or recreating them.

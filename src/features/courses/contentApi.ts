@@ -97,3 +97,12 @@ export async function swapPositions(
     apiClient.patch(`/${collection}/${second.id}`, { position: first.position }),
   ]);
 }
+
+/** Toggle a lesson's free-preview flag and persist to db.json. */
+export async function toggleLessonPreview(
+  lessonId: string,
+  isPreview: boolean,
+): Promise<Lesson> {
+  const response = await apiClient.patch<Lesson>(`/lessons/${lessonId}`, { isPreview });
+  return response.data;
+}

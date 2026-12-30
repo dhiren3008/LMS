@@ -118,7 +118,6 @@
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
 
----
 
 ## Admin Console — Users & Roles (Completed Scope)
 
@@ -276,6 +275,32 @@
    - Added `<Route path="/admin/reports" element={<ReportsPage />} />` inside `<ProtectedRoute allowedRoles={['admin']} />`.
    - Added `Reports & CSV` (`BarChart3`) to Admin `navItems` and `'/admin/reports': 'Reports & Analytics'` to `PAGE_TITLES` in `AppLayout.tsx`.
    - Added `View reports` link to `/admin/reports` in `AdminDashboardPage.tsx`.
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+---
+
+## Instructor Console — Overview Dashboard (Completed Scope)
+
+> [!NOTE]
+> **Scope decisions:** Built the Instructor Overview Dashboard (`/instructor`) using live scoped `db.json` metrics and Electric Violet `AppLayout` (kept existing Instructor sidebar links: `Dashboard`, `My Courses`, `Browse Courses`, `Profile` without dead links to unbuilt `Quizzes` / `Submissions` / `Student progress` pages). Upcoming actions (`+ New quiz`, `Create assignment`, `Grade submission`) remain visible as disabled preview buttons with `Coming next` tooltips until Quizzes and Assignments are built.
+
+### What We Built & How It Works
+1. **Seed Data & Shared Extensions (`db.json`, `CourseCard.tsx`, `StatusBadge.tsx`, `src/lib/file.ts`, `contentApi.ts`)**
+   - Seeded `db.json` with realistic `modules` (6), `lessons` (10), `lessonProgress` (27), `quizzes` (4), `questions` (6), `quizAttempts` (7), `assignments` (3), and `submissions` (5) aligned with existing users, courses, and enrollments.
+   - Extended `CourseCard` with optional `progressLabel`, `headerRight`, and `statsText` props (preserving all existing callers).
+   - Extended `StatusBadge` with `'on time'`, `'preview'`, and optional `label` prop.
+   - Exported `formatFileSize` in `src/lib/file.ts` and `toggleLessonPreview` in `src/features/courses/contentApi.ts`.
+
+2. **Instructor Dashboard Data & Components (`src/features/dashboards/`)**
+   - `instructorDashboardApi.ts`: Exports `getInstructorDashboardData(instructorId)` fetching all relevant collections via `apiClient` in parallel, stripping passwords with `toSafeUser`, and computing role-scoped KPIs, course performance metrics, pending submissions, active quizzes, and module lessons.
+   - `InstructorDashboardHeader.tsx`: Displays `<N> Assigned Courses` pill, search input (debounced with `useDebounce` in parent), and `+ Add lesson` link to Course Content Builder.
+   - `InstructorKpiGrid.tsx`: Reuses `StatCard` for **Assigned courses**, **Enrolled students**, **Avg. quiz pass rate**, and **Pending reviews**.
+   - `InstructorCoursePerformance.tsx`: Reuses `CourseCard` (top 2 assigned courses) linking `Manage all modules` to `/instructor/courses` and `Edit lessons` to `/instructor/courses/:courseId/content`.
+   - `PendingSubmissionsCard.tsx` & `pendingSubmissionColumns.tsx`: Reuses `DataTable`, `StatusBadge`, `formatFileSize`, and `formatRelativeOrDateIST` with pagination (`PAGE_SIZE = 3`) and disabled preview actions.
+   - `ActiveQuizzesCard.tsx` & `ModuleLessonsWidget.tsx`: Displays active quizzes and an interactive module lessons widget (module switcher, Up/Down reordering via `swapPositions`, Free Preview toggle via `toggleLessonPreview`, and `Open builder` link).
+   - `InstructorDashboardPage.tsx`: Orchestrates `useAsyncData`, `useDebounce`, `ErrorStateCard` retry, and responsive 8-col / 4-col dashboard layout.
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.

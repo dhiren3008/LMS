@@ -1258,9 +1258,21 @@
       "text": "Which TypeScript utility type constructs a type by omitting specific keys from an object type?",
       "type": "single",
       "options": [
-        { "id": "opt-1", "text": "Omit<T, K>", "isCorrect": true },
-        { "id": "opt-2", "text": "Pick<T, K>", "isCorrect": false },
-        { "id": "opt-3", "text": "Partial<T>", "isCorrect": false }
+        {
+          "id": "opt-1",
+          "text": "Omit<T, K>",
+          "isCorrect": true
+        },
+        {
+          "id": "opt-2",
+          "text": "Pick<T, K>",
+          "isCorrect": false
+        },
+        {
+          "id": "opt-3",
+          "text": "Partial<T>",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -1269,8 +1281,16 @@
       "text": "Why should cleanup functions be returned from useEffect?",
       "type": "single",
       "options": [
-        { "id": "opt-1", "text": "To cancel subscriptions or timers before unmount/re-run", "isCorrect": true },
-        { "id": "opt-2", "text": "To force an immediate synchronous re-render", "isCorrect": false }
+        {
+          "id": "opt-1",
+          "text": "To cancel subscriptions or timers before unmount/re-run",
+          "isCorrect": true
+        },
+        {
+          "id": "opt-2",
+          "text": "To force an immediate synchronous re-render",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -1279,9 +1299,21 @@
       "text": "Which attributes help screen readers announce form validation errors?",
       "type": "multiple",
       "options": [
-        { "id": "opt-1", "text": "aria-invalid", "isCorrect": true },
-        { "id": "opt-2", "text": "role=\"alert\"", "isCorrect": true },
-        { "id": "opt-3", "text": "tabIndex={-1}", "isCorrect": false }
+        {
+          "id": "opt-1",
+          "text": "aria-invalid",
+          "isCorrect": true
+        },
+        {
+          "id": "opt-2",
+          "text": "role=\"alert\"",
+          "isCorrect": true
+        },
+        {
+          "id": "opt-3",
+          "text": "tabIndex={-1}",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -1290,8 +1322,16 @@
       "text": "Why define Electric Violet tokens in CSS variables instead of hardcoding hex colors?",
       "type": "single",
       "options": [
-        { "id": "opt-1", "text": "Single source of truth for consistent theming across components", "isCorrect": true },
-        { "id": "opt-2", "text": "Browsers block inline hex colors in React 19", "isCorrect": false }
+        {
+          "id": "opt-1",
+          "text": "Single source of truth for consistent theming across components",
+          "isCorrect": true
+        },
+        {
+          "id": "opt-2",
+          "text": "Browsers block inline hex colors in React 19",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -1300,8 +1340,16 @@
       "text": "Which metric is commonly minimized during linear regression training?",
       "type": "single",
       "options": [
-        { "id": "opt-1", "text": "Mean Squared Error (MSE)", "isCorrect": true },
-        { "id": "opt-2", "text": "F1 Score", "isCorrect": false }
+        {
+          "id": "opt-1",
+          "text": "Mean Squared Error (MSE)",
+          "isCorrect": true
+        },
+        {
+          "id": "opt-2",
+          "text": "F1 Score",
+          "isCorrect": false
+        }
       ]
     },
     {
@@ -1310,8 +1358,16 @@
       "text": "In Raft, what prevents split votes from stalling elections indefinitely?",
       "type": "single",
       "options": [
-        { "id": "opt-1", "text": "Randomized election timeouts", "isCorrect": true },
-        { "id": "opt-2", "text": "Static node ID priority", "isCorrect": false }
+        {
+          "id": "opt-1",
+          "text": "Randomized election timeouts",
+          "isCorrect": true
+        },
+        {
+          "id": "opt-2",
+          "text": "Static node ID priority",
+          "isCorrect": false
+        }
       ]
     }
   ],
@@ -1324,7 +1380,14 @@
       "startedAt": "2026-12-20T10:30:00.000Z",
       "expiresAt": "2026-12-20T10:50:00.000Z",
       "submittedAt": "2026-12-20T10:42:00.000Z",
-      "answers": { "q-1": ["opt-1"], "q-2": ["opt-1"] },
+      "answers": {
+        "q-1": [
+          "opt-1"
+        ],
+        "q-2": [
+          "opt-1"
+        ]
+      },
       "scorePercent": 100,
       "passed": true
     },
@@ -1336,7 +1399,14 @@
       "startedAt": "2026-12-22T14:00:00.000Z",
       "expiresAt": "2026-12-22T14:20:00.000Z",
       "submittedAt": "2026-12-22T14:15:00.000Z",
-      "answers": { "q-1": ["opt-2"], "q-2": ["opt-1"] },
+      "answers": {
+        "q-1": [
+          "opt-2"
+        ],
+        "q-2": [
+          "opt-1"
+        ]
+      },
       "scorePercent": 50,
       "passed": false
     },
@@ -1348,7 +1418,14 @@
       "startedAt": "2026-12-24T11:00:00.000Z",
       "expiresAt": "2026-12-24T11:20:00.000Z",
       "submittedAt": "2026-12-24T11:11:00.000Z",
-      "answers": { "q-1": ["opt-1"], "q-2": ["opt-1"] },
+      "answers": {
+        "q-1": [
+          "opt-1"
+        ],
+        "q-2": [
+          "opt-1"
+        ]
+      },
       "scorePercent": 100,
       "passed": true
     },
@@ -1360,7 +1437,14 @@
       "startedAt": "2026-07-22T16:00:00.000Z",
       "expiresAt": "2026-07-22T16:20:00.000Z",
       "submittedAt": "2026-07-22T16:12:00.000Z",
-      "answers": { "q-1": ["opt-1"], "q-2": ["opt-1"] },
+      "answers": {
+        "q-1": [
+          "opt-1"
+        ],
+        "q-2": [
+          "opt-1"
+        ]
+      },
       "scorePercent": 100,
       "passed": true
     },
@@ -1372,7 +1456,15 @@
       "startedAt": "2026-01-25T17:10:00.000Z",
       "expiresAt": "2026-01-25T17:25:00.000Z",
       "submittedAt": "2026-01-25T17:21:00.000Z",
-      "answers": { "q-3": ["opt-1", "opt-2"], "q-4": ["opt-1"] },
+      "answers": {
+        "q-3": [
+          "opt-1",
+          "opt-2"
+        ],
+        "q-4": [
+          "opt-1"
+        ]
+      },
       "scorePercent": 100,
       "passed": true
     },
@@ -1384,7 +1476,15 @@
       "startedAt": "2026-01-30T16:10:00.000Z",
       "expiresAt": "2026-01-30T16:25:00.000Z",
       "submittedAt": "2026-01-30T16:20:00.000Z",
-      "answers": { "q-3": ["opt-1", "opt-2"], "q-4": ["opt-1"] },
+      "answers": {
+        "q-3": [
+          "opt-1",
+          "opt-2"
+        ],
+        "q-4": [
+          "opt-1"
+        ]
+      },
       "scorePercent": 100,
       "passed": true
     },
@@ -1396,7 +1496,11 @@
       "startedAt": "2026-12-26T09:00:00.000Z",
       "expiresAt": "2026-12-26T09:25:00.000Z",
       "submittedAt": "2026-12-26T09:18:00.000Z",
-      "answers": { "q-5": ["opt-1"] },
+      "answers": {
+        "q-5": [
+          "opt-1"
+        ]
+      },
       "scorePercent": 100,
       "passed": true
     }

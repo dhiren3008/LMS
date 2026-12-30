@@ -304,3 +304,27 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+
+---
+
+## Instructor Console — Assignments & Submission Grading (Completed Scope)
+
+> [!NOTE]
+> **Scope decisions:** Built one unified `/instructor/submissions` page (`Submissions` in Instructor `AppLayout` sidebar) with **Submissions Queue** and **Assignments** tabs, keeping `AppLayout` lightweight without extra background badge polling. Enabled live `Create assignment` and `Grade submission` modals on both `/instructor/submissions` and `/instructor` Overview (`PendingSubmissionsCard`), persisting marks, feedback, student `'submission'` notifications, and instructor activities to `db.json`.
+
+### What We Built & How It Works
+1. **Validation & API Layer (`src/features/assignments/assignmentSchemas.ts`, `assignmentsApi.ts`)**
+   - `assignmentSchemas.ts`: Exports `assignmentFormSchema` (`AssignmentFormValues`), `createGradeSubmissionSchema(maxMarks)` (`GradeSubmissionValues`), and IST `datetime-local` converters (`toISTDateTimeLocal`, `istDateTimeLocalToISO`) reusing `requiredText`, `nonNegativeNumber`, and `IST_TIMEZONE`.
+   - `assignmentsApi.ts`: Exports `getInstructorAssignmentsData`, `createAssignment`, `updateAssignment`, `deleteAssignmentWithSubmissions`, and `gradeSubmission` with course-ownership scoping, derived `submissionCount` / `pendingCount`, sequential IDs (`generateNextId`), student `'submission'` notifications, and `activities` logging.
+
+2. **Modals, Tables & Unified Page (`src/features/assignments/`, `App.tsx`, `AppLayout.tsx`)**
+   - `AssignmentFormModal.tsx` & `GradeSubmissionModal.tsx`: Built on `ModalDialog`, `FormField`, `FormAlert`, `StatusBadge`, `formatFileSize`, and `formatDateTimeIST` using key-based form remounting and error preservation.
+   - `SubmissionsKpiGrid.tsx`, `submissionTableColumns.tsx`, `assignmentTableColumns.tsx`, & `InstructorSubmissionsPage.tsx`: Clickable KPI `StatCard`s (`Pending review`, `Late pending`, `Graded`, `Assignments`), `FilterBar` + `useDebounce`, `DataTable` pagination, and `ConfirmDialog` cascade delete warning.
+   - Routed `/instructor/submissions` in `App.tsx` and added `Submissions` (`FileCheck2`) + `PAGE_TITLES` entry in `AppLayout.tsx`.
+
+3. **Instructor Overview Live Link-Up (`src/features/dashboards/`)**
+   - Unified `instructorDashboardApi.ts` `pendingSubmissions` onto `SubmissionRow` (removing duplicate `PendingSubmissionRow`), updated `pendingSubmissionColumns.tsx` (`getPendingSubmissionColumns`), and wired `AssignmentFormModal`, `GradeSubmissionModal`, `View all` link, and `onMutated={reload}` into `PendingSubmissionsCard.tsx` and `InstructorDashboardPage.tsx`.
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.

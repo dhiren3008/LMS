@@ -1,4 +1,5 @@
 import { apiClient } from '@/api/client';
+import type { SubmissionRow } from '@/features/assignments/assignmentsApi';
 import { toSafeUser } from '@/features/auth/authApi';
 import type {
   Assignment,
@@ -41,20 +42,6 @@ export interface InstructorCoursePerformanceItem {
   avgCompletionPercent: number;
 }
 
-export interface PendingSubmissionRow {
-  id: string;
-  assignmentId: string;
-  assignmentTitle: string;
-  courseId: string;
-  courseTitle: string;
-  studentId: string;
-  studentName: string;
-  fileName: string;
-  fileSize: number;
-  isLate: boolean;
-  submittedAt: string;
-}
-
 export interface ActiveQuizItem {
   id: string;
   courseId: string;
@@ -78,7 +65,7 @@ export interface InstructorModuleOption {
 export interface InstructorDashboardData {
   kpis: InstructorDashboardKpis;
   courses: InstructorCoursePerformanceItem[];
-  pendingSubmissions: PendingSubmissionRow[];
+  pendingSubmissions: SubmissionRow[];
   activeQuizzes: ActiveQuizItem[];
   modules: InstructorModuleOption[];
 }
@@ -294,7 +281,7 @@ export async function getInstructorDashboardData(
       return b.studentCount - a.studentCount;
     });
 
-  const pendingSubmissions: PendingSubmissionRow[] = submissionsRes.data
+  const pendingSubmissions: SubmissionRow[] = submissionsRes.data
     .filter(
       (sub) => sub.marks === null && assignmentMap.has(sub.assignmentId),
     )
@@ -304,17 +291,14 @@ export async function getInstructorDashboardData(
       const student = userMap.get(sub.userId);
 
       return {
-        id: sub.id,
-        assignmentId: sub.assignmentId,
+        ...sub,
+        studentName: student?.name ?? 'Unknown student',
+        studentEmail: student?.email ?? '',
         assignmentTitle: assignment.title,
+        assignmentDeadline: assignment.deadline,
+        maxMarks: assignment.maxMarks,
         courseId: assignment.courseId,
         courseTitle: course?.title ?? 'Course',
-        studentId: sub.userId,
-        studentName: student?.name ?? 'Unknown student',
-        fileName: sub.fileName,
-        fileSize: sub.fileSize,
-        isLate: sub.isLate,
-        submittedAt: sub.submittedAt,
       };
     })
     .sort(

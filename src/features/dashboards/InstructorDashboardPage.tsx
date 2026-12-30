@@ -78,6 +78,16 @@ export function InstructorDashboardPage() {
       .filter((mod) => mod.lessons.length > 0);
   }, [data?.modules, query]);
 
+  const courseOptions = useMemo(
+    () =>
+      (data?.courses ?? []).map((item) => ({
+        id: item.course.id,
+        title: item.course.title,
+        status: item.course.status,
+      })),
+    [data?.courses],
+  );
+
   const firstCourseId = data?.courses[0]?.course.id;
   const addLessonPath = firstCourseId
     ? `/instructor/courses/${firstCourseId}/content`
@@ -120,8 +130,11 @@ export function InstructorDashboardPage() {
               />
               <PendingSubmissionsCard
                 submissions={filteredSubmissions}
+                courses={courseOptions}
+                instructorId={instructorId}
                 isLoading={loading}
                 hasSearchQuery={hasSearchQuery}
+                onMutated={reload}
               />
             </div>
 

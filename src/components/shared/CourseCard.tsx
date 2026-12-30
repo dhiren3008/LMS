@@ -19,6 +19,9 @@ interface CourseCardProps {
   instructorName?: string;
   /** When provided, switches the card into enrolled progress mode (0-100). */
   progressPercent?: number;
+  progressLabel?: string;
+  headerRight?: ReactNode;
+  statsText?: string;
   showStatus?: boolean;
   actionLabel?: string;
   onAction?: (course: Course) => void;
@@ -32,6 +35,9 @@ export function CourseCard({
   categoryName,
   instructorName,
   progressPercent,
+  progressLabel = 'Course progress',
+  headerRight,
+  statsText,
   showStatus = false,
   actionLabel = 'View Course',
   onAction,
@@ -72,20 +78,25 @@ export function CourseCard({
             <span className="rounded-full bg-secondary px-2.5 py-0.5 capitalize text-secondary-foreground">
               {categoryName ? `${categoryName} · ${course.level}` : course.level}
             </span>
-            {!isEnrolledMode && (
-              <span
-                className={cn(
-                  'font-semibold',
-                  course.isFree ? 'text-success' : 'text-primary',
-                )}
-              >
-                {course.isFree ? 'Free' : `$${course.price.toFixed(2)}`}
-              </span>
-            )}
+              {headerRight ??
+                (!isEnrolledMode && (
+                  <span
+                    className={cn(
+                      'font-semibold',
+                      course.isFree ? 'text-success' : 'text-primary',
+                    )}
+                  >
+                    {course.isFree ? 'Free' : `$${course.price.toFixed(2)}`}
+                  </span>
+                ))
+              }
           </div>
 
           <CardTitle className="line-clamp-1">{course.title}</CardTitle>
           <CardDescription className="line-clamp-2">{course.description}</CardDescription>
+          {statsText && (
+            <p className="pt-1 text-xs font-medium text-muted-foreground">{statsText}</p>
+          )}
         </CardHeader>
 
         {(instructorName || isEnrolledMode) && (
@@ -99,7 +110,7 @@ export function CourseCard({
             {isEnrolledMode && (
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-muted-foreground">Course progress</span>
+                  <span className="text-muted-foreground">{progressLabel}</span>
                   <span className="font-medium text-foreground">{clampedProgress}%</span>
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-muted">

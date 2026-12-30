@@ -6,6 +6,7 @@ import {
   ChevronRight,
   ClipboardList,
   Compass,
+  FileCheck2,
   LayoutDashboard,
   Menu,
   User,
@@ -30,6 +31,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/admin/reports': 'Reports & Analytics',
   '/instructor': 'Instructor Dashboard',
   '/instructor/courses': 'My Courses',
+  '/instructor/submissions': 'Submissions & Assignments',
   '/student': 'Student Dashboard',
   '/courses': 'Browse Courses',
   '/profile': 'My Profile',
@@ -91,6 +93,7 @@ export function AppLayout() {
         ? [
             { label: 'Dashboard', to: dashboardPath, icon: LayoutDashboard, end: true },
             { label: 'My Courses', to: '/instructor/courses', icon: BookOpen },
+            { label: 'Submissions', to: '/instructor/submissions', icon: FileCheck2 },
             { label: 'Browse Courses', to: '/courses', icon: Compass },
             { label: 'Profile', to: '/profile', icon: User },
           ]

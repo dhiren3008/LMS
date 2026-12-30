@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { AppLayout } from '@/components/shared/AppLayout';
 import { ProtectedRoute } from '@/components/shared/ProtectedRoute';
+import { InstructorSubmissionsPage } from '@/features/assignments/InstructorSubmissionsPage';
 import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { ProfilePage } from '@/features/auth/ProfilePage';
@@ -66,6 +67,7 @@ function App() {
           <Route path="/instructor" element={<InstructorDashboardPage />} />
           <Route path="/instructor/courses" element={<ManageCoursesPage />} />
           <Route path="/instructor/courses/:courseId/content" element={<CourseContentPage />} />
+          <Route path="/instructor/submissions" element={<InstructorSubmissionsPage />} />
         </Route>
       </Route>
 

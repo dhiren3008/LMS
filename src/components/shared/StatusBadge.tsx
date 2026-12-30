@@ -12,6 +12,8 @@ export type BadgeStatus =
   | 'passed'
   | 'failed'
   | 'late'
+  | 'on time'
+  | 'preview'
   | 'graded';
 
 const STATUS_STYLES: Record<BadgeStatus, string> = {
@@ -26,16 +28,19 @@ const STATUS_STYLES: Record<BadgeStatus, string> = {
   passed: 'bg-success/15 text-success border-success/30',
   failed: 'bg-destructive/15 text-destructive border-destructive/30',
   late: 'bg-warning/15 text-foreground border-warning/40',
+  'on time': 'bg-success/15 text-success border-success/30',
+  preview: 'bg-primary/15 text-primary border-primary/30',
   graded: 'bg-primary/15 text-primary border-primary/30',
 };
 
 interface StatusBadgeProps {
   status: BadgeStatus;
+  label?: string;
   className?: string;
 }
 
 /** Reusable status/role pill styled with Electric Violet theme tokens. */
-export function StatusBadge({ status, className }: StatusBadgeProps) {
+export function StatusBadge({ status, label, className }: StatusBadgeProps) {
   return (
     <span
       className={cn(
@@ -44,7 +49,7 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
         className,
       )}
     >
-      {status}
+      {label ?? status}
     </span>
   );
 }

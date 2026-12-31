@@ -80,12 +80,6 @@ function App() {
       <Route element={<ProtectedRoute allowedRoles={['student']} />}>
         <Route element={<AppLayout />}>
           <Route path="/student" element={<StudentDashboardPage />} />
-        </Route>
-      </Route>
-
-      {/* Student & Instructor course catalogue */}
-      <Route element={<ProtectedRoute allowedRoles={['student', 'instructor']} />}>
-        <Route element={<AppLayout />}>
           <Route path="/courses" element={<CourseCatalogSection />} />
         </Route>
       </Route>

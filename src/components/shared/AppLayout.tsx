@@ -101,7 +101,6 @@ export function AppLayout() {
             { label: 'My Courses', to: '/instructor/courses', icon: BookOpen },
             { label: 'Quizzes', to: '/instructor/quizzes', icon: ListChecks },
             { label: 'Submissions', to: '/instructor/submissions', icon: FileCheck2 },
-            { label: 'Browse Courses', to: '/courses', icon: Compass },
             { label: 'Profile', to: '/profile', icon: User },
           ]
         : [

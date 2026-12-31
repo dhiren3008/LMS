@@ -1741,6 +1741,13 @@
       "action": "enrolled_student",
       "targetTitle": "Liam O'Connor · React & TypeScript Fundamentals",
       "createdAt": "2026-12-05T09:30:00.000Z"
+    },
+    {
+      "id": "Cg5kn3V4sW8",
+      "userId": "instructor-1",
+      "action": "updated_quiz",
+      "targetTitle": "Tailwind Tokens & Accessibility",
+      "createdAt": "2026-12-31T10:49:33.036Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

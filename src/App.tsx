@@ -4,6 +4,8 @@ import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { AppLayout } from '@/components/shared/AppLayout';
 import { ProtectedRoute } from '@/components/shared/ProtectedRoute';
 import { InstructorSubmissionsPage } from '@/features/assignments/InstructorSubmissionsPage';
+import { InstructorQuizzesPage } from '@/features/quizzes/InstructorQuizzesPage';
+import { QuizBuilderPage } from '@/features/quizzes/QuizBuilderPage';
 import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { ProfilePage } from '@/features/auth/ProfilePage';
@@ -67,6 +69,9 @@ function App() {
           <Route path="/instructor" element={<InstructorDashboardPage />} />
           <Route path="/instructor/courses" element={<ManageCoursesPage />} />
           <Route path="/instructor/courses/:courseId/content" element={<CourseContentPage />} />
+          <Route path="/instructor/quizzes" element={<InstructorQuizzesPage />} />
+          <Route path="/instructor/quizzes/new" element={<QuizBuilderPage />} />
+          <Route path="/instructor/quizzes/:quizId/edit" element={<QuizBuilderPage />} />
           <Route path="/instructor/submissions" element={<InstructorSubmissionsPage />} />
         </Route>
       </Route>

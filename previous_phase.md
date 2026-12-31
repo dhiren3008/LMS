@@ -119,6 +119,7 @@
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
 
 
+
 ## Admin Console — Users & Roles (Completed Scope)
 
 > [!NOTE]
@@ -145,6 +146,7 @@
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
 
 
+
 ---
 
 ## Admin Console — Enrollments (Completed Scope)
@@ -169,6 +171,7 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
 
 
 ---
@@ -200,6 +203,7 @@
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
 
 
+
 ---
 
 ## Reusable Notifications Center — All Dashboards (Completed Scope)
@@ -224,6 +228,7 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
 
 
 ---
@@ -254,6 +259,7 @@
 
 
 
+
 ---
 
 ## Admin Console — Reports & Analytics (Static CSV Preview)
@@ -278,6 +284,7 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
 
 ---
 
@@ -306,6 +313,7 @@
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
 
 
+
 ---
 
 ## Instructor Console — Assignments & Submission Grading (Completed Scope)
@@ -328,3 +336,29 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+
+---
+
+## Instructor Console — Quizzes & Question Builder (Completed Scope)
+
+> [!NOTE]
+> **Scope decisions:** Implemented the two-screen Instructor Quiz flow aligned with `db.json` (`Quiz` + `Question` schemas without schema changes): `/instructor/quizzes` (**Assessment & Quiz Manager** with live `< Prev / Next >` Question Preview panel) and `/instructor/quizzes/new` & `/instructor/quizzes/:quizId/edit` (**Create / Edit Quiz Assessment** with Assigned Course, Time Limit, Passing %, Max Attempts, and dynamic Question Builder). Added `Quizzes` to the Instructor `AppLayout` sidebar and enabled live `+ New quiz`, `View all`, and quiz edit links on `/instructor` Overview (`ActiveQuizzesCard`).
+
+### What We Built & How It Works
+1. **Validation & API Layer (`src/features/quizzes/quizSchemas.ts`, `quizzesApi.ts`)**
+   - `quizSchemas.ts`: Exports `questionFormSchema`, `quizFormSchema`, `QuestionFormValues`, `QuizFormValues`, `getNextOptionId`, and `createEmptyQuestion` reusing `requiredText` and `nonNegativeNumber` (`src/lib/validations.ts`) with `.superRefine` cross-field checks for single/multiple correct answers.
+   - `quizzesApi.ts`: Exports `getInstructorQuizzesData` (computes derived `questionCount`, `questionTypeSummary`, `attemptCount`, `passRatePercent`), `getQuizBuilderData`, `saveQuizWithQuestions` (enforces `assertCourseOwnership`, diffs existing/updated/deleted questions, and assigns sequential `q-<n>` IDs via `computeNextPrefixedId` + `activities` logging), and `deleteQuizWithChildren` (cascade-deletes `questions` and `quizAttempts`).
+
+2. **Quiz Manager & Question Builder UI (`src/features/quizzes/`)**
+   - `quizTableColumns.tsx`, `QuizQuestionPreviewCard.tsx`, & `InstructorQuizzesPage.tsx`: Course filter + debounced search (`FilterBar` + `useDebounce`), `DataTable` with clickable quiz rows, right-hand question inspector with `--success` highlights, and `ConfirmDialog` cascade delete.
+   - `QuizSettingsCard.tsx`, `QuestionBuilderCard.tsx`, & `QuizBuilderPage.tsx`: `useFieldArray` dynamic question builder supporting `single` / `multiple` toggle, add/remove options (`opt-<n>`), green correct-answer toggles, `isSubmitting` guard, and `FormAlert` error preservation.
+
+3. **Routing, Sidebar & Overview Link-Up (`src/App.tsx`, `AppLayout.tsx`, `ActiveQuizzesCard.tsx`)**
+   - Added `/instructor/quizzes`, `/instructor/quizzes/new`, and `/instructor/quizzes/:quizId/edit` inside `<ProtectedRoute allowedRoles={['instructor']} />`.
+   - Added `Quizzes` (`ListChecks`) to Instructor `navItems` and `PAGE_TITLES` / `getPageTitle` in `AppLayout.tsx`.
+   - Enabled `+ New quiz`, `View all`, and clickable quiz links in `ActiveQuizzesCard.tsx`.
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+

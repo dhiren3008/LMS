@@ -1,4 +1,5 @@
 import { Plus } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { ActiveQuizItem } from '@/features/dashboards/instructorDashboardApi';
@@ -15,18 +16,26 @@ export function ActiveQuizzesCard({
   isLoading,
   hasSearchQuery,
 }: ActiveQuizzesCardProps) {
+  const navigate = useNavigate();
   const visibleQuizzes = quizzes.slice(0, 3);
 
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
-        <CardTitle className="text-base">Active quizzes</CardTitle>
+        <div className="flex items-center gap-3">
+          <CardTitle className="text-base">Active quizzes</CardTitle>
+          <Link
+            to="/instructor/quizzes"
+            className="text-xs font-medium text-primary hover:underline"
+          >
+            View all
+          </Link>
+        </div>
         <Button
           type="button"
           variant="ghost"
           size="sm"
-          disabled
-          title="Quiz builder coming next"
+          onClick={() => navigate('/instructor/quizzes/new')}
           className="text-primary"
         >
           <Plus className="h-3.5 w-3.5" />
@@ -51,10 +60,11 @@ export function ActiveQuizzesCard({
             const aLabel = quiz.attemptCount === 1 ? 'attempt' : 'attempts';
 
             return (
-              <div
+              <Link
                 key={quiz.id}
-                title={quiz.courseTitle}
-                className="rounded-lg border border-border bg-background/60 p-3"
+                to={`/instructor/quizzes/${quiz.id}/edit`}
+                title={`${quiz.courseTitle} — Click to edit quiz`}
+                className="block rounded-lg border border-border bg-background/60 p-3 transition-colors hover:border-primary/40 hover:bg-muted/40"
               >
                 <div className="flex items-start justify-between gap-2">
                   <p className="text-sm font-medium text-foreground">{quiz.title}</p>
@@ -66,7 +76,7 @@ export function ActiveQuizzesCard({
                   {quiz.questionCount} {qLabel} · {quiz.passPercent}% pass ·{' '}
                   {quiz.attemptCount} {aLabel}
                 </p>
-              </div>
+              </Link>
             );
           })
         )}

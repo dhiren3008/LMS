@@ -8,6 +8,7 @@ import {
   Compass,
   FileCheck2,
   LayoutDashboard,
+  ListChecks,
   Menu,
   User,
   Users,
@@ -31,6 +32,8 @@ const PAGE_TITLES: Record<string, string> = {
   '/admin/reports': 'Reports & Analytics',
   '/instructor': 'Instructor Dashboard',
   '/instructor/courses': 'My Courses',
+  '/instructor/quizzes': 'Assessment & Quiz Manager',
+  '/instructor/quizzes/new': 'Create Quiz Assessment',
   '/instructor/submissions': 'Submissions & Assignments',
   '/student': 'Student Dashboard',
   '/courses': 'Browse Courses',
@@ -48,6 +51,9 @@ function getPageTitle(pathname: string): string {
     pathname.endsWith('/content')
   ) {
     return 'Course Content';
+  }
+  if (pathname.startsWith('/instructor/quizzes/') && pathname.endsWith('/edit')) {
+    return 'Edit Quiz Assessment';
   }
   if (pathname.startsWith('/admin/users/') && pathname.endsWith('/edit')) {
     return 'Edit User Account';
@@ -93,6 +99,7 @@ export function AppLayout() {
         ? [
             { label: 'Dashboard', to: dashboardPath, icon: LayoutDashboard, end: true },
             { label: 'My Courses', to: '/instructor/courses', icon: BookOpen },
+            { label: 'Quizzes', to: '/instructor/quizzes', icon: ListChecks },
             { label: 'Submissions', to: '/instructor/submissions', icon: FileCheck2 },
             { label: 'Browse Courses', to: '/courses', icon: Compass },
             { label: 'Profile', to: '/profile', icon: User },

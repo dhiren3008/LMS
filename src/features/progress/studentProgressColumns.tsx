@@ -9,7 +9,7 @@ import type {
 } from '@/features/progress/studentProgressApi';
 import { formatRelativeOrDateIST } from '@/lib/utils';
 
-const STATUS_BADGE_MAP: Record<
+export const STUDENT_PROGRESS_BADGE_MAP: Record<
   StudentProgressStatus,
   { status: BadgeStatus; label: string }
 > = {
@@ -100,7 +100,7 @@ export function getStudentProgressColumns({
       key: 'status',
       header: 'Status',
       render: (row) => {
-        const badge = STATUS_BADGE_MAP[row.status];
+        const badge = STUDENT_PROGRESS_BADGE_MAP[row.status];
         return <StatusBadge status={badge.status} label={badge.label} />;
       },
     },

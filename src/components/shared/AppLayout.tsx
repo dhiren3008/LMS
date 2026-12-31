@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   ListChecks,
   Menu,
+  TrendingUp,
   User,
   Users,
 } from 'lucide-react';
@@ -35,6 +36,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/instructor/quizzes': 'Assessment & Quiz Manager',
   '/instructor/quizzes/new': 'Create Quiz Assessment',
   '/instructor/submissions': 'Submissions & Assignments',
+  '/instructor/progress': 'Student Progress Tracker',
   '/student': 'Student Dashboard',
   '/courses': 'Browse Courses',
   '/profile': 'My Profile',
@@ -101,6 +103,7 @@ export function AppLayout() {
             { label: 'My Courses', to: '/instructor/courses', icon: BookOpen },
             { label: 'Quizzes', to: '/instructor/quizzes', icon: ListChecks },
             { label: 'Submissions', to: '/instructor/submissions', icon: FileCheck2 },
+            { label: 'Student progress', to: '/instructor/progress', icon: TrendingUp },
             { label: 'Profile', to: '/profile', icon: User },
           ]
         : [

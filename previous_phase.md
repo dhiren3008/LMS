@@ -362,3 +362,38 @@
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
 
+
+
+---
+
+## Instructor Console — Quizzes & Question Builder (Completed Scope)
+
+> [!NOTE]
+> **Scope note:** Built the two-screen Instructor Quiz Manager (`/instructor/quizzes`) and Quiz & Question Builder (`/instructor/quizzes/new`, `/instructor/quizzes/:quizId/edit`) reusing existing shared components and `db.json` `quizzes`/`questions`/`quizAttempts` collections, wired to Overview `ActiveQuizzesCard`.
+
+### Key Files
+- `src/features/quizzes/`: `quizSchemas.ts`, `quizzesApi.ts`, `quizTableColumns.tsx`, `QuizQuestionPreviewCard.tsx`, `InstructorQuizzesPage.tsx`, `QuizSettingsCard.tsx`, `QuestionBuilderCard.tsx`, `QuizBuilderPage.tsx`.
+- Wired in `src/App.tsx`, `src/components/shared/AppLayout.tsx` (`Quizzes`), and `src/features/dashboards/ActiveQuizzesCard.tsx`.
+
+---
+
+## Instructor Console — Student Progress Tracker & Sidebar Cleanup (Completed Scope)
+
+> [!NOTE]
+> **Scope decisions:** Removed `Browse Courses` (`/courses`) from the Instructor sidebar and restricted `/courses` to `student` only. Kept `Export progress CSV` disabled as a preview (`CSV export coming in Phase 6`) to match Admin `/admin/reports`. Derived status (`Completed`, `On track`, `Needs attention`) live from `db.json` without storing totals.
+
+### What We Built & How It Works
+1. **Data & Derivation Layer (`src/features/progress/studentProgressApi.ts`)**
+   - Exports `StudentProgressStatus`, `StudentLessonDetail`, `StudentQuizDetail`, `StudentAssignmentDetail`, `StudentProgressRow`, `StudentProgressData`, and `getInstructorStudentProgress(instructorId)`.
+   - Scopes strictly to `course.instructorId === instructorId`, strips passwords via `toSafeUser`, computes `progressPercent`, `quizAvgPercent`, `lastActiveAt`, and status (`completed` if 100% or `completedAt`; `needs_attention` if `< 50%`, `quizAvg < 60%`, or inactive `> 14 days`; else `on_track`), sorted with `needs_attention` first.
+2. **Table, Modal & Page (`src/features/progress/`)**
+   - `studentProgressColumns.tsx`: Exports `STUDENT_PROGRESS_BADGE_MAP` (single source of truth) and `getStudentProgressColumns` reusing `DataTableColumn`, `UserAvatar`, `StatusBadge`, `Button`, and `formatRelativeOrDateIST`.
+   - `StudentProgressDetailModal.tsx`: Reuses `ModalDialog` to display a student's published lessons checklist, quiz attempts/scores, and assignment marks/feedback.
+   - `StudentProgressPage.tsx`: Reuses `useAsyncData`, `useDebounce`, `FilterBar` (course, student search, status), `DataTable` (`PAGE_SIZE = 6`), `ErrorStateCard`, `<N> Enrolled` pill, and disabled `Export progress CSV` button.
+3. **Routing & Navigation (`src/App.tsx`, `src/components/shared/AppLayout.tsx`)**
+   - Removed `Browse Courses` from Instructor sidebar and restricted `/courses` to `allowedRoles={['student']}`.
+   - Added `Student progress` (`TrendingUp`) and `PAGE_TITLES` entry `'/instructor/progress': 'Student Progress Tracker'` in `AppLayout.tsx`.
+   - Added `/instructor/progress` inside `<ProtectedRoute allowedRoles={['instructor']} />` in `App.tsx`.
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.

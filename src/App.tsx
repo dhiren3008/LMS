@@ -21,6 +21,7 @@ import { StudentDashboardPage } from '@/features/dashboards/StudentDashboardPage
 import { EditUserPage } from '@/features/users/EditUserPage';
 import { ManageEnrollmentsPage } from '@/features/enrollments/ManageEnrollmentsPage';
 import { NotificationsPage } from '@/features/notifications/NotificationsPage';
+import { StudentProgressPage } from '@/features/progress/StudentProgressPage';
 import { ManageUsersPage } from '@/features/users/ManageUsersPage';
 import { UserDetailsPage } from '@/features/users/UserDetailsPage';
 import { ReportsPage } from '@/features/reports/ReportsPage';
@@ -73,6 +74,7 @@ function App() {
           <Route path="/instructor/quizzes/new" element={<QuizBuilderPage />} />
           <Route path="/instructor/quizzes/:quizId/edit" element={<QuizBuilderPage />} />
           <Route path="/instructor/submissions" element={<InstructorSubmissionsPage />} />
+          <Route path="/instructor/progress" element={<StudentProgressPage />} />
         </Route>
       </Route>
 

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { CourseCard } from '@/components/shared/CourseCard';
 import { Button } from '@/components/ui/button';
 import type { StudentCourseCardItem } from '@/features/dashboards/studentDashboardApi';
@@ -29,14 +30,12 @@ export function CatalogCourseCard({ item, onEnrollClick }: CatalogCourseCardProp
 
   const actionSlot = !isEnrolled ? (
     <div className="flex w-full items-center justify-between gap-3">
-      <button
-        type="button"
-        disabled
-        title="Course details page coming next"
-        className="cursor-not-allowed text-xs font-medium text-primary/60"
+      <Link
+        to={`/courses/${course.id}`}
+        className="text-xs font-medium text-primary hover:underline"
       >
         View details
-      </button>
+      </Link>
       <Button type="button" size="sm" onClick={() => onEnrollClick(item)}>
         Enroll now
       </Button>

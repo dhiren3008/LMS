@@ -440,3 +440,22 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+
+---
+
+## Student Portal — Course Details & Syllabus (`/courses/:courseId`) (Completed Scope)
+
+### What We Built & How It Works
+1. **Data Layer (`src/features/courses/courseDetailsApi.ts`)**
+   - Exports `getStudentCourseDetails(courseId, userId)` reusing `getCourseContent(courseId)` and `toSafeUser`, enforcing `course.status === 'published'`, filtering to `published` lessons only, and deriving `isEnrolled`, `isCompleted`, `completedLessonIds`, `progressPercent`, and `freePreviewCount`.
+2. **Syllabus, Preview Modal & Details Page (`src/features/courses/`)**
+   - `CourseSyllabusCard.tsx`: Collapsible module accordion (first module open by default) showing lesson lock/completion states, attachment indicators, and clickable `Preview` badges (`StatusBadge status="preview"`) for `isPreview` lessons before enrollment.
+   - `LessonPreviewModal.tsx`: Lightweight `ModalDialog` with HTML5 `<video controls playsInline>` for free-preview lessons (does not write `lessonProgress`).
+   - `CourseDetailsPage.tsx`: 2-column responsive layout with sticky enrollment summary card, progress bar when enrolled, and reused `ConfirmDialog` (free) / `StudentCheckoutModal` (paid) wired to `enrollStudentSelf` + `fetchNotifications`.
+3. **Routing & Link-Ups (`src/App.tsx`, `AppLayout.tsx`, `CatalogCourseCard.tsx`, `CoursesForYouSection.tsx`)**
+   - Added `/courses/:courseId` inside `<ProtectedRoute allowedRoles={['student']} />` and `Course Details` header title in `AppLayout.tsx`.
+   - Enabled `View details` on `/courses` and `Enroll now` on `/student` to navigate to `/courses/:courseId`.
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.

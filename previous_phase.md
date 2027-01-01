@@ -397,3 +397,25 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+
+---
+
+## Student Portal — Overview Dashboard (Completed Scope)
+
+> [!NOTE]
+> **Scope decisions:** Built the Student Dashboard Overview (`/student`) matching the user's screenshot with **Skillify** Electric Violet theme tokens and existing sidebar links (`Dashboard`, `Browse Courses`, `Profile` — zero dead links). Unbuilt destinations (`Resume lesson`, `Continue`, `Enroll now`, `Start quiz`, `Upload work`, `View certificate`) remain visible as disabled preview buttons with tooltips until their respective pages are built. Study streak is computed dynamically in IST and hidden when `0`.
+
+### What We Built & How It Works
+1. **Seed Data & Data Layer (`db.json`, `src/features/dashboards/studentDashboardApi.ts`)**
+   - Seeded 2 realistic bookmarks (`bm-1` on `lesson-3` / `course-1`, `bm-2` on `lesson-8` / `course-2`) for `student-1`.
+   - Exported `getStudentDashboardData(userId)` (parallel `Promise.all` fetch across `db.json`, password stripping via `toSafeUser`, `published`-only course/lesson filtering, derived IST study streak, `continueLearning` hero item, 3-state `courses`, `upcomingTasks`, and `bookmarks`) and `toggleLessonBookmark(...)` (using `generateNextId('bookmarks')`).
+2. **Header, Hero, Courses Grid & Bottom Cards (`src/features/dashboards/`)**
+   - `StudentDashboardHeader.tsx`: `My Learning Portal` heading, derived IST streak pill (hidden at `0`), and search input with clear button.
+   - `ContinueLearningCard.tsx`: Thumbnail with `MM:SS` resume timestamp badge, live bookmark toggle (`aria-pressed`, double-click guard), dynamic progress bar, conditional attachment download button, `formatRelativeOrDateIST` auto-saved label, and disabled `Resume lesson` preview button.
+   - `CoursesForYouSection.tsx`: Reuses `CourseCard` and `StatusBadge` across `in_progress`, `completed`, and `available` states with `All courses`, `In progress`, `Free`, and dynamic parent-category filter pills (capped at 6 with link to `/courses`).
+   - `UpcomingTasksCard.tsx` & `BookmarkedLessonsCard.tsx`: Search-filtered pending quizzes & unsubmitted assignments (IST deadline formatting with overdue highlighting) and bookmarked published lessons with live remove button and double-click guard.
+   - `StudentDashboardPage.tsx`: Orchestrates `useAsyncData`, `useDebounce(searchValue, 250)`, `FormAlert`, `ErrorStateCard`, and responsive 12-col layout (`lg:col-span-7` / `lg:col-span-5`).
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.

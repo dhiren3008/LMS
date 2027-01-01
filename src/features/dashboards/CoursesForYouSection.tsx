@@ -180,14 +180,12 @@ export function CoursesForYouSection({
                       <span className="text-xs text-muted-foreground">
                         {item.course.isFree ? 'Free access' : 'Paid course'}
                       </span>
-                      <Button
-                        type="button"
-                        size="sm"
-                        disabled
-                        title="Enrollment checkout coming next"
+                      <Link
+                        to={`/courses/${item.course.id}`}
+                        className="inline-flex h-8 items-center justify-center rounded-lg bg-primary px-3 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                       >
                         Enroll now
-                      </Button>
+                      </Link>
                     </div>
                   )
                 }

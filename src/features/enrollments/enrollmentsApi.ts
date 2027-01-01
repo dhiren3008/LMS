@@ -181,6 +181,85 @@ export async function enrollStudentByAdmin(
   return createdEnrollment;
 }
 
+/** Allow an active student to self-enroll in a published course with duplicate guard. */
+export async function enrollStudentSelf(
+  userId: string,
+  courseId: string,
+): Promise<Enrollment> {
+  const [studentRes, courseRes, existingRes] = await Promise.all([
+    apiClient.get<User>(`/users/${userId}`),
+    apiClient.get<Course>(`/courses/${courseId}`),
+    apiClient.get<Enrollment[]>('/enrollments', {
+      params: { userId, courseId },
+    }),
+  ]);
+
+  const student = studentRes.data;
+  const course = courseRes.data;
+
+  if (student.role !== 'student' || !student.active) {
+    throw new Error('Only active student accounts can enroll in courses.');
+  }
+  if (course.status !== 'published') {
+    throw new Error('Only published courses are available for enrollment.');
+  }
+  if (existingRes.data.length > 0) {
+    throw new Error(`You are already enrolled in "${course.title}".`);
+  }
+
+  const [enrollmentId, activityId, notificationId, paymentId] = await Promise.all([
+    generateNextId('enrollments'),
+    generateNextId('activities'),
+    generateNextId('notifications'),
+    !course.isFree ? generateNextId('payments') : Promise.resolve(null),
+  ]);
+
+  const now = new Date().toISOString();
+  const enrollmentRes = await apiClient.post<Enrollment>('/enrollments', {
+    id: enrollmentId,
+    userId: student.id,
+    courseId: course.id,
+    enrolledAt: now,
+    completedAt: null,
+  });
+  const createdEnrollment = enrollmentRes.data;
+
+  const sideEffects: Promise<unknown>[] = [
+    apiClient.post('/activities', {
+      id: activityId,
+      userId: student.id,
+      action: 'enrolled_course',
+      targetTitle: course.title,
+      createdAt: now,
+    }),
+    apiClient.post('/notifications', {
+      id: notificationId,
+      userId: student.id,
+      type: 'enrollment',
+      title: 'Course enrollment confirmed',
+      message: `You are now enrolled in "${course.title}".`,
+      readAt: null,
+      createdAt: now,
+    }),
+  ];
+
+  if (paymentId) {
+    sideEffects.push(
+      apiClient.post('/payments', {
+        id: paymentId,
+        userId: student.id,
+        courseId: course.id,
+        enrollmentId: createdEnrollment.id,
+        amount: course.price,
+        createdAt: now,
+      }),
+    );
+  }
+
+  await Promise.all(sideEffects);
+  return createdEnrollment;
+}
+
 /** Filter enrollment ledger rows by search query, state, course, and instructor. */
 export function filterEnrollmentRows(
   rows: EnrollmentLedgerRow[],

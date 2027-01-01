@@ -63,6 +63,9 @@ function getPageTitle(pathname: string): string {
   if (pathname.startsWith('/admin/users/')) {
     return 'User Details';
   }
+  if (pathname.startsWith('/courses/')) {
+    return 'Course Details';
+  }
   return 'Skillify';
 }
 

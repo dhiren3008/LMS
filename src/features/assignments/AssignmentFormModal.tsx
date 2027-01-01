@@ -151,7 +151,7 @@ function AssignmentFormContent({
           <FormField
             htmlFor="assign-deadline"
             label="Deadline"
-            labelRight="IST"
+            labelRight={<span className="text-xs leading-none text-muted-foreground">IST</span>}
             required
             error={errors.deadline?.message}
           >

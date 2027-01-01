@@ -419,3 +419,24 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+
+
+---
+
+## Student Portal — Browse Course Catalog & Self-Enrollment (Completed Scope)
+
+> [!NOTE]
+> **Scope decisions:** Upgraded `/courses` to match the user's catalog screenshot using our existing **Skillify** Electric Violet `AppLayout` sidebar (`Dashboard`, `Browse Courses`, `Profile`). Included `All pricing` (`Free` / `Paid`) alongside `All categories` and `All levels` in `FilterBar`. Kept `View details`, `Open course`, and `Continue` disabled with tooltips until Course Details (`/courses/:courseId`) and the Video Learning Player (`src/features/learning/`) are built.
+
+### What We Built & How It Works
+1. **Self-Enrollment API (`src/features/enrollments/enrollmentsApi.ts`)**
+   - Added `enrollStudentSelf(userId, courseId)` enforcing active `student`, `published` course, and duplicate `(userId, courseId)` guards, generating sequential IDs via `generateNextId`, and persisting `enrollments`, optional `payments` (`amount: course.price` for paid courses), `activities` (`enrolled_course`), and student `'enrollment'` `notifications` to `db.json`.
+2. **Simulated Checkout Modal (`src/features/enrollments/StudentCheckoutModal.tsx`)**
+   - Built on `ModalDialog`, `FormAlert`, and `Button` with course summary, formatted price, simulated payment notice, error preservation, and double-click guard while submitting.
+3. **Catalog Card & Page (`src/features/courses/CatalogCourseCard.tsx`, `CourseCatalogSection.tsx`)**
+   - Reused `getStudentDashboardData`, `useAsyncData`, `useDebounce(searchValue, 250)`, `FilterBar`, `CourseCard`, `ConfirmDialog` (free enrollment), `FormAlert`, and `ErrorStateCard`.
+   - Renders all 3 screenshot card states (`Available` with live `Enroll now`, `Enrolled` 0%, and `In progress` / `Completed`), refreshes the catalog via `reload()`, and dispatches `fetchNotifications(userId)` so the top-right bell badge updates immediately.
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.

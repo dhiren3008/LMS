@@ -38,6 +38,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/instructor/submissions': 'Submissions & Assignments',
   '/instructor/progress': 'Student Progress Tracker',
   '/student': 'Student Dashboard',
+  '/student/quizzes': 'Quizzes & Assignments',
   '/courses': 'Browse Courses',
   '/profile': 'My Profile',
   '/notifications': 'Notifications Center',
@@ -65,6 +66,12 @@ function getPageTitle(pathname: string): string {
   }
   if (pathname.startsWith('/courses/')) {
     return 'Course Details';
+  }
+  if (pathname.startsWith('/student/quizzes/') && pathname.includes('/results/')) {
+    return 'Quiz Results';
+  }
+  if (pathname.startsWith('/student/quizzes/')) {
+    return 'Quiz Assessment';
   }
   return 'Skillify';
 }
@@ -112,6 +119,7 @@ export function AppLayout() {
         : [
             { label: 'Dashboard', to: dashboardPath, icon: LayoutDashboard, end: true },
             { label: 'Browse Courses', to: '/courses', icon: Compass },
+            { label: 'Quizzes & tasks', to: '/student/quizzes', icon: ListChecks },
             { label: 'Profile', to: '/profile', icon: User },
           ];
 

@@ -36,9 +36,15 @@ export function useAsyncData<T>(
           setError(null);
         }
       })
-      .catch(() => {
+      .catch((err: unknown) => {
         if (!ignore) {
-          setError(errorMessage);
+          const isAxiosError =
+            typeof err === 'object' && err !== null && 'isAxiosError' in err;
+          const message =
+            !isAxiosError && err instanceof Error && err.message
+              ? err.message
+              : errorMessage;
+          setError(message);
         }
       })
       .finally(() => {

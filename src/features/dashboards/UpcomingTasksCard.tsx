@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -72,26 +73,17 @@ export function UpcomingTasksCard({ tasks, searchQuery }: UpcomingTasksCardProps
                   </div>
 
                   {isQuiz ? (
-                    <Button
-                      type="button"
-                      size="sm"
-                      disabled
-                      title="Quiz player coming in Phase 5"
-                      className="shrink-0"
-                    >
-                      Start quiz
-                    </Button>
+                    <Link to={`/student/quizzes/${task.id}`} className="shrink-0">
+                      <Button type="button" size="sm">
+                        Start quiz
+                      </Button>
+                    </Link>
                   ) : (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      disabled
-                      title="Assignment upload coming in Phase 5"
-                      className="shrink-0"
-                    >
-                      Upload work
-                    </Button>
+                    <Link to="/student/quizzes" className="shrink-0">
+                      <Button type="button" variant="outline" size="sm">
+                        Upload work
+                      </Button>
+                    </Link>
                   )}
                 </li>
               );

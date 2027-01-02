@@ -2,6 +2,11 @@ import {
   Activity as ActivityIcon,
   BookPlus,
   CheckCircle2,
+  ClipboardEdit,
+  ClipboardPlus,
+  FileCheck2,
+  FileUp,
+  ListChecks,
   Upload,
   UserCog,
   UserPlus,
@@ -30,10 +35,40 @@ const ACTION_META: Record<string, ActionMeta> = {
     iconClass: 'text-primary',
     verb: 'enrolled',
   },
+  enrolled_course: {
+    icon: UserPlus,
+    iconClass: 'text-primary',
+    verb: 'enrolled in',
+  },
   completed_course: {
     icon: CheckCircle2,
     iconClass: 'text-success',
     verb: 'completed',
+  },
+  completed_quiz: {
+    icon: ListChecks,
+    iconClass: 'text-success',
+    verb: 'completed quiz',
+  },
+  submitted_assignment: {
+    icon: FileUp,
+    iconClass: 'text-chart-4',
+    verb: 'submitted',
+  },
+  graded_submission: {
+    icon: FileCheck2,
+    iconClass: 'text-success',
+    verb: 'graded',
+  },
+  created_quiz: {
+    icon: ClipboardPlus,
+    iconClass: 'text-primary',
+    verb: 'created quiz',
+  },
+  updated_quiz: {
+    icon: ClipboardEdit,
+    iconClass: 'text-warning',
+    verb: 'updated quiz',
   },
   created_course: {
     icon: BookPlus,

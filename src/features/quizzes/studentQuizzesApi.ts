@@ -157,8 +157,25 @@ export async function getStudentQuizzesHubData(
   return { quizzes, assignments };
 }
 
-/** Start a new quiz attempt or resume an existing unsubmitted one. */
-export async function getQuizPlayerData(
+const inFlightPlayerRequests = new Map<string, Promise<QuizPlayerData>>();
+
+/** Start a new quiz attempt or resume an existing unsubmitted one (deduped for Strict Mode). */
+export function getQuizPlayerData(
+  userId: string,
+  quizId: string,
+): Promise<QuizPlayerData> {
+  const key = `${userId}:${quizId}`;
+  const existingRequest = inFlightPlayerRequests.get(key);
+  if (existingRequest) return existingRequest;
+
+  const request = loadOrCreateQuizAttempt(userId, quizId).finally(() => {
+    inFlightPlayerRequests.delete(key);
+  });
+  inFlightPlayerRequests.set(key, request);
+  return request;
+}
+
+async function loadOrCreateQuizAttempt(
   userId: string,
   quizId: string,
 ): Promise<QuizPlayerData> {
@@ -188,6 +205,9 @@ export async function getQuizPlayerData(
 
   if (!attempt) {
     const completedAttempts = attemptsRes.data.filter((a) => Boolean(a.submittedAt));
+    if (completedAttempts.some((a) => a.passed === true)) {
+      throw new Error('You have already passed this quiz.');
+    }
     if (completedAttempts.length >= quiz.maxAttempts) {
       throw new Error('You have reached the maximum number of attempts for this quiz.');
     }
@@ -356,10 +376,11 @@ export async function getQuizResultsData(
   };
 }
 
-/** Submit a validated assignment file with automatic version increment and late flag. */
+/** Submit a validated assignment file with version increment, late flag, and instructor notice. */
 export async function submitStudentAssignment(params: {
   assignmentId: string;
   userId: string;
+  studentName: string;
   file: SelectedFileInfo;
 }): Promise<Submission> {
   const [assignmentRes, existingRes] = await Promise.all([
@@ -370,27 +391,33 @@ export async function submitStudentAssignment(params: {
   ]);
 
   const assignment = assignmentRes.data;
-  const enrollmentRes = await apiClient.get<Enrollment[]>('/enrollments', {
-    params: { userId: params.userId, courseId: assignment.courseId },
-  });
+  const [courseRes, enrollmentRes] = await Promise.all([
+    apiClient.get<Course>(`/courses/${assignment.courseId}`),
+    apiClient.get<Enrollment[]>('/enrollments', {
+      params: { userId: params.userId, courseId: assignment.courseId },
+    }),
+  ]);
+
   if (enrollmentRes.data.length === 0) {
     throw new Error('You must be enrolled in this course to submit an assignment.');
   }
 
   const maxVersion = existingRes.data.reduce((max, s) => Math.max(max, s.version), 0);
+  const nextVersion = maxVersion + 1;
   const submittedAt = new Date().toISOString();
   const isLate = new Date(submittedAt).getTime() > new Date(assignment.deadline).getTime();
 
-  const [submissionId, activityId] = await Promise.all([
+  const [submissionId, activityId, notificationId] = await Promise.all([
     generateNextId('submissions'),
     generateNextId('activities'),
+    generateNextId('notifications'),
   ]);
 
   const createdRes = await apiClient.post<Submission>('/submissions', {
     id: submissionId,
     assignmentId: assignment.id,
     userId: params.userId,
-    version: maxVersion + 1,
+    version: nextVersion,
     fileName: params.file.name,
     fileSize: params.file.size,
     fileUrl: params.file.dataUrl,
@@ -400,13 +427,25 @@ export async function submitStudentAssignment(params: {
     submittedAt,
   });
 
-  await apiClient.post('/activities', {
-    id: activityId,
-    userId: params.userId,
-    action: 'submitted_assignment',
-    targetTitle: assignment.title,
-    createdAt: submittedAt,
-  });
+  const lateSuffix = isLate ? ' (Late)' : '';
+  await Promise.all([
+    apiClient.post('/activities', {
+      id: activityId,
+      userId: params.userId,
+      action: 'submitted_assignment',
+      targetTitle: assignment.title,
+      createdAt: submittedAt,
+    }),
+    apiClient.post('/notifications', {
+      id: notificationId,
+      userId: courseRes.data.instructorId,
+      type: 'submission',
+      title: 'New assignment submission',
+      message: `${params.studentName} submitted v${nextVersion} for "${assignment.title}"${lateSuffix}.`,
+      readAt: null,
+      createdAt: submittedAt,
+    }),
+  ]);
 
   return createdRes.data;
 }

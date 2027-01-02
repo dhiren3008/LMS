@@ -6,6 +6,9 @@ import { ProtectedRoute } from '@/components/shared/ProtectedRoute';
 import { InstructorSubmissionsPage } from '@/features/assignments/InstructorSubmissionsPage';
 import { InstructorQuizzesPage } from '@/features/quizzes/InstructorQuizzesPage';
 import { QuizBuilderPage } from '@/features/quizzes/QuizBuilderPage';
+import { StudentQuizPlayerPage } from '@/features/quizzes/StudentQuizPlayerPage';
+import { StudentQuizResultsPage } from '@/features/quizzes/StudentQuizResultsPage';
+import { StudentQuizzesPage } from '@/features/quizzes/StudentQuizzesPage';
 import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { ProfilePage } from '@/features/auth/ProfilePage';
@@ -83,6 +86,12 @@ function App() {
       <Route element={<ProtectedRoute allowedRoles={['student']} />}>
         <Route element={<AppLayout />}>
           <Route path="/student" element={<StudentDashboardPage />} />
+          <Route path="/student/quizzes" element={<StudentQuizzesPage />} />
+          <Route path="/student/quizzes/:quizId" element={<StudentQuizPlayerPage />} />
+          <Route
+            path="/student/quizzes/:quizId/results/:attemptId"
+            element={<StudentQuizResultsPage />}
+          />
           <Route path="/courses" element={<CourseCatalogSection />} />
           <Route path="/courses/:courseId" element={<CourseDetailsPage />} />
         </Route>

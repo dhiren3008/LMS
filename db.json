@@ -375,6 +375,12 @@
       "courseId": "course-3",
       "title": "Module 1: Consensus & Replication",
       "position": 1
+    },
+    {
+      "courseId": "course-4",
+      "position": 1,
+      "title": "Test 1",
+      "id": "5DopaIvYpwQ"
     }
   ],
   "lessons": [
@@ -507,6 +513,19 @@
       "position": 1,
       "isPreview": true,
       "published": true
+    },
+    {
+      "courseId": "course-4",
+      "moduleId": "5DopaIvYpwQ",
+      "position": 1,
+      "title": "dsdsdsds",
+      "description": "slkdfhoilsjflksdjlf",
+      "videoUrl": "https://www.youtube.com/watch?v=zw6MFOEbS2k",
+      "attachmentUrl": "",
+      "attachmentName": "",
+      "isPreview": false,
+      "published": true,
+      "id": "WGT73xJ33nA"
     }
   ],
   "enrollments": [
@@ -1570,6 +1589,18 @@
       },
       "scorePercent": 100,
       "passed": true
+    },
+    {
+      "id": "u9aItyl1jLo",
+      "quizId": "quiz-4",
+      "userId": "student-1",
+      "attemptNo": 3,
+      "startedAt": "2027-01-02T10:25:18.908Z",
+      "expiresAt": "2027-01-02T10:45:18.908Z",
+      "submittedAt": null,
+      "answers": {},
+      "scorePercent": null,
+      "passed": null
     }
   ],
   "assignments": [

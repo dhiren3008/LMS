@@ -459,3 +459,36 @@
 
 ### Verification
 - `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+
+---
+
+## Student Portal — Quizzes & Assignments (Completed Scope)
+
+> [!NOTE]
+> **Scope decisions:** Skipped the Video Learning Player for now to build the 3-route **Student Quizzes & Assignments** flow aligned with the user's screenshots without changing the `db.json` schema. Enforced `.pdf, .doc, .docx, .zip, .txt` up to `2 MB` via shared `FileInput` for assignment uploads. Added `Quizzes & tasks` to the Student sidebar without dead links to unbuilt `Bookmarks` or `Certificates`.
+
+### What We Built & How It Works
+1. **Data Layer (`src/features/quizzes/studentQuizzesApi.ts`)**
+   - Exports `getStudentQuizzesHubData`, `getQuizPlayerData` (start or resume active attempt), `saveQuizAnswers`, `submitQuizAttempt` (duplicate-submit guard, auto-scoring for `single` & `multiple`, `'quiz_result'` notification & activity), `getQuizResultsData` (derived `correctCount`, `timeTakenSeconds`, per-question feedback), and `submitStudentAssignment` (`version` increment & `isLate` flag).
+2. **Hub & Assignment Uploads (`src/features/quizzes/StudentQuizzesPage.tsx`, `StudentAssignmentPanel.tsx`)**
+   - 2-column layout listing enrolled course quizzes (`Start quiz` / `Resume quiz` / `Retake quiz` / `View results`) alongside **Assignment submissions** (`FileInput`, double-click guard, version & late/on-time/graded `StatusBadge`, marks & instructor feedback).
+3. **Quiz Player & Results (`QuestionNavigatorCard.tsx`, `StudentQuizPlayerPage.tsx`, `StudentQuizResultsPage.tsx`)**
+   - Refresh-safe countdown derived strictly from `expiresAt - Date.now()` with auto-submit at `0s`, auto-save answers to `db.json`, numbered **Question Navigator**, `ConfirmDialog` manual submit, and Redux `fetchNotifications(userId)` refresh.
+   - Results page displays Final Score (`passed` / `failed`), Correct Answers, Time Taken, Submission Lock, and green/red Question Feedback comparing `Your answer` vs `Correct answer`.
+4. **Routing, Sidebar & `/student` Link-Up (`src/App.tsx`, `AppLayout.tsx`, `UpcomingTasksCard.tsx`)**
+   - Registered `/student/quizzes`, `/student/quizzes/:quizId`, and `/student/quizzes/:quizId/results/:attemptId` under `<ProtectedRoute allowedRoles={['student']} />`.
+   - Added `Quizzes & tasks` (`ListChecks`) and header titles to `AppLayout.tsx`.
+   - Enabled `Start quiz` and `Upload work` links in `UpcomingTasksCard.tsx`.
+
+### Verification
+- `npm run build` (`tsc -b && vite build`) and `npm run lint` (`eslint .`) passed with **0 errors and 0 warnings**.
+
+
+### Review Fixes & Admin/Instructor Sync
+- `src/hooks/useAsyncData.ts`: Surfaces intentional domain `Error.message` values (keeping generic fallback for Axios/network errors).
+- `src/features/quizzes/studentQuizzesApi.ts`: Added in-flight request deduplication for `getQuizPlayerData` (prevents React 19 Strict Mode duplicate `quizAttempts`), blocked retaking passed quizzes via direct URL, and wired `'submission'` notifications to `course.instructorId` on student assignment upload.
+- `src/features/quizzes/QuizQuestionCard.tsx` & `StudentQuizPlayerPage.tsx`: Split question card out with `aria-pressed`, added `submittingRef` double-submit guard, synchronously seeded/merged `answersRef` before countdown auto-submit, and surfaced top-level auto-submit `FormAlert` when `ConfirmDialog` is closed.
+- `src/features/quizzes/StudentAssignmentPanel.tsx`: Reset `FileInput` visually after upload via `key`, added submission download/view link, and passed `studentName`.
+- `src/features/dashboards/RecentActivitiesCard.tsx`: Added proper icons and verbs for `enrolled_course`, `completed_quiz`, `submitted_assignment`, `graded_submission`, `created_quiz`, and `updated_quiz`.
+- Verified `npm run build` and `npm run lint` pass with **0 errors and 0 warnings**.
